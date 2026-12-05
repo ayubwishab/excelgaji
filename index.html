@@ -18,6 +18,8 @@
       --green-bg: #e6f6ec;
       --green-border: #8ccda5;
       --green-text: #0e5228;
+      --wa-green: #25d366;
+      --wa-green-dark: #1da851;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
@@ -55,6 +57,8 @@
       margin-bottom: 18px;
     }
     .upload-area {
+      display: block;
+      width: 100%;
       border: 2px dashed #9cb6dc;
       border-radius: 12px;
       padding: 22px 16px;
@@ -100,17 +104,36 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .btn:disabled {
       background: #9bb0cc;
       cursor: not-allowed;
     }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     .btn-download {
       background: #125f30;
-      margin-top: 10px;
       width: 100%;
     }
     .btn-download:hover { background: #0d4924; }
+    .btn-wa {
+      background: var(--wa-green-dark);
+      width: 100%;
+    }
+    .btn-wa:hover { background: #168c42; }
     .info-msg {
       text-align: center;
       color: var(--muted);
@@ -207,7 +230,7 @@
       if (e.key === "Enter") runSearch();
     });
 
-    // 2. Helper format tanggal & angka (sama persis dengan versi Python)
+    // 2. Helper format tanggal & angka
     function formatDateDDMMYYYY(d) {
       const dd = String(d.getDate()).padStart(2, "0");
       const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -246,7 +269,7 @@
       return String(val).trim().replace(/\n/g, " ");
     }
 
-    // 3. Logika pencarian baris & pemetaan kolom (sama dengan search_records_in_workbook)
+    // 3. Logika pencarian baris & pemetaan kolom
     function searchRecordsInWorkbook(wb, keyword) {
       const kwLower = keyword.trim().toLowerCase();
       const records = [];
@@ -256,7 +279,6 @@
         const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
         if (!rows || rows.length === 0) continue;
 
-        // Deteksi baris header (minimal 3 kolom teks tidak kosong di 15 baris pertama)
         let headerIdx = 0;
         const limit = Math.min(rows.length, 15);
         for (let idx = 0; idx < limit; idx++) {
@@ -297,21 +319,21 @@
                 ? headers[colI]
                 : `Kolom ${colI + 1}`;
             const colTitle = formatHeaderLabel(rawH);
-            const valStr = formatCellValue(cellVal);
             const titleLow = colTitle.toLowerCase();
 
             if (titleLow.includes("nik") || titleLow === "id") {
-              nikVal = valStr;
+              // Ambil NIK secara utuh tanpa titik pemisah ribuan
+              nikVal = String(cellVal).trim();
             } else if (titleLow.includes("nama")) {
-              namaVal = valStr;
+              namaVal = formatCellValue(cellVal);
             } else if (
               titleLow.includes("total") ||
               titleLow.includes("jumlah") ||
               titleLow.includes("bersih")
             ) {
-              totalItem = [colTitle, valStr];
+              totalItem = [colTitle, formatCellValue(cellVal)];
             } else {
-              items.push([colTitle, valStr]);
+              items.push([colTitle, formatCellValue(cellVal)]);
             }
           }
 
@@ -331,7 +353,7 @@
       return records;
     }
 
-    // 4. Menggambar kartu PNG resolusi 1080px di HTML5 Canvas (menggantikan PIL)
+    // 4. Menggambar kartu PNG resolusi 1080px di HTML5 Canvas
     function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
       ctx.beginPath();
       ctx.roundRect(x, y, w, h, r);
@@ -369,11 +391,9 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // Background utama
       ctx.fillStyle = "#f4f7fb";
       ctx.fillRect(0, 0, width, height);
 
-      // Header biru tua
       ctx.fillStyle = "#163a6c";
       ctx.fillRect(0, 0, width, headerH);
 
@@ -387,7 +407,6 @@
       ctx.font = "20px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(`Sheet: ${record.sheet}  •  Baris Excel #${record.rowNum}`, pad, 82);
 
-      // Kotak Info NIK & Nama
       const yInfo = headerH + 20;
       drawRoundedRect(ctx, pad, yInfo, width - pad * 2, infoH - 15, 14, "#ffffff", "#d7e0ec", 2);
 
@@ -399,7 +418,6 @@
       ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(record.nama, pad + 24, yInfo + 54);
 
-      // Kotak Tabel Rincian
       const yTbl = yInfo + infoH + 5;
       drawRoundedRect(ctx, pad, yTbl, width - pad * 2, tableH, 14, "#ffffff", "#d7e0ec", 2);
 
@@ -453,7 +471,6 @@
         }
       }
 
-      // Kotak Total / Bersih
       if (totalItem) {
         const yTot = yTbl + tableH + 18;
         drawRoundedRect(ctx, pad, yTot, width - pad * 2, 76, 14, "#e6f6ec", "#8ccda5", 2);
@@ -470,6 +487,52 @@
       }
 
       return canvas;
+    }
+
+    // 5. Susun ringkasan teks untuk WhatsApp
+    function buildWhatsAppText(rec) {
+      const lines = [
+        `*RINCIAN DATA KARYAWAN / SLIP GAJI*`,
+        `Nama: *${rec.nama}*`,
+        `NIK: ${rec.nik}`,
+        `Sheet: ${rec.sheet}`,
+        `──────────────────`,
+      ];
+      rec.items.forEach(([k, v]) => {
+        lines.push(`• ${k}: *${v}*`);
+      });
+      if (rec.totalItem) {
+        lines.push(`──────────────────`);
+        lines.push(`*${rec.totalItem[0].toUpperCase()}: ${rec.totalItem[1]}*`);
+      }
+      return lines.join("\n");
+    }
+
+    // 6. Fungsi Share ke WhatsApp (kirim gambar via Web Share API di HP, fallback teks wa.me di PC)
+    async function shareToWhatsApp(canvas, rec) {
+      const shareText = buildWhatsAppText(rec);
+      const safeName = rec.nama.replace(/[^a-z0-9_-]/gi, "_");
+      const fileName = `Slip_${safeName}.png`;
+
+      try {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        const file = new File([blob], fileName, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Slip Gaji - ${rec.nama}`,
+            text: shareText,
+          });
+          return;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return; // Pengguna membatalkan dialog share
+      }
+
+      // Fallback jika browser tidak mendukung share file langsung (misalnya di PC)
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(waUrl, "_blank");
     }
 
     function runSearch() {
@@ -494,9 +557,12 @@
         const canvas = renderSlipCardCanvas(rec);
         wrapper.appendChild(canvas);
 
+        const actionGrid = document.createElement("div");
+        actionGrid.className = "action-grid";
+
         const dlBtn = document.createElement("button");
         dlBtn.className = "btn btn-download";
-        dlBtn.textContent = `⬇️ Simpan Kartu PNG (${rec.nama})`;
+        dlBtn.textContent = `⬇️ Simpan PNG`;
         dlBtn.onclick = () => {
           const link = document.createElement("a");
           const safeName = rec.nama.replace(/[^a-z0-9_-]/gi, "_");
@@ -504,7 +570,15 @@
           link.href = canvas.toDataURL("image/png");
           link.click();
         };
-        wrapper.appendChild(dlBtn);
+
+        const waBtn = document.createElement("button");
+        waBtn.className = "btn btn-wa";
+        waBtn.textContent = `📲 Share WhatsApp`;
+        waBtn.onclick = () => shareToWhatsApp(canvas, rec);
+
+        actionGrid.appendChild(dlBtn);
+        actionGrid.appendChild(waBtn);
+        wrapper.appendChild(actionGrid);
 
         resultsArea.appendChild(wrapper);
       });
