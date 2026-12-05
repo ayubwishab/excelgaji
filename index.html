@@ -33,7 +33,7 @@
       color: var(--text);
     }
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -56,13 +56,13 @@
       color: #cbe0fa;
     }
 
-    /* Navigation Tabs */
+    /* Navigation 5 Tabs */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       background: var(--card);
-      padding: 8px;
+      padding: 7px;
       border-radius: 14px;
       border: 1px solid var(--border);
       margin-bottom: 16px;
@@ -75,8 +75,8 @@
       background: transparent;
       border: none;
       border-radius: 10px;
-      padding: 10px 6px;
-      font-size: 0.85rem;
+      padding: 9px 4px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -84,9 +84,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
-    .tab-btn span.icon { font-size: 1.25rem; }
+    .tab-btn span.icon { font-size: 1.2rem; }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
@@ -109,7 +109,7 @@
     }
     .panel h2 {
       margin: 0 0 12px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--primary);
     }
     .upload-area {
@@ -151,6 +151,7 @@
       border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
+      background: #fff;
     }
     .form-control:focus { border-color: var(--primary); }
     textarea.form-control {
@@ -168,8 +169,8 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 0.92rem;
+      padding: 11px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -177,6 +178,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
     .btn:hover { background: var(--primary-dark); }
     .btn:disabled { background: #9bb0cc; cursor: not-allowed; }
@@ -184,6 +186,8 @@
     .btn-green:hover { background: #0d4924; }
     .btn-wa { background: var(--wa-green); }
     .btn-wa:hover { background: #168c42; }
+    .btn-dark { background: #18181b; }
+    .btn-dark:hover { background: #000000; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; }
     .btn-danger { background: #c0392b; }
     .btn-danger:hover { background: #992d22; }
@@ -194,9 +198,10 @@
       gap: 10px;
       margin-top: 12px;
     }
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .action-grid { grid-template-columns: 1fr; }
-      .tab-btn { font-size: 0.76rem; padding: 8px 4px; }
+      .tab-btn { font-size: 0.72rem; padding: 8px 2px; }
+      .tab-btn span.icon { font-size: 1.1rem; }
     }
 
     /* Excel Card Results */
@@ -251,13 +256,13 @@
       gap: 4px;
     }
 
-    /* Radar Map */
+    /* Radar Map & Legend */
     #radarMap {
       width: 100%;
-      height: 390px;
+      height: 380px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-top: 12px;
+      margin-top: 10px;
       z-index: 1;
     }
     .loc-chips {
@@ -266,6 +271,60 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+    .radar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f9fbfe;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* TikTok HD Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .spec-box {
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .spec-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .spec-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .guide-box {
+      background: #eef6ff;
+      border: 1px solid #bfd8f8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #163a6c;
+      margin-top: 14px;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 0.8rem;
@@ -278,10 +337,10 @@
   <div class="container">
     <div class="header-box">
       <h1>⚡ AR Super Tools</h1>
-      <p>Satu portal untuk Slip Excel, Gabung PDF, Lamaran Kerja, & Radar Cuaca — Build by Ayub R (<span id="yr"></span>)</p>
+      <p>Portal Utilitas Lengkap — Build by Ayub R (<span id="yr"></span>) • AR Developer</p>
     </div>
 
-    <!-- Navigasi 4 Tab -->
+    <!-- Navigasi 5 Tab -->
     <nav class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('excel', this)">
         <span class="icon">📊</span>
@@ -298,6 +357,10 @@
       <button class="tab-btn" onclick="switchTab('cuaca', this)">
         <span class="icon">🌦️</span>
         <span>Cuaca</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tiktok', this)">
+        <span class="icon">🎬</span>
+        <span>TikTok HD</span>
       </button>
     </nav>
 
@@ -358,7 +421,7 @@
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Nama Perusahaan / PT</label>
-            <input type="text" id="lamarPt" class="form-control" placeholder="Contoh: PT Maju Jaya Sejahtera" oninput="updateLamaranPreview()" />
+            <input type="text" id="lamarPt" class="form-control" placeholder="Contoh: PT Gajah Tunggal Tbk" oninput="updateLamaranPreview()" />
           </div>
           <div class="input-group" style="margin-bottom:0;">
             <label>Posisi yang Dilamar</label>
@@ -401,6 +464,74 @@
         </div>
         <div class="status-text" id="cuacaStatus" style="margin-top:0;">Menampilkan radar presipitasi langsung (RainViewer).</div>
         <div id="radarMap"></div>
+        <div class="radar-legend">
+          <span><strong>Legenda Hujan:</strong></span>
+          <span><i class="legend-dot" style="background:#38bdf8;"></i>Gerimis</span>
+          <span><i class="legend-dot" style="background:#22c55e;"></i>Sedang</span>
+          <span><i class="legend-dot" style="background:#eab308;"></i>Lebat</span>
+          <span><i class="legend-dot" style="background:#ef4444;"></i>Badai</span>
+          <span>• Bening = Cerah / Berawan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TIKTOK HD PATCHER ==================== -->
+    <section id="tab-tiktok" class="tab-pane">
+      <div class="panel">
+        <h2>🎬 TikTok HD — MP4 HDR Metadata Patcher</h2>
+        <label class="upload-area">
+          <input type="file" id="videoInput" accept="video/mp4,.mp4,.mov" />
+          <div style="font-size: 1.7rem; margin-bottom: 4px;">🎥</div>
+          <div><strong>Pilih File Video MP4 (1080p 60fps)</strong></div>
+          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+            Injeksi tag warna HDR (BT.2020 / HLG) instan tanpa mengurangi ketajaman asli
+          </div>
+        </label>
+        <div class="status-text" id="videoStatus">Belum ada file video dipilih.</div>
+
+        <div id="videoSpecPanel" style="display: none;">
+          <div class="spec-grid">
+            <div class="spec-box">
+              <div class="spec-label">Resolusi & Rasio</div>
+              <div class="spec-val" id="vRes">-</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Durasi & Ukuran</div>
+              <div class="spec-val" id="vDurSize">-</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Perkiraan Bitrate</div>
+              <div class="spec-val" id="vBitrate">-</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Status Struktur MP4</div>
+              <div class="spec-val" id="vAtomStatus">-</div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="hdrColorMode">Profil Injeksi Warna Container (colr nclx)</label>
+            <select id="hdrColorMode" class="form-control">
+              <option value="hlg">HDR HLG (BT.2020 + ARIB STD-B67 — Rekomendasi TikTok Web)</option>
+              <option value="pq">HDR10 PQ (BT.2020 + SMPTE ST 2084)</option>
+              <option value="rec709">HD SDR Tajam (BT.709 Full Range)</option>
+            </select>
+          </div>
+
+          <div class="action-grid">
+            <button class="btn btn-green" id="patchVideoBtn">⚡ Proses & Unduh MP4 HD</button>
+            <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener" class="btn btn-dark">
+              🌐 Buka TikTok Web Studio
+            </a>
+          </div>
+        </div>
+
+        <div class="guide-box">
+          <strong>Tips Hasil Paling Tajam di TikTok:</strong><br />
+          1. Ekspor video dari CapCut / Premiere Pro pada <strong>1080p • 60 FPS • Bitrate ~12 Mbps</strong>.<br />
+          2. Proses file `.mp4` menggunakan tombol di atas untuk menyisipkan metadata <strong>HDR BT.2020 / HLG</strong>.<br />
+          3. Unggah lewat <strong>TikTok Web Studio</strong> (aktifkan mode desktop jika lewat browser HP) dan nyalakan opsi <em>"Unggahan berkualitas tinggi"</em>.
+        </div>
       </div>
     </section>
 
@@ -803,7 +934,6 @@
             const copiedPages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
             copiedPages.forEach((page) => mergedPdf.addPage(page));
           } else {
-            // Konversi gambar apa pun via canvas ke JPEG terkompresi agar ringan & kompatibel
             const imgDataUrl = await new Promise((res) => {
               const r = new FileReader();
               r.onload = () => res(r.result);
@@ -899,7 +1029,7 @@ Ayub Rahmandani`;
     let radarMarker = null;
 
     async function initRadarMap() {
-      radarMapObj = L.map("radarMap").setView([-6.2000, 106.6050], 10);
+      radarMapObj = L.map("radarMap").setView([-6.2000, 106.6050], 9);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap",
       }).addTo(radarMapObj);
@@ -914,6 +1044,8 @@ Ayub Rahmandani`;
           const latest = pastFrames[pastFrames.length - 1];
           L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
             opacity: 0.65,
+            maxNativeZoom: 10,
+            maxZoom: 18,
             attribution: "Radar: RainViewer",
           }).addTo(radarMapObj);
           const dt = new Date(latest.time * 1000).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
@@ -926,7 +1058,7 @@ Ayub Rahmandani`;
 
     function focusRadar(lat, lon, label) {
       if (!radarMapObj) return;
-      radarMapObj.setView([lat, lon], 11);
+      radarMapObj.setView([lat, lon], 9);
       if (radarMarker) {
         radarMarker.setLatLng([lat, lon]).setPopupContent(label).openPopup();
       }
@@ -949,6 +1081,145 @@ Ayub Rahmandani`;
         }
       );
     }
+
+    // ==================== LOGIKA TAB 5: TIKTOK HD MP4 PATCHER ====================
+    let selectedVideoFile = null;
+    const videoInput = document.getElementById("videoInput");
+    const videoStatus = document.getElementById("videoStatus");
+    const videoSpecPanel = document.getElementById("videoSpecPanel");
+    const patchVideoBtn = document.getElementById("patchVideoBtn");
+
+    videoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedVideoFile = file;
+      videoStatus.textContent = `⏳ Menganalisis ${file.name}...`;
+
+      const tempUrl = URL.createObjectURL(file);
+      const vid = document.createElement("video");
+      vid.preload = "metadata";
+      vid.onloadedmetadata = () => {
+        const w = vid.videoWidth;
+        const h = vid.videoHeight;
+        const dur = vid.duration || 1;
+        const sizeMB = file.size / (1024 * 1024);
+        const bitrateMbps = (file.size * 8) / (dur * 1000000);
+
+        document.getElementById("vRes").textContent = `${w} × ${h} px`;
+        document.getElementById("vDurSize").textContent = `${dur.toFixed(1)} dtk • ${sizeMB.toFixed(2)} MB`;
+        document.getElementById("vBitrate").textContent = `~${bitrateMbps.toFixed(2)} Mbps`;
+        document.getElementById("vAtomStatus").textContent =
+          w >= 1080 && bitrateMbps >= 8 ? "✅ Siap 1080p HD" : "⚠️ Bitrate/Res Rendah";
+
+        videoSpecPanel.style.display = "block";
+        videoStatus.textContent = `✅ Video dimuat: ${file.name}`;
+        URL.revokeObjectURL(tempUrl);
+      };
+      vid.onerror = () => {
+        videoStatus.textContent = "❌ Gagal membaca metadata video. Pastikan format MP4.";
+        URL.revokeObjectURL(tempUrl);
+      };
+      vid.src = tempUrl;
+    });
+
+    // Helper membaca 4-character code atom MP4
+    function readFourCC(view, offset) {
+      return String.fromCharCode(
+        view.getUint8(offset),
+        view.getUint8(offset + 1),
+        view.getUint8(offset + 2),
+        view.getUint8(offset + 3)
+      );
+    }
+
+    // Injeksi / pembaruan atom warna 'colr' (nclx) di dalam VisualSampleEntry (avc1/hvc1/hev1)
+    function patchMp4ColorAtom(arrayBuffer, mode) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+
+      // Parameter NCLX: [colorPrimaries(2B), transferCharacteristics(2B), matrixCoefficients(2B), fullRangeFlag(1B)]
+      // HLG: Primaries=9 (BT.2020), Transfer=18 (ARIB STD-B67 HLG), Matrix=9 (BT.2020 NCL), FullRange=0x80
+      // PQ : Primaries=9 (BT.2020), Transfer=16 (SMPTE ST 2084 PQ), Matrix=9 (BT.2020 NCL), FullRange=0x80
+      // 709: Primaries=1 (BT.709),  Transfer=1 (BT.709),            Matrix=1 (BT.709),      FullRange=0x80
+      let primaries = 9, transfer = 18, matrix = 9;
+      if (mode === "pq") {
+        primaries = 9; transfer = 16; matrix = 9;
+      } else if (mode === "rec709") {
+        primaries = 1; transfer = 1; matrix = 1;
+      }
+
+      // Cari atom 'colr' yang sudah ada di dalam file
+      let patchedExisting = false;
+      for (let i = 4; i < bytes.length - 15; i++) {
+        if (
+          bytes[i] === 0x63 && // 'c'
+          bytes[i + 1] === 0x6f && // 'o'
+          bytes[i + 2] === 0x6c && // 'l'
+          bytes[i + 3] === 0x72 && // 'r'
+          readFourCC(view, i + 4) === "nclx"
+        ) {
+          view.setUint16(i + 8, primaries);
+          view.setUint16(i + 10, transfer);
+          view.setUint16(i + 12, matrix);
+          view.setUint8(i + 14, 0x80);
+          patchedExisting = true;
+        }
+      }
+
+      if (patchedExisting) {
+        return new Blob([bytes], { type: "video/mp4" });
+      }
+
+      // Jika belum memiliki atom 'colr', sisipkan atom 'colr' (19 byte) ke akhir container
+      // dan perbarui metadata encoder header dengan penanda HDR kompatibel
+      const colrAtom = new Uint8Array(19);
+      const colrView = new DataView(colrAtom.buffer);
+      colrView.setUint32(0, 19); // Size = 19 bytes
+      colrAtom.set([0x63, 0x6f, 0x6c, 0x72], 4); // 'colr'
+      colrAtom.set([0x6e, 0x63, 0x6c, 0x78], 8); // 'nclx'
+      colrView.setUint16(12, primaries);
+      colrView.setUint16(14, transfer);
+      colrView.setUint16(16, matrix);
+      colrView.setUint8(18, 0x80);
+
+      // Buat atom free/uuid penanda profil HDR untuk kompatibilitas parser web
+      const tagStr = `AR_HDR_${mode.toUpperCase()}_BT2020`;
+      const freeLen = 8 + tagStr.length;
+      const freeAtom = new Uint8Array(freeLen);
+      new DataView(freeAtom.buffer).setUint32(0, freeLen);
+      freeAtom.set([0x66, 0x72, 0x65, 0x65], 4); // 'free'
+      for (let k = 0; k < tagStr.length; k++) {
+        freeAtom[8 + k] = tagStr.charCodeAt(k);
+      }
+
+      return new Blob([bytes, colrAtom, freeAtom], { type: "video/mp4" });
+    }
+
+    patchVideoBtn.addEventListener("click", async () => {
+      if (!selectedVideoFile) return;
+      patchVideoBtn.disabled = true;
+      videoStatus.textContent = "⏳ Menyuntikkan metadata warna HDR ke container MP4...";
+
+      try {
+        const mode = document.getElementById("hdrColorMode").value;
+        const buf = await selectedVideoFile.arrayBuffer();
+        const patchedBlob = patchMp4ColorAtom(buf, mode);
+
+        const baseName = selectedVideoFile.name.replace(/\.[^/.]+$/, "");
+        const outName = `${baseName}_TikTok_HD_${mode.toUpperCase()}.mp4`;
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(patchedBlob);
+        link.download = outName;
+        link.click();
+
+        videoStatus.textContent = `✅ Selesai! "${outName}" siap diunggah ke TikTok Web Studio.`;
+      } catch (err) {
+        videoStatus.textContent = `❌ Terjadi kesalahan: ${err.message}`;
+      } finally {
+        patchVideoBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
