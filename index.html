@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencari Data & Kartu Slip Gaji Excel</title>
+  <!-- Library SheetJS untuk membaca file .xlsx/.xlsm/.xls langsung di browser -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --primary: #163a6c;
+      --primary-light: #e8f0fc;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d7e0ec;
+      --text: #12233e;
+      --muted: #5a697d;
+      --green-bg: #e6f6ec;
+      --green-border: #8ccda5;
+      --green-text: #0e5228;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header-box {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(22, 58, 108, 0.14);
+    }
+    .header-box h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+    .header-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #c3daf8;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .upload-area {
+      border: 2px dashed #9cb6dc;
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #f9fbfe;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .upload-area:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .upload-area input { display: none; }
+    .file-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .search-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-row input:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:disabled {
+      background: #9bb0cc;
+      cursor: not-allowed;
+    }
+    .btn-download {
+      background: #125f30;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .btn-download:hover { background: #0d4924; }
+    .info-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 14px;
+    }
+    .card-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .card-wrapper canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      border: 1px solid #e1e8f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-box">
+      <h1>📊 Pencari Data & Kartu Slip Excel</h1>
+      <p>100% diproses di browser — file Excel tidak diunggah ke server mana pun.</p>
+    </div>
+
+    <div class="panel">
+      <label class="upload-area" id="dropZone">
+        <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xls" />
+        <div style="font-size: 1.8rem; margin-bottom: 6px;">📂</div>
+        <div><strong>Klik untuk pilih file Excel (.xlsx / .xlsm)</strong></div>
+        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">
+          Mendukung multi-sheet & deteksi header otomatis
+        </div>
+      </label>
+      <div class="file-status" id="fileStatus">Belum ada file Excel dimuat.</div>
+
+      <div class="search-row">
+        <input
+          type="text"
+          id="keywordInput"
+          placeholder="Ketik nama karyawan atau NIK (min. 2 huruf)..."
+          disabled
+        />
+        <button class="btn" id="searchBtn" disabled>🔍 Cari</button>
+      </div>
+    </div>
+
+    <div id="resultsArea"></div>
+  </div>
+
+  <script>
+    let loadedWorkbook = null;
+    let loadedFileName = "";
+
+    const excelInput = document.getElementById("excelInput");
+    const fileStatus = document.getElementById("fileStatus");
+    const keywordInput = document.getElementById("keywordInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultsArea = document.getElementById("resultsArea");
+
+    // 1. Memuat file Excel di browser
+    excelInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      loadedFileName = file.name;
+      fileStatus.textContent = `⏳ Memuat ${file.name}...`;
+      resultsArea.innerHTML = "";
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          loadedWorkbook = XLSX.read(data, { type: "array", cellDates: true });
+          fileStatus.textContent = `✅ Siap: ${file.name} (${loadedWorkbook.SheetNames.length} sheet)`;
+          keywordInput.disabled = false;
+          searchBtn.disabled = false;
+          keywordInput.focus();
+        } catch (err) {
+          fileStatus.textContent = `❌ Gagal membaca file Excel: ${err.message}`;
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Jalankan pencarian saat klik tombol atau tekan Enter
+    searchBtn.addEventListener("click", runSearch);
+    keywordInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") runSearch();
+    });
+
+    // 2. Helper format tanggal & angka (sama persis dengan versi Python)
+    function formatDateDDMMYYYY(d) {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function formatHeaderLabel(val) {
+      if (val instanceof Date && !isNaN(val)) {
+        return formatDateDDMMYYYY(val);
+      }
+      const s = String(val ?? "").trim().replace(/\n/g, " ");
+      if (s.length >= 10 && s[4] === "-" && s[7] === "-" && s.includes("00:00:00")) {
+        const parts = s.slice(0, 10).split("-");
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return s;
+    }
+
+    function formatCellValue(val) {
+      if (val === null || val === undefined) return "-";
+      if (val instanceof Date && !isNaN(val)) {
+        return formatDateDDMMYYYY(val);
+      }
+      if (typeof val === "number") {
+        if (Number.isInteger(val)) {
+          return Math.abs(val) >= 1000
+            ? val.toLocaleString("id-ID")
+            : String(val);
+        }
+        return val.toLocaleString("id-ID", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+      return String(val).trim().replace(/\n/g, " ");
+    }
+
+    // 3. Logika pencarian baris & pemetaan kolom (sama dengan search_records_in_workbook)
+    function searchRecordsInWorkbook(wb, keyword) {
+      const kwLower = keyword.trim().toLowerCase();
+      const records = [];
+
+      for (const sheetName of wb.SheetNames) {
+        const ws = wb.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
+        if (!rows || rows.length === 0) continue;
+
+        // Deteksi baris header (minimal 3 kolom teks tidak kosong di 15 baris pertama)
+        let headerIdx = 0;
+        const limit = Math.min(rows.length, 15);
+        for (let idx = 0; idx < limit; idx++) {
+          const r = rows[idx] || [];
+          const nonEmptyTexts = r.filter(
+            (c) => typeof c === "string" && c.trim().length > 0
+          );
+          if (nonEmptyTexts.length >= 3) {
+            headerIdx = idx;
+            break;
+          }
+        }
+
+        const headers = rows[headerIdx] || [];
+
+        for (let rIdx = headerIdx + 1; rIdx < rows.length; rIdx++) {
+          const row = rows[rIdx] || [];
+          const rowText = row
+            .filter((c) => c !== null && c !== undefined)
+            .map((c) => String(c).toLowerCase())
+            .join(" ");
+
+          if (!rowText.includes(kwLower)) continue;
+
+          let nikVal = "-";
+          let namaVal = keyword.toUpperCase();
+          const items = [];
+          let totalItem = null;
+
+          for (let colI = 0; colI < row.length; colI++) {
+            const cellVal = row[colI];
+            if (cellVal === null || cellVal === undefined || String(cellVal).trim() === "") {
+              continue;
+            }
+
+            const rawH =
+              colI < headers.length && headers[colI] !== null && headers[colI] !== undefined
+                ? headers[colI]
+                : `Kolom ${colI + 1}`;
+            const colTitle = formatHeaderLabel(rawH);
+            const valStr = formatCellValue(cellVal);
+            const titleLow = colTitle.toLowerCase();
+
+            if (titleLow.includes("nik") || titleLow === "id") {
+              nikVal = valStr;
+            } else if (titleLow.includes("nama")) {
+              namaVal = valStr;
+            } else if (
+              titleLow.includes("total") ||
+              titleLow.includes("jumlah") ||
+              titleLow.includes("bersih")
+            ) {
+              totalItem = [colTitle, valStr];
+            } else {
+              items.push([colTitle, valStr]);
+            }
+          }
+
+          if (items.length > 0 || totalItem) {
+            records.push({
+              sheet: sheetName,
+              rowNum: rIdx + 1,
+              nik: nikVal,
+              nama: namaVal,
+              items,
+              totalItem,
+            });
+            if (records.length >= 10) return records;
+          }
+        }
+      }
+      return records;
+    }
+
+    // 4. Menggambar kartu PNG resolusi 1080px di HTML5 Canvas (menggantikan PIL)
+    function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function renderSlipCardCanvas(record) {
+      const width = 1080;
+      const pad = 44;
+      const headerH = 155;
+      const infoH = 135;
+      const rowH = 46;
+
+      const items = record.items;
+      const totalItem = record.totalItem;
+
+      const half = Math.ceil(items.length / 2);
+      const leftItems = items.slice(0, half);
+      const rightItems = items.slice(half);
+      const tableRows = Math.max(leftItems.length, rightItems.length, 1);
+      const tableH = 54 + tableRows * rowH + 20;
+      const footerH = totalItem ? 115 : 55;
+      const height = headerH + infoH + tableH + footerH + 30;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Background utama
+      ctx.fillStyle = "#f4f7fb";
+      ctx.fillRect(0, 0, width, height);
+
+      // Header biru tua
+      ctx.fillStyle = "#163a6c";
+      ctx.fillRect(0, 0, width, headerH);
+
+      ctx.textBaseline = "top";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("RINCIAN DATA KARYAWAN / SLIP GAJI", pad, 34);
+
+      ctx.fillStyle = "#c3daf8";
+      ctx.font = "20px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(`Sheet: ${record.sheet}  •  Baris Excel #${record.rowNum}`, pad, 82);
+
+      // Kotak Info NIK & Nama
+      const yInfo = headerH + 20;
+      drawRoundedRect(ctx, pad, yInfo, width - pad * 2, infoH - 15, 14, "#ffffff", "#d7e0ec", 2);
+
+      ctx.fillStyle = "#5a697d";
+      ctx.font = "20px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(`NIK : ${record.nik}`, pad + 24, yInfo + 18);
+
+      ctx.fillStyle = "#12233e";
+      ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(record.nama, pad + 24, yInfo + 54);
+
+      // Kotak Tabel Rincian
+      const yTbl = yInfo + infoH + 5;
+      drawRoundedRect(ctx, pad, yTbl, width - pad * 2, tableH, 14, "#ffffff", "#d7e0ec", 2);
+
+      ctx.fillStyle = "#e8f0fc";
+      ctx.fillRect(pad + 2, yTbl + 2, width - pad * 2 - 4, 46);
+
+      ctx.fillStyle = "#163a6c";
+      ctx.font = "bold 21px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("Rincian Kolom & Nominal", pad + 22, yTbl + 12);
+
+      const midX = Math.floor(width / 2);
+      ctx.beginPath();
+      ctx.moveTo(midX, yTbl + 52);
+      ctx.lineTo(midX, yTbl + tableH - 12);
+      ctx.strokeStyle = "#e1e8f2";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      for (let idx = 0; idx < tableRows; idx++) {
+        const ry = yTbl + 54 + idx * rowH;
+        if (idx % 2 === 1) {
+          ctx.fillStyle = "#f9fbfe";
+          ctx.fillRect(pad + 6, ry, midX - pad - 10, rowH - 2);
+          ctx.fillRect(midX + 4, ry, width - pad - midX - 10, rowH - 2);
+        }
+
+        if (idx < leftItems.length) {
+          const [k, v] = leftItems[idx];
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#4b586c";
+          ctx.font = "19px 'Segoe UI', Arial, sans-serif";
+          ctx.fillText(k.slice(0, 24), pad + 20, ry + 11);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#142034";
+          ctx.font = "bold 19px 'Segoe UI', Arial, sans-serif";
+          ctx.fillText(v, midX - 20, ry + 11);
+        }
+
+        if (idx < rightItems.length) {
+          const [k, v] = rightItems[idx];
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#4b586c";
+          ctx.font = "19px 'Segoe UI', Arial, sans-serif";
+          ctx.fillText(k.slice(0, 24), midX + 20, ry + 11);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#142034";
+          ctx.font = "bold 19px 'Segoe UI', Arial, sans-serif";
+          ctx.fillText(v, width - pad - 20, ry + 11);
+        }
+      }
+
+      // Kotak Total / Bersih
+      if (totalItem) {
+        const yTot = yTbl + tableH + 18;
+        drawRoundedRect(ctx, pad, yTot, width - pad * 2, 76, 14, "#e6f6ec", "#8ccda5", 2);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#125f30";
+        ctx.font = "bold 24px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(totalItem[0].toUpperCase(), pad + 24, yTot + 23);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#0e5228";
+        ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText(totalItem[1], width - pad - 24, yTot + 20);
+      }
+
+      return canvas;
+    }
+
+    function runSearch() {
+      if (!loadedWorkbook) return;
+      const kw = keywordInput.value.trim();
+      if (kw.length < 2) {
+        resultsArea.innerHTML = `<div class="panel info-msg">⚠️ Ketik minimal <strong>2 huruf</strong> nama atau NIK yang ingin dicari.</div>`;
+        return;
+      }
+
+      const records = searchRecordsInWorkbook(loadedWorkbook, kw);
+      if (records.length === 0) {
+        resultsArea.innerHTML = `<div class="panel info-msg">❌ Kata kunci <strong>"${kw}"</strong> tidak ditemukan di file <strong>${loadedFileName}</strong>.</div>`;
+        return;
+      }
+
+      resultsArea.innerHTML = "";
+      records.forEach((rec) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "card-wrapper";
+
+        const canvas = renderSlipCardCanvas(rec);
+        wrapper.appendChild(canvas);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "btn btn-download";
+        dlBtn.textContent = `⬇️ Simpan Kartu PNG (${rec.nama})`;
+        dlBtn.onclick = () => {
+          const link = document.createElement("a");
+          const safeName = rec.nama.replace(/[^a-z0-9_-]/gi, "_");
+          link.download = `Slip_${safeName}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        };
+        wrapper.appendChild(dlBtn);
+
+        resultsArea.appendChild(wrapper);
+      });
+    }
+  </script>
+</body>
+</html>
