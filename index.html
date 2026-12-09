@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Libraries CDN -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -491,9 +491,12 @@
       cursor: not-allowed;
     }
     textarea.form-control {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.84rem;
       resize: vertical;
-      min-height: 220px;
-      line-height: 1.55;
+      min-height: 240px;
+      line-height: 1.6;
+      white-space: pre-wrap;
     }
     .search-row {
       display: flex;
@@ -744,7 +747,7 @@
       <p class="modal-sub">di Portal Utilitas Lengkap AR Super Tools</p>
       <div class="modal-quote">
         “Alat yang tepat membuat pekerjaan rumit menjadi ringan, cepat, dan terukur.”
-        <span>— Ayub Rahmandani (AR Developer)</span>
+        <span>— AR Developer</span>
       </div>
       <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">
         ⚡ MASUK KE PORTAL TOOLS
@@ -761,9 +764,8 @@
         Dukunganmu membantu pengembangan tools gratis agar terus bertambah.
       </p>
       <div style="background: #fff; padding: 14px; border-radius: 16px; display: inline-block; margin-bottom: 14px;">
-        <!-- Ganti src dengan gambar QRIS asli milikmu jika diinginkan -->
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://rahmanerka.my.id" alt="QRIS AR Developer" style="width: 170px; height: 170px; display: block;" />
-        <div style="color: #0f172a; font-size: 0.72rem; font-weight: 800; margin-top: 6px;">AR SERVICE / RAHMAN ERKA</div>
+        <div style="color: #0f172a; font-size: 0.72rem; font-weight: 800; margin-top: 6px;">AR DEVELOPER</div>
       </div>
       <button class="btn btn-dark" style="width: 100%;" onclick="toggleSupportModal(false)">Tutup</button>
     </div>
@@ -774,7 +776,7 @@
     <header class="glass-panel hero-header">
       <div class="hero-badge">⚡ Portal Utilitas All-in-One</div>
       <h1>AR Super Tools</h1>
-      <p class="hero-meta">Portal Utilitas Lengkap — Build by <strong>Ayub R</strong> (<span id="yr"></span>) • <strong>AR Developer</strong></p>
+      <p class="hero-meta">Portal Utilitas Lengkap — (<span id="yr"></span>) • <strong>AR Developer</strong></p>
 
       <div class="typewriter-box">
         <span id="typewriterText"></span>
@@ -808,7 +810,7 @@
       </div>
     </section>
 
-    <!-- GRID KARTU MENU (PENGGANTI NAV-TABS LAMA) -->
+    <!-- GRID KARTU MENU -->
     <nav class="tools-grid" id="toolsGrid"></nav>
 
     <!-- ==================== TAB 1: SLIP EXCEL ==================== -->
@@ -850,7 +852,7 @@
 
         <div class="input-group">
           <label for="mergedFileName">Nama File Hasil PDF</label>
-          <input type="text" id="mergedFileName" class="form-control" value="Berkas_Gabungan_Ayub" />
+          <input type="text" id="mergedFileName" class="form-control" value="Berkas_Gabungan_PDF" />
         </div>
 
         <div class="action-grid">
@@ -865,14 +867,39 @@
     <section id="tab-lamar" class="tab-pane">
       <div class="panel">
         <h2>✉️ Generator Email & Surat Lamaran Cepat</h2>
+
+        <!-- Data Pelamar (Bisa diisi siapa saja) -->
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
-            <label>Nama Perusahaan / PT</label>
-            <input type="text" id="lamarPt" class="form-control" placeholder="Contoh: PT Gajah Tunggal Tbk" oninput="updateLamaranPreview()" />
+            <label>Nama Lengkap Pelamar</label>
+            <input type="text" id="lamarNama" class="form-control" placeholder="Contoh: Budi Santoso" oninput="updateLamaranPreview()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Tempat, Tanggal Lahir</label>
+            <input type="text" id="lamarTtl" class="form-control" placeholder="Contoh: Jakarta, 12 Mei 2000" oninput="updateLamaranPreview()" />
+          </div>
+        </div>
+
+        <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Pendidikan Terakhir</label>
+            <input type="text" id="lamarPendidikan" class="form-control" placeholder="Contoh: SMK Teknik Mesin / S1 Manajemen" oninput="updateLamaranPreview()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Alamat / Domisili</label>
+            <input type="text" id="lamarDomisili" class="form-control" placeholder="Contoh: Kota Tangerang, Banten" oninput="updateLamaranPreview()" />
+          </div>
+        </div>
+
+        <!-- Data Perusahaan Tujuan -->
+        <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Nama Perusahaan / PT Tujuan</label>
+            <input type="text" id="lamarPt" class="form-control" placeholder="Contoh: PT Maju Jaya Sejahtera" oninput="updateLamaranPreview()" />
           </div>
           <div class="input-group" style="margin-bottom:0;">
             <label>Posisi yang Dilamar</label>
-            <input type="text" id="lamarPosisi" class="form-control" placeholder="Contoh: Operator Produksi" oninput="updateLamaranPreview()" />
+            <input type="text" id="lamarPosisi" class="form-control" placeholder="Contoh: Staff Administrasi / Operator" oninput="updateLamaranPreview()" />
           </div>
         </div>
 
@@ -883,12 +910,12 @@
           </div>
           <div class="input-group" style="margin-bottom:0;">
             <label>Format Subjek Email</label>
-            <input type="text" id="lamarSubjek" class="form-control" value="Lamaran Kerja - [Posisi] - Ayub Rahmandani" oninput="updateLamaranPreview()" />
+            <input type="text" id="lamarSubjek" class="form-control" oninput="updateLamaranPreview()" />
           </div>
         </div>
 
         <div class="input-group">
-          <label>Isi Badan Email / Surat Lamaran (Bisa Diedit Langsung)</label>
+          <label>Isi Badan Email / Surat Lamaran (Titik Dua Rapi & Bisa Diedit)</label>
           <textarea id="lamarBody" class="form-control"></textarea>
         </div>
 
@@ -905,8 +932,9 @@
       <div class="panel">
         <h2>🌦️ Radar Hujan & Citra Awan Real-Time</h2>
         <div class="loc-chips">
-          <button class="btn btn-sm" onclick="focusRadar(-6.2000, 106.6050, 'Cibodas, Tangerang')">📍 Cibodas, Tangerang</button>
-          <button class="btn btn-sm" onclick="focusRadar(-7.4265, 111.0222, 'Sragen, Jawa Tengah')">📍 Sragen, Jateng</button>
+          <button class="btn btn-sm" onclick="focusRadar(-6.2088, 106.8456, 'Jakarta')">📍 Jakarta</button>
+          <button class="btn btn-sm" onclick="focusRadar(-7.2575, 112.7521, 'Surabaya')">📍 Surabaya</button>
+          <button class="btn btn-sm" onclick="focusRadar(-6.9175, 107.6191, 'Bandung')">📍 Bandung</button>
           <button class="btn btn-sm btn-green" onclick="useMyGPS()">🛰️ Lokasi GPS Saya</button>
         </div>
         <div class="status-text" id="cuacaStatus" style="margin-top:0;">Menampilkan radar presipitasi langsung (RainViewer).</div>
@@ -985,17 +1013,17 @@
     <!-- RUNNING TEXT -->
     <div class="glass-panel marquee-box">
       <div class="marquee-text">
-        ⚡ Selamat datang di AR Super Tools • Semua proses file Excel, Gabung PDF, dan Patch Video berjalan 100% lokal di browser tanpa diunggah ke server • Built by Ayub Rahmandani (AR Developer).
+        ⚡ Selamat datang di AR Super Tools • Semua proses file Excel, Gabung PDF, dan Patch Video berjalan 100% lokal di browser tanpa diunggah ke server • Built by AR Developer.
       </div>
     </div>
 
     <!-- QUOTE CARD -->
     <div class="glass-panel quote-card">
       <h4>“Kerjakan Lebih Cerdas, Jika Ingin Hasil Lebih Maksimal”</h4>
-      <p>By AR Developer • Ayub Rahmandani</p>
+      <p>By AR Developer</p>
     </div>
 
-    <div class="footer-note">AR Developer • Ayub Rahmandani © <span id="yrFooter"></span></div>
+    <div class="footer-note">AR Developer © <span id="yrFooter"></span></div>
   </div>
 
   <script>
@@ -1031,7 +1059,7 @@
         title: "Cuaca",
         icon: "🌦️",
         badge: "Radar",
-        desc: "Pantau radar hujan & citra awan real-time untuk Tangerang & Sragen."
+        desc: "Pantau radar hujan & citra awan real-time berdasarkan lokasi atau GPS."
       },
       {
         id: "tiktok",
@@ -1570,7 +1598,7 @@
         const pdfBytes = await mergedPdf.save();
         const blob = new Blob([pdfBytes], { type: "application/pdf" });
         const link = document.createElement("a");
-        const outName = (document.getElementById("mergedFileName").value.trim() || "Berkas_Gabungan") + ".pdf";
+        const outName = (document.getElementById("mergedFileName").value.trim() || "Berkas_Gabungan_PDF") + ".pdf";
         link.href = URL.createObjectURL(blob);
         link.download = outName;
         link.click();
@@ -1582,11 +1610,16 @@
       }
     });
 
-    // ==================== LOGIKA TAB 3: LAMARAN KERJA ====================
+    // ==================== LOGIKA TAB 3: LAMARAN KERJA (UMUM & TITIK DUA RAPI) ====================
     function updateLamaranPreview() {
+      const nama = document.getElementById("lamarNama").value.trim() || "[Nama Lengkap Anda]";
+      const ttl = document.getElementById("lamarTtl").value.trim() || "[Tempat, Tanggal Lahir]";
+      const pend = document.getElementById("lamarPendidikan").value.trim() || "[Pendidikan Terakhir]";
+      const dom = document.getElementById("lamarDomisili").value.trim() || "[Alamat / Domisili]";
       const pt = document.getElementById("lamarPt").value.trim() || "[Nama Perusahaan]";
       const pos = document.getElementById("lamarPosisi").value.trim() || "[Posisi yang Dilamar]";
-      document.getElementById("lamarSubjek").value = `Lamaran Kerja - ${pos} - Ayub Rahmandani`;
+
+      document.getElementById("lamarSubjek").value = `Lamaran Kerja - ${pos} - ${nama}`;
 
       document.getElementById("lamarBody").value =
 `Yth. Bapak/Ibu HRD
@@ -1597,12 +1630,12 @@ Dengan hormat,
 
 Sehubungan dengan informasi lowongan pekerjaan yang tersedia di ${pt}, saya yang bertanda tangan di bawah ini:
 
-Nama              : Ayub Rahmandani
-Tempat, Tgl Lahir : Sragen, 26 September 2003
-Pendidikan        : SMK Negeri 1 Mondokan (Teknik Komputer & Jaringan)
-Domisili          : Kecamatan Cibodas, Kota Tangerang
+Nama                : ${nama}
+Tempat, Tgl Lahir   : ${ttl}
+Pendidikan          : ${pend}
+Domisili            : ${dom}
 
-Bermaksud mengajukan lamaran pekerjaan untuk mengisi posisi ${pos} di ${pt}. Saya memiliki pengalaman kerja di lingkungan industri manufaktur serta terbiasa bekerja dengan target, ketelitian tinggi, dan sistem kerja shift.
+Bermaksud mengajukan lamaran pekerjaan untuk mengisi posisi ${pos} di ${pt}. Saya memiliki motivasi kerja yang tinggi, mampu bekerja secara individu maupun dalam tim, serta cepat beradaptasi dengan lingkungan kerja baru.
 
 Sebagai bahan pertimbangan, bersama email ini saya lampirkan berkas CV dan dokumen pendukung lainnya dalam format PDF.
 
@@ -1610,7 +1643,7 @@ Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap seleksi sela
 
 Hormat saya,
 
-Ayub Rahmandani`;
+${nama}`;
     }
     updateLamaranPreview();
 
@@ -1634,12 +1667,12 @@ Ayub Rahmandani`;
     let radarMarker = null;
 
     async function initRadarMap() {
-      radarMapObj = L.map("radarMap").setView([-6.2000, 106.6050], 9);
+      radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 8);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap",
       }).addTo(radarMapObj);
 
-      radarMarker = L.marker([-6.2000, 106.6050]).addTo(radarMapObj).bindPopup("Cibodas, Tangerang").openPopup();
+      radarMarker = L.marker([-6.2088, 106.8456]).addTo(radarMapObj).bindPopup("Jakarta").openPopup();
 
       try {
         const res = await fetch("https://api.rainviewer.com/public/weather-maps.json");
