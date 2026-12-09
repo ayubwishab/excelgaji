@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>AR Super Tools — Portal 18 Utilitas Lengkap | AR Developer</title>
+  <title>AR Super Tools — Portal 23 Utilitas Lengkap & CPNS SSCASN | AR Developer</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Libraries CDN -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -23,7 +23,7 @@
   <style>
     :root {
       --bg-base: #070b14;
-      --bg-surface: rgba(15, 22, 38, 0.86);
+      --bg-surface: rgba(15, 22, 38, 0.88);
       --bg-card: #11192c;
       --bg-input: #0a101d;
       --border: rgba(255, 255, 255, 0.09);
@@ -53,7 +53,7 @@
       overflow-x: hidden;
     }
 
-    .container { max-width: 1000px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
 
     .glass-panel {
       background: var(--bg-surface);
@@ -108,7 +108,7 @@
     .hero-meta { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
     .hero-meta strong { color: #fff; }
     .typewriter-box {
-      max-width: 500px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px;
+      max-width: 520px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px;
       background: rgba(7, 11, 20, 0.75); border: 1px solid var(--border);
       font-size: 0.82rem; font-weight: 600; color: var(--accent-blue); min-height: 36px;
     }
@@ -132,6 +132,9 @@
     }
     .cat-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
     .cat-chip.active { background: rgba(245, 158, 11, 0.18); border-color: var(--accent-gold); color: var(--accent-gold-light); }
+    .cat-chip.cpns-highlight { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .cat-chip.cpns-highlight.active { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fff; }
+
     .search-input-wrap { position: relative; }
     .search-input-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.95rem; color: var(--muted); }
     .hub-search-input {
@@ -140,7 +143,7 @@
     }
     .hub-search-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14); }
 
-    /* Grid Cards (3 Columns Desktop) */
+    /* Grid Cards */
     .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
     @media (max-width: 768px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .tools-grid { grid-template-columns: 1fr; } .hero-header h1 { font-size: 1.65rem; } }
@@ -166,6 +169,7 @@
       font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.22);
     }
+    .card-badge.cpns { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
     .star-btn {
       width: 27px; height: 27px; border-radius: 8px; border: 1px solid var(--border);
       background: rgba(7, 11, 20, 0.7); color: #64748b; font-size: 0.9rem; cursor: pointer;
@@ -262,6 +266,37 @@
     .spec-label { font-size: 0.74rem; color: var(--muted); }
     .spec-val { font-size: 0.95rem; font-weight: 700; color: #fff; margin-top: 3px; }
 
+    /* CPNS CAT Quiz Styles */
+    .cat-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .cat-q-card {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    }
+    .cat-option {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 8px; color: #e2e8f0; cursor: pointer; transition: 0.15s; font-size: 0.88rem;
+    }
+    .cat-option:hover { border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.08); }
+    .cat-option.selected { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.15); color: #fff; font-weight: 600; }
+    .cat-num-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .cat-num-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-input); color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-num-btn.answered { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
+    .cat-num-btn.current { border-color: var(--accent-gold); color: var(--accent-gold-light); box-shadow: 0 0 0 2px rgba(245,158,11,0.3); }
+
+    /* Checklist CPNS */
+    .chk-row {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+    }
+    .chk-row input { width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; }
+    .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+
     /* Drawing Canvas */
     .draw-board { width: 100%; border-radius: 14px; border: 2px dashed rgba(245, 158, 11, 0.4); touch-action: none; cursor: crosshair; display: block; }
     .color-palette { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -290,15 +325,12 @@
       text-align: center; color: var(--accent-gold-light); margin: 14px 0; letter-spacing: 0.05em;
     }
 
-    /* Checkerboard for Transparent Preview */
     .checker-bg {
       background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
         linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
         linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-      background-color: #f8fafc;
+      background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; background-color: #f8fafc;
     }
 
     /* Marquee & Footer */
@@ -321,12 +353,12 @@
     <div class="glass-panel modal-box">
       <p class="modal-tag">• AR DEVELOPER PORTAL •</p>
       <h2 class="modal-title">Selamat Datang</h2>
-      <p class="modal-sub">18 Utilitas Lengkap untuk Pelajar, Mahasiswa, Guru, Pekerja, HR, UMKM & Keluarga</p>
+      <p class="modal-sub">23 Utilitas Lengkap: CPNS SSCASN, Pekerja, Pelajar, UMKM & Keluarga</p>
       <div class="modal-quote">
-        “Satu portal ringan untuk membantu pekerjaan harian semua kalangan — cepat, gratis, dan 100% aman diproses di browser.”
+        “Satu portal ringan untuk membantu persiapan CPNS, pekerjaan admin/HR, belajar siswa/mahasiswa, hingga UMKM — gratis dan aman di browser.”
         <span>— AR Developer</span>
       </div>
-      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 18 TOOLS</button>
+      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 23 TOOLS</button>
     </div>
   </div>
 
@@ -349,7 +381,7 @@
   <div class="container">
     <!-- HERO HEADER -->
     <header class="glass-panel hero-header">
-      <div class="hero-badge">⚡ 18 Utilitas Lengkap • All-in-One</div>
+      <div class="hero-badge">⚡ 23 Utilitas Lengkap • CPNS & All-in-One</div>
       <h1>AR Super Tools</h1>
       <p class="hero-meta">Portal Utilitas Untuk Semua Kalangan (<span id="yr"></span>) • <strong>AR Developer</strong></p>
       <div class="typewriter-box"><span id="typewriterText"></span></div>
@@ -364,7 +396,8 @@
     <section class="filter-bar">
       <div class="filter-top">
         <div class="cat-chips">
-          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (18)</button>
+          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (23)</button>
+          <button type="button" class="cat-chip cpns-highlight" onclick="setCategory('cpns', this)">🏛️ CPNS & ASN (5)</button>
           <button type="button" class="cat-chip" onclick="setCategory('kerja', this)">💼 Pekerja, Admin & HR</button>
           <button type="button" class="cat-chip" onclick="setCategory('edukasi', this)">🎓 Siswa, Mahasiswa & Guru</button>
           <button type="button" class="cat-chip" onclick="setCategory('anak', this)">🧸 Anak & Keluarga</button>
@@ -374,15 +407,160 @@
       </div>
       <div class="search-input-wrap">
         <span>🔍</span>
-        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 18 alat (Slip Excel, Pas Foto Merah/Biru, OCR Foto ke Teks, Lembur/BPJS, Pomodoro, Spin Wheel, Anak)..." oninput="renderMenuCards()" />
+        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 23 alat (Preset SSCASN, Simulator CAT SKD, Tes Koran Kraepelin, Pernyataan 5 Poin, Slip Excel, OCR)..." oninput="renderMenuCards()" />
       </div>
     </section>
 
-    <!-- GRID KARTU 18 MENU -->
+    <!-- GRID KARTU 23 MENU -->
     <nav class="tools-grid" id="toolsGrid"></nav>
 
-    <!-- ==================== 1. SLIP EXCEL ==================== -->
-    <section id="tab-excel" class="tab-pane active">
+    <!-- ==================== MODUL KHUSUS 1: PRESET DOKUMEN SSCASN ==================== -->
+    <section id="tab-sscasn-doc" class="tab-pane active">
+      <div class="panel">
+        <h2>🏛️ Preset Dokumen SSCASN Otomatis (1-Klik Sesuai Aturan BKN)</h2>
+        <div class="input-group">
+          <label>1. Pilih Jenis Berkas Resmi SSCASN</label>
+          <select id="sscasnPresetSelect" class="form-control" onchange="updateSscasnPresetInfo()">
+            <option value="swafoto">🤳 Swafoto / Selfie SSCASN (JPG • Maksimal 200 KB)</option>
+            <option value="pasfoto">👔 Pas Foto Formal Latar Merah 4x6 (JPG • Maksimal 200 KB)</option>
+            <option value="ktp">🪪 Scan KTP / Surat Keterangan Dukcapil (JPG • Maksimal 200 KB)</option>
+            <option value="ijazah">🎓 Scan Ijazah & Serdik/STR (Gabung Multi-Halaman PDF • Maks 800 KB)</option>
+            <option value="transkrip">📑 Scan Transkrip Nilai (Gabung Multi-Halaman PDF • Maks 1000 KB)</option>
+            <option value="surat">✉️ Surat Lamaran / Pernyataan Instansi (PDF • Maks 300 KB)</option>
+          </select>
+        </div>
+        <div id="sscasnRuleBanner" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:11px 14px; font-size:0.82rem; color:#bae6fd; margin-bottom:14px;">
+          Ketentuan BKN: Format <strong>.JPG / .JPEG</strong>, ukuran file otomatis dikunci di bawah <strong>200 KB</strong> agar lolos validasi portal SSCASN.
+        </div>
+
+        <label class="upload-area">
+          <input type="file" id="sscasnFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" multiple />
+          <div style="font-size: 2rem; margin-bottom: 6px;">📤</div>
+          <div><strong>Pilih Foto (JPG/PNG) atau File PDF Berkas Anda</strong></div>
+          <div class="upload-sub">Untuk Ijazah / Transkrip bisa pilih banyak halaman sekaligus untuk digabung menjadi 1 PDF</div>
+        </label>
+
+        <div id="pasFotoMerahOption" style="display:none; margin-top:12px;">
+          <label style="font-size:0.82rem; color:#cbd5e1; font-weight:600;">Toleransi Hapus Latar Asli Pas Foto (<span id="sscasnTolVal">45</span>):</label>
+          <input type="range" id="sscasnPasTol" min="15" max="110" value="45" class="form-control" style="padding:8px;" oninput="document.getElementById('sscasnTolVal').textContent=this.value; processSscasnFiles();" />
+        </div>
+
+        <div class="status-text" id="sscasnStatus">Belum ada file berkas dipilih.</div>
+        <div id="sscasnDownloadBox" style="display:none; margin-top:14px;">
+          <button type="button" class="btn btn-green" style="width:100%;" id="sscasnDownloadBtn">⬇️ Unduh Berkas Siap Upload SSCASN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL KHUSUS 2: SIMULATOR CAT SKD CPNS ==================== -->
+    <section id="tab-cat-skd" class="tab-pane">
+      <div class="panel">
+        <h2>🖥️ Simulator CAT SKD CPNS (TWK • TIU • TKP + Passing Grade BKN)</h2>
+        <div class="cat-topbar">
+          <div>
+            <span style="font-size:0.75rem; color:var(--muted);">Subtes Aktif:</span>
+            <strong id="catSubtestBadge" style="color:var(--accent-gold-light); margin-left:4px;">TWK (Wawasan Kebangsaan)</strong>
+          </div>
+          <div>
+            <span style="font-size:0.75rem; color:var(--muted);">Sisa Waktu:</span>
+            <strong id="catTimerDisplay" style="font-family:'JetBrains Mono',monospace; color:#34d399; font-size:1.05rem; margin-left:4px;">15:00</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-green" onclick="finishCatExam()">🏁 Selesai & Lihat Nilai</button>
+        </div>
+
+        <div id="catExamArea">
+          <div class="cat-q-card">
+            <div style="font-size:0.78rem; color:var(--accent-blue); font-weight:700; margin-bottom:6px;" id="catQNumber">Soal 1 dari 15</div>
+            <div style="font-size:0.95rem; line-height:1.6; color:#fff; margin-bottom:14px;" id="catQText">Memuat soal...</div>
+            <div id="catOptionsBox"></div>
+          </div>
+
+          <div class="action-grid" style="margin-top:0;">
+            <button type="button" class="btn btn-dark" onclick="navCatQuestion(-1)">⬅️ Sebelumnya</button>
+            <button type="button" class="btn" onclick="navCatQuestion(1)">Selanjutnya ➡️</button>
+          </div>
+          <div class="cat-num-grid" id="catNumNav"></div>
+        </div>
+
+        <div id="catResultArea" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL KHUSUS 3: TES KORAN / KRAEPELIN DIGITAL ==================== -->
+    <section id="tab-kraepelin" class="tab-pane">
+      <div class="panel" style="text-align:center;">
+        <h2>🔢 Tes Koran / Pauli / Kraepelin Digital (Psikotes SKB)</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+          Jumlahkan <strong>dua angka yang tampil</strong>, lalu ketik <strong>digit satuannya saja</strong> (Contoh: 7 + 8 = 15 ➔ ketik <strong>5</strong>). Waktu 30 detik!
+        </p>
+        <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="spec-box"><div class="spec-label">Sisa Waktu</div><div class="spec-val" id="kraeTime">30 dtk</div></div>
+          <div class="spec-box"><div class="spec-label">Benar (Kecepatan)</div><div class="spec-val" style="color:#34d399;" id="kraeCorrect">0</div></div>
+          <div class="spec-box"><div class="spec-label">Salah (Ketelitian)</div><div class="spec-val" style="color:#fb7185;" id="kraeWrong">0</div></div>
+        </div>
+
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:18px; padding:24px; max-width:340px; margin:14px auto;">
+          <div id="kraeNumbers" style="font-family:'JetBrains Mono',monospace; font-size:2.6rem; font-weight:800; color:#fff; line-height:1.2;">
+            7<br>+<br>8
+          </div>
+          <input type="number" id="kraeInput" class="form-control" style="text-align:center; font-size:1.4rem; font-weight:800; margin-top:14px;" placeholder="0 - 9" disabled oninput="handleKraepelinInput(this.value)" />
+        </div>
+        <button type="button" class="btn btn-green" id="kraeStartBtn" onclick="startKraepelinTest()">▶️ Mulai Tes Koran (30 Detik)</button>
+        <div class="status-text" id="kraeSummary"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL KHUSUS 4: SURAT LAMARAN & PERNYATAAN 5 POIN CPNS ==================== -->
+    <section id="tab-cpns-surat" class="tab-pane">
+      <div class="panel">
+        <h2>📜 Generator Surat Lamaran & Surat Pernyataan 5 Poin CPNS</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Jenis Dokumen Resmi</label>
+            <select id="cpnsDocType" class="form-control" onchange="renderCpnsLetter()">
+              <option value="5poin">Surat Pernyataan 5 Poin BKN</option>
+              <option value="lamaran">Surat Lamaran CPNS Instansi</option>
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Nama Lengkap (Sesuai KTP/Ijazah)</label><input type="text" id="cpnsNama" class="form-control" placeholder="Nama Lengkap + Gelar" oninput="renderCpnsLetter()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Tempat, Tanggal Lahir</label><input type="text" id="cpnsTtl" class="form-control" placeholder="Sragen, 26 September 2003" oninput="renderCpnsLetter()" /></div>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="input-group" style="margin-bottom:0;"><label>Pendidikan / Kualifikasi</label><input type="text" id="cpnsPend" class="form-control" placeholder="S1 Administrasi Kesehatan" oninput="renderCpnsLetter()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Jabatan yang Dilamar</label><input type="text" id="cpnsJabatan" class="form-control" placeholder="Administrator Kesehatan Ahli Pertama" oninput="renderCpnsLetter()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Instansi Tujuan & Kota</label><input type="text" id="cpnsInstansi" class="form-control" placeholder="Kementerian Kesehatan RI / Jakarta" oninput="renderCpnsLetter()" /></div>
+        </div>
+        <div class="input-group" style="margin-top:12px;">
+          <label>Draf Surat Resmi (Siap Salin ke Word & Tempel e-Meterai Rp 10.000)</label>
+          <textarea id="cpnsLetterBody" class="form-control" style="min-height:260px;"></textarea>
+        </div>
+        <button type="button" class="btn" style="width:100%;" onclick="navigator.clipboard.writeText(document.getElementById('cpnsLetterBody').value); document.getElementById('cpnsLetterStatus').textContent='✅ Draf surat CPNS berhasil disalin!';">📋 Salin Teks Surat CPNS</button>
+        <div class="status-text" id="cpnsLetterStatus"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL KHUSUS 5: CHECKLIST SSCASN & KALKULATOR SKD 40% + SKB 60% ==================== -->
+    <section id="tab-cpns-skor" class="tab-pane">
+      <div class="panel">
+        <h2>⚖️ Kalkulator Nilai Akhir (SKD 40% + SKB 60%) & Checklist SSCASN</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;"><label>Total Skor SKD Anda (Maks 550)</label><input type="number" id="skorSkdInput" class="form-control" value="415" max="550" oninput="calcCpnsFinalScore()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Skor SKB CAT / Rata-rata (Skala 100)</label><input type="number" id="skorSkbInput" class="form-control" value="82" max="100" oninput="calcCpnsFinalScore()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Skor SKD Tertinggi di Formasi (Opsional)</label><input type="number" id="skorSkdMaxInput" class="form-control" value="550" max="550" oninput="calcCpnsFinalScore()" /></div>
+        </div>
+        <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr); margin-top:14px;">
+          <div class="spec-box"><div class="spec-label">Bobot SKD (40%)</div><div class="spec-val" id="resBobotSkd">0.00</div></div>
+          <div class="spec-box"><div class="spec-label">Bobot SKB (60%)</div><div class="spec-val" id="resBobotSkb">0.00</div></div>
+          <div class="spec-box"><div class="spec-label">Nilai Integrasi Akhir</div><div class="spec-val" style="color:#fcd34d; font-size:1.15rem;" id="resTotalIntegrasi">0.00</div></div>
+        </div>
+
+        <h3 style="margin:18px 0 10px; font-size:0.98rem; color:var(--accent-gold-light);">📋 Checklist Berkas Wajib SSCASN (Tersimpan Otomatis)</h3>
+        <div id="sscasnChecklistBox"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SLIP EXCEL ==================== -->
+    <section id="tab-excel" class="tab-pane">
       <div class="panel">
         <h2>📊 Pencari Data & Kartu Slip Excel</h2>
         <label class="upload-area">
@@ -400,7 +578,7 @@
       <div id="excelResults"></div>
     </section>
 
-    <!-- ==================== 2. GABUNG PDF ==================== -->
+    <!-- ==================== 7. GABUNG PDF ==================== -->
     <section id="tab-pdf" class="tab-pane">
       <div class="panel">
         <h2>📑 Gabung Foto & PDF Jadi Satu File</h2>
@@ -423,10 +601,10 @@
       </div>
     </section>
 
-    <!-- ==================== 3. SURAT LAMARAN ==================== -->
+    <!-- ==================== 8. SURAT LAMARAN UMUM ==================== -->
     <section id="tab-lamar" class="tab-pane">
       <div class="panel">
-        <h2>✉️ Generator Email & Surat Lamaran Cepat</h2>
+        <h2>✉️ Generator Email & Surat Lamaran Kerja Umum</h2>
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;"><label>Nama Lengkap Pelamar</label><input type="text" id="lamarNama" class="form-control" placeholder="Contoh: Budi Santoso" oninput="updateLamaranPreview()" /></div>
           <div class="input-group" style="margin-bottom:0;"><label>Tempat, Tanggal Lahir</label><input type="text" id="lamarTtl" class="form-control" placeholder="Contoh: Jakarta, 12 Mei 2000" oninput="updateLamaranPreview()" /></div>
@@ -444,7 +622,7 @@
           <div class="input-group" style="margin-bottom:0;"><label>Format Subjek Email</label><input type="text" id="lamarSubjek" class="form-control" oninput="updateLamaranPreview()" /></div>
         </div>
         <div class="input-group">
-          <label>Isi Badan Email / Surat Lamaran (Titik Dua Rapi & Bisa Diedit)</label>
+          <label>Isi Badan Email / Surat Lamaran</label>
           <textarea id="lamarBody" class="form-control"></textarea>
         </div>
         <div class="action-grid">
@@ -455,7 +633,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. TANDA TANGAN DIGITAL & CAP STEMPEL TRANSPARAN ==================== -->
+    <!-- ==================== 9. TANDA TANGAN DIGITAL & CAP STEMPEL TRANSPARAN ==================== -->
     <section id="tab-ttd" class="tab-pane">
       <div class="panel">
         <h2>✍️ Tanda Tangan Digital & Cap Stempel Transparan (.PNG)</h2>
@@ -463,8 +641,6 @@
           <button type="button" class="btn btn-sm" onclick="switchSignMode('draw')">✍️ Gambar Langsung di Layar</button>
           <button type="button" class="btn btn-sm btn-dark" onclick="switchSignMode('upload')">📷 Hapus Background Foto TTD / Stempel</button>
         </div>
-
-        <!-- Mode A: Gambar Langsung -->
         <div id="signDrawMode">
           <div class="color-palette">
             <span style="font-size: 0.78rem; color: var(--muted);">Warna Tinta:</span>
@@ -478,8 +654,6 @@
             <button type="button" class="btn btn-green" onclick="downloadSignPng('signCanvas')">⬇️ Simpan PNG Transparan</button>
           </div>
         </div>
-
-        <!-- Mode B: Upload Foto Kertas Putih -> Transparan -->
         <div id="signUploadMode" style="display:none;">
           <label class="upload-area">
             <input type="file" id="stampPhotoInput" accept="image/*" />
@@ -497,7 +671,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. KOMPRES FOTO & PDF (KB TARGET) ==================== -->
+    <!-- ==================== 10. KOMPRES FOTO & PDF (KB TARGET) ==================== -->
     <section id="tab-kompres" class="tab-pane">
       <div class="panel">
         <h2>🗜️ Kompres Ukuran Foto & PDF (Target KB)</h2>
@@ -505,16 +679,15 @@
           <input type="file" id="compressFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" />
           <div style="font-size: 2rem; margin-bottom: 6px;">📁</div>
           <div><strong>Pilih Foto (JPG/PNG) atau Dokumen PDF</strong></div>
-          <div class="upload-sub">Cocok untuk syarat upload CPNS, lamaran kerja, atau sistem kampus (maks 200 KB / 500 KB)</div>
+          <div class="upload-sub">Perkecil file otomatis menyesuaikan batas maksimal KB</div>
         </label>
-
         <div class="action-grid" style="margin-top: 14px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Target Ukuran Maksimal (KB)</label>
             <select id="targetKbSelect" class="form-control" onchange="runSmartCompress()">
-              <option value="150">Maksimal 150 KB (Pas Foto / KTP)</option>
-              <option value="200" selected>Maksimal 200 KB (Standar CPNS / HR)</option>
-              <option value="500">Maksimal 500 KB (Dokumen / Ijazah)</option>
+              <option value="150">Maksimal 150 KB</option>
+              <option value="200" selected>Maksimal 200 KB</option>
+              <option value="500">Maksimal 500 KB</option>
               <option value="1000">Maksimal 1 MB (1000 KB)</option>
             </select>
           </div>
@@ -527,7 +700,6 @@
             </select>
           </div>
         </div>
-
         <div class="status-text" id="compressStatus">Belum ada file dipilih.</div>
         <div id="compressActionArea" style="display:none; margin-top: 14px;">
           <button class="btn btn-green" style="width:100%;" id="downloadCompBtn">⬇️ Unduh File Hasil Kompres</button>
@@ -535,7 +707,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. QR CODE, WIFI & BARCODE ==================== -->
+    <!-- ==================== 11. QR CODE, WIFI & BARCODE ==================== -->
     <section id="tab-qr" class="tab-pane">
       <div class="panel">
         <h2>📲 Generator QR Code, WiFi & Barcode Inventaris</h2>
@@ -559,14 +731,12 @@
             </div>
           </div>
         </div>
-
         <div style="text-align: center;">
           <div class="qr-output-wrap">
             <div id="qrcodeContainer"></div>
             <svg id="barcodeSvg" style="display:none;"></svg>
           </div>
         </div>
-
         <div class="action-grid">
           <button type="button" class="btn" onclick="copyQrText()">📋 Salin Teks / Payload</button>
           <button type="button" class="btn btn-green" onclick="downloadQrOrBarcode()">⬇️ Unduh Gambar (.PNG)</button>
@@ -575,48 +745,25 @@
       </div>
     </section>
 
-    <!-- ==================== 7. KALKULATOR LEMBUR, BPJS & PPH 21 ==================== -->
+    <!-- ==================== 12. KALKULATOR LEMBUR, BPJS & PPH 21 ==================== -->
     <section id="tab-lembur" class="tab-pane">
       <div class="panel">
-        <h2>🧮 Kalkulator Lembur Depnaker, BPJS & Estimasi PPh 21</h2>
+        <h2>🧮 Kalkulator Lembur Depnaker, BPJS & Estimasi Take Home Pay</h2>
         <div class="grid-3">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Gaji Pokok + Tunjangan Tetap (Rp)</label>
-            <input type="number" id="calcGajiPokok" class="form-control" value="5000000" oninput="calculatePayroll()" />
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Total Jam Lembur Hari Kerja</label>
-            <input type="number" id="calcJamBiasa" class="form-control" value="10" min="0" oninput="calculatePayroll()" />
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Total Jam Lembur Hari Libur</label>
-            <input type="number" id="calcJamLibur" class="form-control" value="8" min="0" oninput="calculatePayroll()" />
-          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Gaji Pokok + Tunjangan Tetap (Rp)</label><input type="number" id="calcGajiPokok" class="form-control" value="5000000" oninput="calculatePayroll()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Total Jam Lembur Hari Kerja</label><input type="number" id="calcJamBiasa" class="form-control" value="10" min="0" oninput="calculatePayroll()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Total Jam Lembur Hari Libur</label><input type="number" id="calcJamLibur" class="form-control" value="8" min="0" oninput="calculatePayroll()" /></div>
         </div>
-
         <div class="spec-grid" style="margin-top: 16px;">
-          <div class="spec-box">
-            <div class="spec-label">Upah Lembur Sejam (1/173)</div>
-            <div class="spec-val" id="resUpahSejam">Rp 0</div>
-          </div>
-          <div class="spec-box">
-            <div class="spec-label">Total Uang Lembur</div>
-            <div class="spec-val" style="color:#34d399;" id="resTotalLembur">Rp 0</div>
-          </div>
-          <div class="spec-box">
-            <div class="spec-label">Potongan BPJS (Kes 1% + JHT 2% + JP 1%)</div>
-            <div class="spec-val" style="color:#fb7185;" id="resPotonganBpjs">- Rp 0</div>
-          </div>
-          <div class="spec-box">
-            <div class="spec-label">Estimasi Take Home Pay (Bersih)</div>
-            <div class="spec-val" style="color:#fcd34d; font-size:1.15rem;" id="resThp">Rp 0</div>
-          </div>
+          <div class="spec-box"><div class="spec-label">Upah Lembur Sejam (1/173)</div><div class="spec-val" id="resUpahSejam">Rp 0</div></div>
+          <div class="spec-box"><div class="spec-label">Total Uang Lembur</div><div class="spec-val" style="color:#34d399;" id="resTotalLembur">Rp 0</div></div>
+          <div class="spec-box"><div class="spec-label">Potongan BPJS (Kes 1% + JHT 2% + JP 1%)</div><div class="spec-val" style="color:#fb7185;" id="resPotonganBpjs">- Rp 0</div></div>
+          <div class="spec-box"><div class="spec-label">Estimasi Take Home Pay (Bersih)</div><div class="spec-val" style="color:#fcd34d; font-size:1.15rem;" id="resThp">Rp 0</div></div>
         </div>
-        <p style="font-size:0.75rem; color:var(--muted); margin:0;">*Simulasi mengacu pada Kepmenaker No. 102/MEN/VI/2004 (1/173 × upah sebulan) dan iuran standar BPJS pekerja (4%).</p>
       </div>
     </section>
 
-    <!-- ==================== 8. FOTO KE TEKS (OCR BAHASA INDONESIA) ==================== -->
+    <!-- ==================== 13. FOTO KE TEKS (OCR) ==================== -->
     <section id="tab-ocr" class="tab-pane">
       <div class="panel">
         <h2>📷 Foto ke Teks (OCR Bahasa Indonesia & Inggris)</h2>
@@ -635,7 +782,7 @@
       </div>
     </section>
 
-    <!-- ==================== 9. PEMBAGI KELOMPOK & SPIN WHEEL ==================== -->
+    <!-- ==================== 14. PEMBAGI KELOMPOK & SPIN WHEEL ==================== -->
     <section id="tab-kelompok" class="tab-pane">
       <div class="panel">
         <h2>🎡 Pembagi Kelompok Acak & Roda Putar (Spin Wheel)</h2>
@@ -657,7 +804,6 @@ Hendra</textarea>
               <button type="button" class="btn" onclick="generateRandomGroups()">🔀 Bagi Kelompok</button>
             </div>
           </div>
-
           <div style="text-align:center;">
             <canvas id="wheelCanvas" width="320" height="320" style="max-width:270px; margin:0 auto; display:block;"></canvas>
             <button type="button" class="btn btn-green" style="width:100%; margin-top:10px;" onclick="spinTheWheel()">🎡 PUTAR SPIN WHEEL</button>
@@ -668,7 +814,7 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 10. PENGHITUNG KATA & PERAPI TEKS ==================== -->
+    <!-- ==================== 15. PENGHITUNG KATA & PERAPI SPASI ==================== -->
     <section id="tab-teks" class="tab-pane">
       <div class="panel">
         <h2>📝 Penghitung Kata, Karakter & Perapi Spasi PDF</h2>
@@ -693,7 +839,7 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 11. TIMER POMODORO + SUARA FOKUS ==================== -->
+    <!-- ==================== 16. TIMER POMODORO + SUARA FOKUS ==================== -->
     <section id="tab-pomodoro" class="tab-pane">
       <div class="panel" style="text-align:center;">
         <h2>⏱️ Timer Belajar Pomodoro + Suara Fokus Hujan / White Noise</h2>
@@ -714,7 +860,7 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 12. PAPAN GAMBAR & STIKER ANAK ==================== -->
+    <!-- ==================== 17. PAPAN GAMBAR & STIKER ANAK ==================== -->
     <section id="tab-anak-gambar" class="tab-pane">
       <div class="panel">
         <h2>🎨 Papan Gambar & Stempel Stiker Lucu (Kids Doodle)</h2>
@@ -740,7 +886,7 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 13. KUIS BERHITUNG & TEBAK BENDERA / HEWAN ==================== -->
+    <!-- ==================== 18. KUIS BERHITUNG & TEBAK BENDERA / HEWAN ==================== -->
     <section id="tab-anak-kuis" class="tab-pane">
       <div class="panel">
         <h2>🧩 Kuis Berhitung (+ − × ÷) & Tebak Bendera / Hewan</h2>
@@ -749,8 +895,6 @@ Hendra</textarea>
           <button type="button" class="btn btn-sm btn-green" onclick="switchKidsQuiz('guess')">🌍 Tebak Bendera & Hewan</button>
           <span style="margin-left:auto; font-weight:800; color:var(--accent-gold-light); align-self:center;">Skor: <span id="kidsTotalScore">0</span></span>
         </div>
-
-        <!-- Kuis Matematika -->
         <div id="kidsMathBox" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center;">
           <div style="margin-bottom:10px;">
             <select id="mathLevelSelect" class="form-control" style="max-width:240px; margin:0 auto;" onchange="nextMathQuestion()">
@@ -765,8 +909,6 @@ Hendra</textarea>
           </div>
           <div class="status-text" id="mathFeedback"></div>
         </div>
-
-        <!-- Tebak Bendera & Hewan -->
         <div id="kidsGuessBox" style="display:none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center;">
           <div id="guessEmoji" style="font-size: 4.5rem; margin-bottom: 8px;">🇮🇩</div>
           <div id="guessPrompt" style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 14px;">Bendera negara manakah ini?</div>
@@ -776,15 +918,12 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 14. GENERATOR LINK WHATSAPP OTOMATIS ==================== -->
+    <!-- ==================== 19. LINK WHATSAPP OTOMATIS ==================== -->
     <section id="tab-wa-link" class="tab-pane">
       <div class="panel">
         <h2>💬 Generator Link WhatsApp Otomatis + Pesan Pembuka</h2>
         <div class="action-grid" style="margin-top:0;">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Nomor WhatsApp Admin / Toko</label>
-            <input type="text" id="waGenPhone" class="form-control" placeholder="Contoh: 081234567890" oninput="updateWaGenLink()" />
-          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Nomor WhatsApp Admin / Toko</label><input type="text" id="waGenPhone" class="form-control" placeholder="Contoh: 081234567890" oninput="updateWaGenLink()" /></div>
           <div class="input-group" style="margin-bottom:0;">
             <label>Template Pesan Cepat</label>
             <select id="waTemplateSelect" class="form-control" onchange="applyWaTemplate()">
@@ -795,14 +934,8 @@ Hendra</textarea>
             </select>
           </div>
         </div>
-        <div class="input-group" style="margin-top:12px;">
-          <label>Isi Pesan Otomatis</label>
-          <textarea id="waGenMsg" class="form-control" style="min-height:110px;" placeholder="Tulis pesan otomatis saat pembeli klik link..." oninput="updateWaGenLink()"></textarea>
-        </div>
-        <div class="input-group">
-          <label>Hasil Tautan wa.me Siap Bagikan</label>
-          <input type="text" id="waGenOutput" class="form-control" readonly />
-        </div>
+        <div class="input-group" style="margin-top:12px;"><label>Isi Pesan Otomatis</label><textarea id="waGenMsg" class="form-control" style="min-height:110px;" oninput="updateWaGenLink()"></textarea></div>
+        <div class="input-group"><label>Hasil Tautan wa.me Siap Bagikan</label><input type="text" id="waGenOutput" class="form-control" readonly /></div>
         <div class="action-grid">
           <button type="button" class="btn" onclick="navigator.clipboard.writeText(document.getElementById('waGenOutput').value); document.getElementById('waGenStatus').textContent='✅ Link WhatsApp berhasil disalin!';">📋 Salin Link WA</button>
           <a id="waTestBtn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-wa">🚀 Tes Buka di WhatsApp</a>
@@ -811,7 +944,7 @@ Hendra</textarea>
       </div>
     </section>
 
-    <!-- ==================== 15. BUAT NOTA / KUITANSI DIGITAL ==================== -->
+    <!-- ==================== 20. BUAT NOTA / KUITANSI DIGITAL ==================== -->
     <section id="tab-nota" class="tab-pane">
       <div class="panel">
         <h2>🧾 Buat Nota / Kuitansi Pembayaran Instan (.PNG)</h2>
@@ -827,11 +960,8 @@ Hendra</textarea>
             </select>
           </div>
         </div>
-        <div class="input-group" style="margin-top: 12px;">
-          <label>Rincian Item (Format: Nama Barang | Harga per baris)</label>
-          <textarea id="notaItems" class="form-control" style="min-height: 105px;" oninput="renderNotaCanvas()">Paket Barang / Jasa A | 150000
-Ongkos Kirim | 20000</textarea>
-        </div>
+        <div class="input-group" style="margin-top: 12px;"><label>Rincian Item (Format: Nama Barang | Harga per baris)</label><textarea id="notaItems" class="form-control" style="min-height: 105px;" oninput="renderNotaCanvas()">Paket Barang / Jasa A | 150000
+Ongkos Kirim | 20000</textarea></div>
         <canvas id="notaCanvas" width="900" height="500" class="preview-canvas" style="margin-top:10px;"></canvas>
         <div class="action-grid">
           <button type="button" class="btn btn-green" onclick="downloadNotaPng()">⬇️ Simpan Nota (.PNG)</button>
@@ -840,7 +970,7 @@ Ongkos Kirim | 20000</textarea>
       </div>
     </section>
 
-    <!-- ==================== 16. UBAH WARNA LATAR PAS FOTO (MERAH / BIRU + 2x3, 3x4, 4x6) ==================== -->
+    <!-- ==================== 21. PAS FOTO MERAH / BIRU ==================== -->
     <section id="tab-pasfoto" class="tab-pane">
       <div class="panel">
         <h2>🪪 Ganti Background Pas Foto (Merah / Biru & Ukuran 2x3, 3x4, 4x6)</h2>
@@ -850,7 +980,6 @@ Ongkos Kirim | 20000</textarea>
           <div><strong>Pilih Foto Diri (Disarankan Latar Polos / Terang)</strong></div>
           <div class="upload-sub">Otomatis mengganti latar belakang menjadi Merah atau Biru standar administrasi</div>
         </label>
-
         <div class="grid-3" style="margin-top:14px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Warna Latar Belakang</label>
@@ -872,7 +1001,6 @@ Ongkos Kirim | 20000</textarea>
             <input type="range" id="pasTolerance" min="15" max="110" value="45" class="form-control" style="padding:8px;" oninput="document.getElementById('pasTolVal').textContent=this.value; renderPasFoto();" />
           </div>
         </div>
-
         <div style="text-align:center; margin-top:16px;">
           <canvas id="pasFotoCanvas" width="354" height="472" style="max-width:240px; border-radius:12px; border:2px solid var(--border);"></canvas>
         </div>
@@ -880,7 +1008,7 @@ Ongkos Kirim | 20000</textarea>
       </div>
     </section>
 
-    <!-- ==================== 17. RADAR CUACA ==================== -->
+    <!-- ==================== 22. RADAR CUACA ==================== -->
     <section id="tab-cuaca" class="tab-pane">
       <div class="panel">
         <h2>🌦️ Radar Hujan & Citra Awan Real-Time</h2>
@@ -903,7 +1031,7 @@ Ongkos Kirim | 20000</textarea>
       </div>
     </section>
 
-    <!-- ==================== 18. TIKTOK HD PATCHER ==================== -->
+    <!-- ==================== 23. TIKTOK HD PATCHER ==================== -->
     <section id="tab-tiktok" class="tab-pane">
       <div class="panel">
         <h2>🎬 TikTok HD — MP4 HDR Metadata Patcher</h2>
@@ -940,7 +1068,7 @@ Ongkos Kirim | 20000</textarea>
     <!-- RUNNING TEXT -->
     <div class="glass-panel marquee-box">
       <div class="marquee-text">
-        ⚡ AR Super Tools (18 Fitur Lengkap) • Solusi Praktis untuk Pelajar, Mahasiswa, Guru, Pekerja, HR, Admin, UMKM & Anak-Anak • 100% Diproses Aman di Browser Tanpa Server • By AR Developer.
+        ⚡ AR Super Tools (23 Utilitas Lengkap) • Kini Hadir Paket Khusus CPNS & SSCASN (Preset Dokumen BKN, Simulator CAT SKD TWK/TIU/TKP, Tes Koran Kraepelin & Surat 5 Poin) • 100% Diproses Aman di Browser • By AR Developer.
       </div>
     </div>
 
@@ -958,31 +1086,45 @@ Ongkos Kirim | 20000</textarea>
     document.getElementById("yr").textContent = currentYear;
     document.getElementById("yrFooter").textContent = currentYear;
 
-    // ==================== DATA 18 MENU LENGKAP ====================
+    // ==================== DATA 23 MENU LENGKAP ====================
     const menuItems = [
+      // 5 FITUR KHUSUS CPNS & ASN
+      { id: "sscasn-doc", title: "Preset Dokumen SSCASN", icon: "🏛️", badge: "CPNS / BKN", cat: "cpns", isCpns: true, desc: "1-klik ubah Swafoto, Pas Foto Merah 4x6, KTP & Ijazah sesuai batas KB portal SSCASN." },
+      { id: "cat-skd", title: "Simulator CAT SKD", icon: "🖥️", badge: "TWK•TIU•TKP", cat: "cpns", isCpns: true, desc: "Simulasi ujian CAT SKD CPNS berwaktu dengan skor Passing Grade BKN & pembahasan." },
+      { id: "kraepelin", title: "Tes Koran / Kraepelin", icon: "🔢", badge: "Psikotes SKB", cat: "cpns", isCpns: true, desc: "Latihan tes kecepatan & ketelitian hitung angka berderet (Pauli/Kraepelin)." },
+      { id: "cpns-surat", title: "Surat 5 Poin & Lamaran", icon: "📜", badge: "CPNS Resmi", cat: "cpns", isCpns: true, desc: "Generator Surat Pernyataan 5 Poin BKN & Surat Lamaran CPNS siap e-Meterai." },
+      { id: "cpns-skor", title: "Skor SKD+SKB & Checklist", icon: "⚖️", badge: "SSCASN", cat: "cpns", isCpns: true, desc: "Hitung nilai akhir integrasi SKD 40% + SKB 60% & checklist berkas wajib CPNS." },
+
+      // PEKERJA, ADMIN & HR
       { id: "excel", title: "Slip Excel", icon: "📊", badge: "HR / Kerja", cat: "kerja", desc: "Cari rincian data karyawan & cetak kartu slip gaji PNG dari file Excel." },
       { id: "ttd", title: "TTD & Cap PNG", icon: "✍️", badge: "Admin / HR", cat: "kerja", desc: "Gambar TTD atau hapus background foto tanda tangan & stempel jadi transparan." },
-      { id: "kompres", title: "Kompres Foto/PDF", icon: "🗜️", badge: "Admin / CPNS", cat: "kerja", desc: "Perkecil ukuran foto & PDF sesuai target batas KB maksimal (200KB/500KB)." },
+      { id: "kompres", title: "Kompres Foto/PDF", icon: "🗜️", badge: "Admin", cat: "kerja", desc: "Perkecil ukuran foto & PDF sesuai target batas KB maksimal (200KB/500KB)." },
       { id: "qr", title: "QR, WiFi & Barcode", icon: "📲", badge: "Admin / Gudang", cat: "kerja", desc: "Buat QR Code tautan, login WiFi otomatis & label Barcode resolusi tinggi." },
       { id: "lembur", title: "Lembur & BPJS", icon: "🧮", badge: "Pekerja / HR", cat: "kerja", desc: "Simulasi perhitungan upah lembur Depnaker, potongan BPJS & Take Home Pay." },
-      { id: "lamar", title: "Surat Lamaran", icon: "✉️", badge: "Karir", cat: "kerja", desc: "Generator email & surat lamaran kerja otomatis dengan titik dua sejajar rapi." },
+      { id: "lamar", title: "Surat Lamaran Kerja", icon: "✉️", badge: "Karir", cat: "kerja", desc: "Generator email & surat lamaran kerja perusahaan dengan titik dua sejajar." },
+      { id: "pdf", title: "Gabung PDF", icon: "📑", badge: "Dokumen", cat: "kerja", desc: "Gabungkan banyak foto JPG/PNG dan file PDF menjadi satu dokumen rapi." },
+
+      // SISWA, MAHASISWA & GURU
       { id: "ocr", title: "Foto ke Teks (OCR)", icon: "📷", badge: "Siswa / Kuliah", cat: "edukasi", desc: "Ubah foto catatan papan tulis atau buku cetak menjadi teks yang bisa disalin." },
       { id: "kelompok", title: "Kelompok & Spin", icon: "🎡", badge: "Guru / Kelas", cat: "edukasi", desc: "Pembagi kelompok acak & pemutar roda nama (Spin Wheel) interaktif." },
       { id: "teks", title: "Hitung Kata & Spasi", icon: "📝", badge: "Mahasiswa", cat: "edukasi", desc: "Hitung jumlah kata/karakter, rapikan spasi PDF & ubah format huruf." },
       { id: "pomodoro", title: "Timer Pomodoro", icon: "⏱️", badge: "Belajar", cat: "edukasi", desc: "Timer fokus 25 menit + suara hujan / white noise untuk konsentrasi belajar." },
+
+      // ANAK & KELUARGA
       { id: "anak-gambar", title: "Papan Gambar Anak", icon: "🎨", badge: "Anak", cat: "anak", desc: "Kanvas mewarnai warna-warni dengan kuas & stempel stiker lucu untuk anak." },
       { id: "anak-kuis", title: "Kuis Hitung & Tebak", icon: "🧩", badge: "Anak SD", cat: "anak", desc: "Kuis berhitung (+ − × ÷) serta permainan tebak bendera & hewan berlevel." },
+
+      // UMKM & UMUM
       { id: "wa-link", title: "Link WA Otomatis", icon: "💬", badge: "UMKM", cat: "umkm", desc: "Buat tautan wa.me lengkap dengan template pesan pesanan otomatis." },
       { id: "nota", title: "Nota & Kuitansi", icon: "🧾", badge: "UMKM", cat: "umkm", desc: "Buat struk pembayaran / kuitansi instan format PNG siap kirim WhatsApp." },
       { id: "pasfoto", title: "Pas Foto Merah/Biru", icon: "🪪", badge: "Umum", cat: "umkm", desc: "Ubah latar belakang pas foto menjadi Merah/Biru ukuran 2x3, 3x4, atau 4x6." },
-      { id: "pdf", title: "Gabung PDF", icon: "📑", badge: "Dokumen", cat: "kerja", desc: "Gabungkan banyak foto JPG/PNG dan file PDF menjadi satu dokumen rapi." },
       { id: "cuaca", title: "Radar Cuaca", icon: "🌦️", badge: "Umum", cat: "umkm", desc: "Pantau radar hujan & citra awan real-time berdasarkan lokasi atau GPS." },
       { id: "tiktok", title: "TikTok HD", icon: "🎬", badge: "Kreator", cat: "umkm", desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam." }
     ];
 
-    let activeTabId = "excel";
+    let activeTabId = "sscasn-doc";
     let activeCategory = "all";
-    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v3") || '["excel","pasfoto","ocr"]');
+    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v4") || '["sscasn-doc","cat-skd","excel"]');
 
     function setCategory(cat, btnEl) {
       activeCategory = cat;
@@ -1015,7 +1157,7 @@ Ongkos Kirim | 20000</textarea>
             <div class="card-top">
               <div class="card-icon">${item.icon}</div>
               <div class="card-actions">
-                <span class="card-badge">${item.badge}</span>
+                <span class="card-badge ${item.isCpns ? "cpns" : ""}">${item.badge}</span>
                 <button type="button" class="star-btn ${isFav ? "starred" : ""}" onclick="toggleFav(event, '${item.id}')" title="Favorit">${isFav ? "★" : "☆"}</button>
               </div>
             </div>
@@ -1028,7 +1170,7 @@ Ongkos Kirim | 20000</textarea>
     function toggleFav(event, id) {
       event.stopPropagation();
       favorites = favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
-      localStorage.setItem("ar_tools_fav_v3", JSON.stringify(favorites));
+      localStorage.setItem("ar_tools_fav_v4", JSON.stringify(favorites));
       renderMenuCards();
     }
 
@@ -1049,14 +1191,15 @@ Ongkos Kirim | 20000</textarea>
       if (tabId === "nota") renderNotaCanvas();
       if (tabId === "kelompok") drawSpinWheel();
       if (tabId === "lembur") calculatePayroll();
+      if (tabId === "cpns-skor") { calcCpnsFinalScore(); renderSscasnChecklist(); }
     }
     renderMenuCards();
 
     // ==================== TYPEWRITER & MODALS ====================
     const phrases = [
-      "18 Utilitas Lengkap: Slip Excel, TTD PNG, OCR & Pas Foto ⚡",
-      "Kalkulator Lembur/BPJS, Pomodoro & Spin Wheel Kelas 🎓",
-      "Link WA Otomatis, Nota UMKM & Pojok Edukasi Anak 🎨"
+      "Paket Lengkap CPNS: Preset Dokumen SSCASN & Simulator CAT SKD 🏛️",
+      "Slip Excel, TTD & Cap Transparan, OCR Foto ke Teks & Pas Foto ⚡",
+      "Tes Koran Kraepelin, Timer Pomodoro, Nota UMKM & Pojok Anak 🎓"
     ];
     let pIdx = 0, cIdx = 0, deleting = false;
     function runTypewriter() {
@@ -1064,8 +1207,8 @@ Ongkos Kirim | 20000</textarea>
       if (!el) return;
       const word = phrases[pIdx];
       el.textContent = word.substring(0, cIdx);
-      if (!deleting && cIdx < word.length) { cIdx++; setTimeout(runTypewriter, 50); }
-      else if (deleting && cIdx > 0) { cIdx--; setTimeout(runTypewriter, 25); }
+      if (!deleting && cIdx < word.length) { cIdx++; setTimeout(runTypewriter, 48); }
+      else if (deleting && cIdx > 0) { cIdx--; setTimeout(runTypewriter, 24); }
       else { deleting = !deleting; if (!deleting) pIdx = (pIdx + 1) % phrases.length; setTimeout(runTypewriter, deleting ? 1600 : 400); }
     }
     runTypewriter();
@@ -1076,14 +1219,408 @@ Ongkos Kirim | 20000</textarea>
       setTimeout(() => modal.classList.add("hidden"), 280);
     }
     function toggleSupportModal(show) { document.getElementById("supportModal").classList.toggle("hidden", !show); }
-
     function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
       ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
     }
 
-    // ==================== 1. SLIP EXCEL ====================
+    // ==================== MODUL 1: PRESET DOKUMEN SSCASN ====================
+    const sscasnRules = {
+      swafoto: { text: "Ketentuan BKN: Format <strong>.JPG / .JPEG</strong>, ukuran file dikunci otomatis di bawah <strong>200 KB</strong>.", maxKB: 195, type: "jpg", name: "Swafoto_SSCASN.jpg" },
+      pasfoto: { text: "Ketentuan BKN: Pas foto formal latar <strong>Merah (#db1514)</strong>, rasio <strong>4×6</strong>, format <strong>.JPG</strong> di bawah <strong>200 KB</strong>.", maxKB: 195, type: "pasfoto", name: "PasFoto_Merah_4x6_SSCASN.jpg" },
+      ktp: { text: "Ketentuan BKN: Scan KTP / Surat Keterangan Dukcapil format <strong>.JPG</strong> di bawah <strong>200 KB</strong>.", maxKB: 195, type: "jpg", name: "Scan_KTP_SSCASN.jpg" },
+      ijazah: { text: "Ketentuan BKN: Gabungan scan Ijazah + Serdik/STR format <strong>.PDF</strong> di bawah <strong>800 KB</strong>.", maxKB: 780, type: "pdf", name: "Scan_Ijazah_SSCASN.pdf" },
+      transkrip: { text: "Ketentuan BKN: Gabungan scan Transkrip Nilai format <strong>.PDF</strong> di bawah <strong>1000 KB (1 MB)</strong>.", maxKB: 980, type: "pdf", name: "Scan_Transkrip_SSCASN.pdf" },
+      surat: { text: "Ketentuan BKN: Surat Lamaran / Pernyataan format <strong>.PDF</strong> di bawah <strong>300 KB</strong>.", maxKB: 290, type: "pdf", name: "Surat_CPNS_SSCASN.pdf" }
+    };
+    let sscasnSelectedFiles = [], sscasnOutputBlob = null;
+
+    function updateSscasnPresetInfo() {
+      const key = document.getElementById("sscasnPresetSelect").value;
+      document.getElementById("sscasnRuleBanner").innerHTML = sscasnRules[key].text;
+      document.getElementById("pasFotoMerahOption").style.display = key === "pasfoto" ? "block" : "none";
+      if (sscasnSelectedFiles.length) processSscasnFiles();
+    }
+    document.getElementById("sscasnFileInput").addEventListener("change", (e) => {
+      sscasnSelectedFiles = Array.from(e.target.files);
+      if (sscasnSelectedFiles.length) processSscasnFiles();
+    });
+
+    async function compressImageToTargetKB(imgEl, maxW, maxKB, redBg = false, tol = 45) {
+      let w = imgEl.width, h = imgEl.height;
+      if (redBg) { w = 472; h = 709; }
+      else if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      if (redBg) {
+        ctx.fillStyle = "#db1514"; ctx.fillRect(0, 0, w, h);
+        const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
+        const tctx = tmp.getContext("2d");
+        const scale = Math.max(w / imgEl.width, h / imgEl.height);
+        const dw = imgEl.width * scale, dh = imgEl.height * scale;
+        tctx.drawImage(imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        const imgData = tctx.getImageData(0, 0, w, h), d = imgData.data;
+        const r0 = d[0], g0 = d[1], b0 = d[2];
+        for (let i = 0; i < d.length; i += 4) {
+          if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0;
+        }
+        tctx.putImageData(imgData, 0, 0);
+        ctx.drawImage(tmp, 0, 0);
+      } else {
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(imgEl, 0, 0, w, h);
+      }
+
+      let q = 0.92;
+      let blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
+      while (blob.size / 1024 > maxKB && q > 0.15) {
+        q -= 0.08;
+        blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
+      }
+      return blob;
+    }
+
+    async function processSscasnFiles() {
+      if (!sscasnSelectedFiles.length) return;
+      const key = document.getElementById("sscasnPresetSelect").value;
+      const rule = sscasnRules[key];
+      const st = document.getElementById("sscasnStatus");
+      st.textContent = "⏳ Memproses berkas sesuai standar SSCASN BKN...";
+
+      try {
+        if (rule.type === "jpg" || rule.type === "pasfoto") {
+          const file = sscasnSelectedFiles[0];
+          const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+          const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; });
+          const tol = parseInt(document.getElementById("sscasnPasTol").value, 10);
+          sscasnOutputBlob = await compressImageToTargetKB(img, 1280, rule.maxKB, rule.type === "pasfoto", tol);
+        } else {
+          const { PDFDocument } = PDFLib;
+          const outPdf = await PDFDocument.create();
+          const perPageKB = Math.max(120, Math.floor(rule.maxKB / sscasnSelectedFiles.length));
+          for (const f of sscasnSelectedFiles) {
+            if (f.type === "application/pdf") {
+              const src = await PDFDocument.load(await f.arrayBuffer());
+              (await outPdf.copyPages(src, src.getPageIndices())).forEach((p) => outPdf.addPage(p));
+            } else {
+              const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+              const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; });
+              const jpgBlob = await compressImageToTargetKB(img, 1400, perPageKB, false);
+              const jpgBuf = await jpgBlob.arrayBuffer();
+              const embedded = await outPdf.embedJpg(jpgBuf);
+              const page = outPdf.addPage([embedded.width, embedded.height]);
+              page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+            }
+          }
+          sscasnOutputBlob = new Blob([await outPdf.save({ useObjectStreams: true })], { type: "application/pdf" });
+        }
+        const finalKB = (sscasnOutputBlob.size / 1024).toFixed(1);
+        st.textContent = `✅ Lolos Standar SSCASN! Nama file: ${rule.name} • Ukuran akhir: ${finalKB} KB (Batas maks ${rule.maxKB + 5} KB).`;
+        document.getElementById("sscasnDownloadBox").style.display = "block";
+      } catch (err) {
+        st.textContent = `❌ Gagal memproses berkas: ${err.message}`;
+      }
+    }
+    document.getElementById("sscasnDownloadBtn").addEventListener("click", () => {
+      if (!sscasnOutputBlob) return;
+      const key = document.getElementById("sscasnPresetSelect").value;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(sscasnOutputBlob);
+      a.download = sscasnRules[key].name;
+      a.click();
+    });
+
+    // ==================== MODUL 2: SIMULATOR CAT SKD CPNS ====================
+    const catQuestionsBank = [
+      // TWK (5 Soal)
+      { sub: "TWK", q: "Pancasila sebagai sumber dari segala sumber hukum negara Indonesia ditegaskan secara eksplisit dalam...", opts: ["Tap MPR No. XX/MPRS/1966", "UU No. 12 Tahun 2011 Pasal 2", "Pembukaan UUD 1945 Alinea ke-2", "UUD 1945 Pasal 1 Ayat (3)", "Tap MPR No. III/MPR/2000"], scores: [0, 5, 0, 0, 0], exp: "UU No. 12 Tahun 2011 Pasal 2 menyatakan bahwa Pancasila merupakan sumber segala sumber hukum negara." },
+      { sub: "TWK", q: "Bhinneka Tunggal Ika yang menjadi semboyan bangsa Indonesia pertama kali dikutip dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Sedah", "Mpu Panuluh", "Mpu Gandring"], scores: [0, 5, 0, 0, 0], exp: "Kitab Sutasoma ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit." },
+      { sub: "TWK", q: "Seorang ASN menolak pemberian parsel lebaran dari rekanan proyek pengadaan barang di instansinya. Sikap tersebut mencerminkan nilai integritas...", opts: ["Peduli", "Sederhana", "Mandiri", "Jujur & Antikorupsi", "Tanggung Jawab"], scores: [0, 0, 0, 5, 0], exp: "Menolak gratifikasi merupakan wujud nyata integritas jujur dan antikorupsi." },
+      { sub: "TWK", q: "Menurut UUD 1945 Pasal 23E, lembaga negara yang bebas dan mandiri untuk memeriksa pengelolaan dan tanggung jawab keuangan negara adalah...", opts: ["KPK", "BPKP", "BPK", "OJK", "Kementerian Keuangan"], scores: [0, 0, 5, 0, 0], exp: "Pasal 23E UUD 1945 menetapkan Badan Pemeriksa Keuangan (BPK) sebagai pemeriksa keuangan negara." },
+      { sub: "TWK", q: "Peristiwa Rengasdengklok pada 16 Agustus 1945 bertujuan untuk...", opts: ["Menyusun teks Proklamasi bersama Jepang", "Mengamankan Soekarno-Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan", "Membentuk PPKI dan BPUPKI", "Merumuskan Piagam Jakarta", "Menyerahkan kekuasaan militer kepada sekutu"], scores: [0, 5, 0, 0, 0], exp: "Golongan muda membawa Soekarno-Hatta ke Rengasdengklok agar terhindar dari intervensi Jepang." },
+
+      // TIU (5 Soal)
+      { sub: "TIU", q: "EPILOG : DRAMA = ... : ...", opts: ["Prolog : Babak", "Koda : Lagu", "Kata Pengantar : Buku", "Bait : Puisi", "Bab : Novel"], scores: [0, 5, 0, 0, 0], exp: "Epilog adalah bagian penutup dari drama, sebagaimana koda adalah bagian penutup dari sebuah lagu." },
+      { sub: "TIU", q: "Deret angka: 3, 6, 12, 24, 48, ...", opts: ["72", "84", "96", "108", "64"], scores: [0, 0, 5, 0, 0], exp: "Pola dikalikan 2 pada setiap suku berikutnya: 48 × 2 = 96." },
+      { sub: "TIU", q: "Semua ASN wajib berintegritas. Sebagian peserta ujian adalah ASN. Kesimpulan yang paling tepat adalah...", opts: ["Semua peserta ujian wajib berintegritas", "Sebagian peserta ujian wajib berintegritas", "Semua yang berintegritas adalah peserta ujian", "Tidak ada peserta ujian yang merupakan ASN", "Sebagian ASN tidak berintegritas"], scores: [0, 5, 0, 0, 0], exp: "Silogisme kategorik: sebagian peserta ujian merupakan ASN, sehingga sebagian peserta ujian wajib berintegritas." },
+      { sub: "TIU", q: "Sebuah proyek selesai dalam 20 hari oleh 12 pekerja. Jika pekerjaan harus selesai dalam 15 hari, berapa tambahan pekerja yang dibutuhkan?", opts: ["3 orang", "4 orang", "5 orang", "6 orang", "16 orang"], scores: [0, 5, 0, 0, 0], exp: "Perbandingan berbalik nilai: (20 × 12) / 15 = 16 pekerja total. Tambahan = 16 − 12 = 4 orang." },
+      { sub: "TIU", q: "Jika 2x + 5 = 19, maka nilai dari 3x − 4 adalah...", opts: ["15", "17", "19", "21", "14"], scores: [0, 5, 0, 0, 0], exp: "2x = 14 → x = 7. Maka 3(7) − 4 = 21 − 4 = 17." },
+
+      // TKP (5 Soal — Skor Bertingkat 1 s.d. 5)
+      { sub: "TKP", q: "Saat Anda sedang melayani antrean masyarakat di loket pelayanan, sistem komputer tiba-tiba mengalami gangguan jaringan sehingga proses terhambat dan warga mulai mengeluh. Sikap Anda adalah...", opts: ["Meminta warga pulang dan kembali besok pagi", "Diam saja menunggu tim IT memperbaiki jaringan", "Menjelaskan kondisi dengan tenang, meminta maaf, dan mencatat data manual sementara koordinasi dengan tim IT", "Menyalahkan bagian IT di depan masyarakat", "Menutup loket pelayanan sementara tanpa pemberitahuan"], scores: [2, 1, 5, 3, 1], exp: "Skor 5: Menunjukkan pelayanan publik yang responsif, komunikatif, dan solutif saat kendala teknis." },
+      { sub: "TKP", q: "Atasan memberikan tugas mendadak menggunakan aplikasi digital baru yang belum pernah Anda pakai sebelumnya. Langkah pertama Anda adalah...", opts: ["Menolak karena bukan keahlian Anda", "Mempelajari panduan aplikasi tersebut secara mandiri dan bertanya jika ada kendala", "Menyerahkan pekerjaan tersebut kepada rekan kerja", "Menunda pekerjaan hingga mendapat pelatihan resmi", "Mengerjakan seadanya tanpa mempelajari fiturnya"], scores: [1, 5, 2, 3, 2], exp: "Skor 5: Menunjukkan adaptabilitas tinggi terhadap teknologi informasi (TIK) dan kemauan belajar." },
+      { sub: "TKP", q: "Dalam sebuah tim kerja lintas divisi, terjadi perbedaan pendapat tajam yang menghambat penyelesaian laporan. Sebagai anggota tim, Anda akan...", opts: ["Memihak rekan yang paling akrab", "Mengajak diskusi terbuka untuk mencari titik temu berdasarkan tujuan bersama", "Mengundurkan diri dari tim", "Membiarkan ketua tim memutuskannya sendiri", "Memaksakan pendapat Anda karena merasa paling benar"], scores: [2, 5, 1, 3, 1], exp: "Skor 5: Mengutamakan jejaring kerja, kolaborasi, dan musyawarah untuk kepentingan organisasi." },
+      { sub: "TKP", q: "Anda menemukan kesalahan input data anggaran kecil pada laporan rekan kerja yang sudah siap dikirim. Tindakan Anda adalah...", opts: ["Membiarkannya karena nilainya kecil", "Melaporkannya langsung ke pimpinan untuk menjatuhkan rekan", "Memberitahu rekan kerja secara baik-baik agar segera diperbaiki sebelum dikirim", "Memperbaikinya diam-diam tanpa memberi tahu", "Menertawakan ketidaktelitian rekan tersebut"], scores: [1, 2, 5, 3, 1], exp: "Skor 5: Menjaga profesionalisme, ketelitian, serta komunikasi kerja yang konstruktif." },
+      { sub: "TKP", q: "Anda ditempatkan di unit kerja daerah yang memiliki adat istiadat dan bahasa daerah yang sangat berbeda dengan daerah asal Anda. Sikap Anda...", opts: ["Tetap bergaul hanya dengan sesama perantau", "Menghormati budaya lokal, belajar beradaptasi, dan menjalin komunikasi hangat dengan warga sekitar", "Meminta mutasi kembali ke daerah asal", "Menganggap budaya daerah asal lebih unggul", "Bekerja seperlunya tanpa berinteraksi sosial"], scores: [2, 5, 1, 1, 3], exp: "Skor 5: Mencerminkan nilai sosial budaya ASN yang inklusif, toleran, dan mudah beradaptasi." }
+    ];
+
+    let catCurrentIdx = 0;
+    let catUserAnswers = new Array(catQuestionsBank.length).fill(null);
+    let catSecondsLeft = 15 * 60;
+    let catTimerInterval = null;
+
+    function startCatTimer() {
+      if (catTimerInterval) clearInterval(catTimerInterval);
+      catTimerInterval = setInterval(() => {
+        if (catSecondsLeft > 0) {
+          catSecondsLeft--;
+          const m = String(Math.floor(catSecondsLeft / 60)).padStart(2, "0");
+          const s = String(catSecondsLeft % 60).padStart(2, "0");
+          document.getElementById("catTimerDisplay").textContent = `${m}:${s}`;
+        } else {
+          clearInterval(catTimerInterval);
+          finishCatExam();
+        }
+      }, 1000);
+    }
+
+    function renderCatQuestion() {
+      const qObj = catQuestionsBank[catCurrentIdx];
+      document.getElementById("catSubtestBadge").textContent =
+        qObj.sub === "TWK" ? "TWK (Tes Wawasan Kebangsaan)" :
+        qObj.sub === "TIU" ? "TIU (Tes Intelegensia Umum)" : "TKP (Tes Karakteristik Pribadi)";
+      document.getElementById("catQNumber").textContent = `Soal ${catCurrentIdx + 1} dari ${catQuestionsBank.length} (${qObj.sub})`;
+      document.getElementById("catQText").textContent = qObj.q;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      document.getElementById("catOptionsBox").innerHTML = qObj.opts.map((opt, idx) => `
+        <button type="button" class="cat-option ${catUserAnswers[catCurrentIdx] === idx ? "selected" : ""}" onclick="selectCatOption(${idx})">
+          <strong>${letters[idx]}.</strong> <span>${opt}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("catNumNav").innerHTML = catQuestionsBank.map((_, i) => `
+        <button type="button" class="cat-num-btn ${catUserAnswers[i] !== null ? "answered" : ""} ${i === catCurrentIdx ? "current" : ""}" onclick="jumpCatQuestion(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    function selectCatOption(optIdx) { catUserAnswers[catCurrentIdx] = optIdx; renderCatQuestion(); }
+    function navCatQuestion(dir) {
+      const next = catCurrentIdx + dir;
+      if (next >= 0 && next < catQuestionsBank.length) { catCurrentIdx = next; renderCatQuestion(); }
+    }
+    function jumpCatQuestion(idx) { catCurrentIdx = idx; renderCatQuestion(); }
+
+    function finishCatExam() {
+      clearInterval(catTimerInterval);
+      let sTwk = 0, sTiu = 0, sTkp = 0;
+      catQuestionsBank.forEach((q, i) => {
+        const ans = catUserAnswers[i];
+        const pts = ans !== null ? q.scores[ans] : 0;
+        if (q.sub === "TWK") sTwk += pts;
+        else if (q.sub === "TIU") sTiu += pts;
+        else sTkp += pts;
+      });
+      // Konversi skala simulasi 5 soal/subtes ke skala resmi BKN (TWK max 150, TIU max 175, TKP max 225)
+      const normTwk = sTwk * 6;
+      const normTiu = sTiu * 7;
+      const normTkp = sTkp * 9;
+      const totalSkd = normTwk + normTiu + normTkp;
+      const pass = normTwk >= 65 && normTiu >= 80 && normTkp >= 166;
+
+      document.getElementById("catExamArea").style.display = "none";
+      const resArea = document.getElementById("catResultArea");
+      resArea.style.display = "block";
+      resArea.innerHTML = `
+        <div style="background:var(--bg-input); border:1px solid ${pass ? "#10b981" : "#ef4444"}; border-radius:16px; padding:18px; text-align:center; margin-bottom:16px;">
+          <div style="font-size:0.8rem; color:var(--muted);">HASIL SIMULASI SKD CPNS (SKALA BKN)</div>
+          <div style="font-size:2rem; font-weight:800; color:#fcd34d; margin:6px 0;">Total Skor: ${totalSkd} / 550</div>
+          <div style="font-weight:700; color:${pass ? "#34d399" : "#fb7185"};">
+            ${pass ? "✅ MEMENUHI PASSING GRADE (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)" : "⚠️ BELUM MEMENUHI PASSING GRADE"}
+          </div>
+          <div class="spec-grid" style="grid-template-columns:repeat(3,1fr); margin-top:12px;">
+            <div class="spec-box"><div class="spec-label">TWK (PG 65)</div><div class="spec-val">${normTwk}</div></div>
+            <div class="spec-box"><div class="spec-label">TIU (PG 80)</div><div class="spec-val">${normTiu}</div></div>
+            <div class="spec-box"><div class="spec-label">TKP (PG 166)</div><div class="spec-val">${normTkp}</div></div>
+          </div>
+          <button type="button" class="btn" style="margin-top:10px;" onclick="resetCatExam()">🔄 Ulangi Simulasi CAT</button>
+        </div>
+        <h3 style="color:var(--accent-gold-light); font-size:0.95rem;">📖 Pembahasan Soal:</h3>
+        ${catQuestionsBank.map((q, i) => {
+          const userPick = catUserAnswers[i];
+          const bestIdx = q.scores.indexOf(5);
+          return `<div class="cat-q-card" style="font-size:0.84rem;">
+            <strong>${i + 1}. [${q.sub}] ${q.q}</strong>
+            <div style="margin-top:6px; color:#34d399;">✔ Jawaban Terbaik: ${q.opts[bestIdx]}</div>
+            <div style="color:var(--muted); margin-top:4px;">Jawaban Anda: ${userPick !== null ? q.opts[userPick] : "Tidak dijawab"}</div>
+            <div style="color:#bae6fd; margin-top:6px;">💡 ${q.exp}</div>
+          </div>`;
+        }).join("")}
+      `;
+    }
+
+    function resetCatExam() {
+      catCurrentIdx = 0;
+      catUserAnswers = new Array(catQuestionsBank.length).fill(null);
+      catSecondsLeft = 15 * 60;
+      document.getElementById("catResultArea").style.display = "none";
+      document.getElementById("catExamArea").style.display = "block";
+      renderCatQuestion();
+      startCatTimer();
+    }
+    renderCatQuestion();
+    startCatTimer();
+
+    // ==================== MODUL 3: TES KORAN / KRAEPELIN DIGITAL ====================
+    let kraeA = 7, kraeB = 8, kraeCorrect = 0, kraeWrong = 0, kraeTimeLeft = 30, kraeTimer = null;
+    function nextKraepelinPair() {
+      kraeA = Math.floor(Math.random() * 9) + 1;
+      kraeB = Math.floor(Math.random() * 9) + 1;
+      document.getElementById("kraeNumbers").innerHTML = `${kraeA}<br>+<br>${kraeB}`;
+      document.getElementById("kraeInput").value = "";
+    }
+    function startKraepelinTest() {
+      clearInterval(kraeTimer);
+      kraeCorrect = 0; kraeWrong = 0; kraeTimeLeft = 30;
+      document.getElementById("kraeCorrect").textContent = "0";
+      document.getElementById("kraeWrong").textContent = "0";
+      document.getElementById("kraeSummary").textContent = "";
+      const inp = document.getElementById("kraeInput");
+      inp.disabled = false; inp.focus();
+      nextKraepelinPair();
+      kraeTimer = setInterval(() => {
+        kraeTimeLeft--;
+        document.getElementById("kraeTime").textContent = `${kraeTimeLeft} dtk`;
+        if (kraeTimeLeft <= 0) {
+          clearInterval(kraeTimer);
+          inp.disabled = true;
+          const total = kraeCorrect + kraeWrong;
+          const acc = total ? Math.round((kraeCorrect / total) * 100) : 0;
+          document.getElementById("kraeSummary").textContent = `🏁 Selesai! Kecepatan: ${kraeCorrect} hitungan/30 dtk • Ketelitian: ${acc}%`;
+        }
+      }, 1000);
+    }
+    function handleKraepelinInput(val) {
+      if (!val.length) return;
+      const digit = parseInt(val.slice(-1), 10);
+      const expected = (kraeA + kraeB) % 10;
+      if (digit === expected) {
+        kraeCorrect++;
+        document.getElementById("kraeCorrect").textContent = kraeCorrect;
+      } else {
+        kraeWrong++;
+        document.getElementById("kraeWrong").textContent = kraeWrong;
+      }
+      nextKraepelinPair();
+    }
+
+    // ==================== MODUL 4: SURAT LAMARAN & PERNYATAAN 5 POIN CPNS ====================
+    function renderCpnsLetter() {
+      const type = document.getElementById("cpnsDocType").value;
+      const nama = document.getElementById("cpnsNama").value.trim() || "[Nama Lengkap Sesuai Ijazah]";
+      const ttl = document.getElementById("cpnsTtl").value.trim() || "[Tempat, Tanggal Lahir]";
+      const pend = document.getElementById("cpnsPend").value.trim() || "[Kualifikasi Pendidikan]";
+      const jab = document.getElementById("cpnsJabatan").value.trim() || "[Formasi Jabatan yang Dilamar]";
+      const inst = document.getElementById("cpnsInstansi").value.trim() || "[Nama Kementerian / Pemda]";
+
+      if (type === "5poin") {
+        document.getElementById("cpnsLetterBody").value =
+`SURAT PERNYATAAN
+
+Yang bertanda tangan di bawah ini:
+
+Nama                      : ${nama}
+Tempat dan Tanggal Lahir  : ${ttl}
+Agama                     : Islam
+Pendidikan                : ${pend}
+Jabatan yang Dilamar      : ${jab}
+
+Dengan ini menyatakan dengan sesungguhnya, bahwa saya:
+1. Tidak pernah dipidana dengan pidana penjara berdasarkan putusan pengadilan yang sudah mempunyai kekuatan hukum tetap karena melakukan tindak pidana dengan pidana penjara 2 (dua) tahun atau lebih;
+2. Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai Calon PNS, PNS, PPPK, prajurit Tentara Nasional Indonesia, anggota Kepolisian Negara Republik Indonesia, atau diberhentikan tidak dengan hormat sebagai pegawai swasta atau pegawai lainnya antara lain pegawai Badan Usaha Milik Negara dan pegawai Badan Usaha Milik Daerah;
+3. Tidak berkedudukan sebagai calon PNS, PNS, prajurit Tentara Nasional Indonesia, atau anggota Kepolisian Negara Republik Indonesia;
+4. Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis;
+5. Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Instansi Pemerintah.
+
+Demikian pernyataan ini saya buat dengan sesungguhnya, dan saya bersedia dituntut di pengadilan serta bersedia menerima segala tindakan yang diambil oleh Instansi Pemerintah, apabila di kemudian hari terbukti pernyataan saya ini tidak benar.
+
+                                              Yang membuat pernyataan,
+
+                                              [Tempel e-Meterai Rp 10.000]
+
+                                              ${nama}`;
+      } else {
+        document.getElementById("cpnsLetterBody").value =
+`Kepada Yth.
+Ketua Panitia Seleksi Pengadaan CPNS
+${inst}
+Di Tempat
+
+Dengan hormat,
+
+Saya yang bertanda tangan di bawah ini:
+
+Nama                      : ${nama}
+Tempat, Tanggal Lahir     : ${ttl}
+Pendidikan                : ${pend}
+Jabatan yang Dilamar      : ${jab}
+
+Dengan ini menyampaikan surat lamaran agar dapat mengikuti Seleksi Pengadaan Calon Pegawai Negeri Sipil (CPNS) di lingkungan ${inst}. Sebagai bahan pertimbangan, bersama ini saya lampirkan dokumen persyaratan yang telah diunggah melalui portal SSCASN BKN:
+1. Pas foto formal terbaru berlatar belakang merah;
+2. Scan Kartu Tanda Penduduk (KTP) asli;
+3. Scan Ijazah asli dan Transkrip Nilai asli sesuai kualifikasi pendidikan;
+4. Surat Pernyataan 5 Poin yang telah dibubuhi e-Meterai Rp 10.000 dan ditandatangani;
+5. Dokumen pendukung lainnya sesuai persyaratan instansi.
+
+Demikian surat lamaran ini saya buat. Atas perhatian dan kesempatan yang diberikan, saya ucapkan terima kasih.
+
+                                              Hormat saya,
+
+                                              [Tempel e-Meterai Rp 10.000]
+
+                                              ${nama}`;
+      }
+    }
+    renderCpnsLetter();
+
+    // ==================== MODUL 5: SKOR SKD+SKB & CHECKLIST SSCASN ====================
+    function calcCpnsFinalScore() {
+      const skd = parseFloat(document.getElementById("skorSkdInput").value) || 0;
+      const skb = parseFloat(document.getElementById("skorSkbInput").value) || 0;
+      const maxSkd = Math.max(1, parseFloat(document.getElementById("skorSkdMaxInput").value) || 550);
+      const bobotSkd = (skd / maxSkd) * 40;
+      const bobotSkb = (skb / 100) * 60;
+      document.getElementById("resBobotSkd").textContent = bobotSkd.toFixed(2);
+      document.getElementById("resBobotSkb").textContent = bobotSkb.toFixed(2);
+      document.getElementById("resTotalIntegrasi").textContent = (bobotSkd + bobotSkb).toFixed(2);
+    }
+    calcCpnsFinalScore();
+
+    const defaultChecklist = [
+      "Kartu Tanda Penduduk (KTP) Asli — JPG Maks 200 KB",
+      "Swafoto / Selfie Pendaftaran SSCASN — JPG Maks 200 KB",
+      "Pas Foto Formal Latar Belakang Merah — JPG Maks 200 KB",
+      "Scan Ijazah Asli + Bukti Akreditasi BAN-PT — PDF Maks 800 KB",
+      "Scan Transkrip Nilai Asli — PDF Maks 1000 KB",
+      "Surat Lamaran Instansi (e-Meterai Rp 10.000) — PDF",
+      "Surat Pernyataan 5 Poin BKN (e-Meterai Rp 10.000) — PDF",
+      "Dokumen Tambahan Formasi (STR / Serdik / TOEFL jika disyaratkan)"
+    ];
+    let savedChecks = JSON.parse(localStorage.getItem("ar_sscasn_checks") || "{}");
+
+    function renderSscasnChecklist() {
+      const box = document.getElementById("sscasnChecklistBox");
+      if (!box) return;
+      box.innerHTML = defaultChecklist.map((item, i) => {
+        const checked = !!savedChecks[i];
+        return `<label class="chk-row ${checked ? "done" : ""}">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSscasnCheck(${i}, this.checked)" />
+          <span>${item}</span>
+        </label>`;
+      }).join("");
+    }
+    function toggleSscasnCheck(idx, val) {
+      savedChecks[idx] = val;
+      localStorage.setItem("ar_sscasn_checks", JSON.stringify(savedChecks));
+      renderSscasnChecklist();
+    }
+    renderSscasnChecklist();
+
+    // ==================== 6. SLIP EXCEL ====================
     let loadedWorkbook = null, loadedFileName = "";
     const excelInput = document.getElementById("excelInput");
     const keywordInput = document.getElementById("keywordInput");
@@ -1091,8 +1628,7 @@ Ongkos Kirim | 20000</textarea>
     const excelResults = document.getElementById("excelResults");
 
     excelInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       loadedFileName = file.name;
       document.getElementById("excelStatus").textContent = `⏳ Memuat ${file.name}...`;
       excelResults.innerHTML = "";
@@ -1231,11 +1767,9 @@ Ongkos Kirim | 20000</textarea>
       });
     }
 
-    // ==================== 2. GABUNG PDF ====================
+    // ==================== 7. GABUNG PDF ====================
     let pdfQueue = [];
-    document.getElementById("pdfFilesInput").addEventListener("change", (e) => {
-      pdfQueue.push(...Array.from(e.target.files)); e.target.value = ""; renderPdfQueue();
-    });
+    document.getElementById("pdfFilesInput").addEventListener("change", (e) => { pdfQueue.push(...Array.from(e.target.files)); e.target.value = ""; renderPdfQueue(); });
     function renderPdfQueue() {
       document.getElementById("pdfFileList").innerHTML = pdfQueue.map((f, idx) => `
         <li class="file-item">
@@ -1276,7 +1810,7 @@ Ongkos Kirim | 20000</textarea>
       document.getElementById("pdfStatus").textContent = "✅ File PDF gabungan berhasil diunduh!";
     });
 
-    // ==================== 3. SURAT LAMARAN ====================
+    // ==================== 8. SURAT LAMARAN UMUM ====================
     function updateLamaranPreview() {
       const nama = document.getElementById("lamarNama").value.trim() || "[Nama Lengkap Anda]";
       const ttl = document.getElementById("lamarTtl").value.trim() || "[Tempat, Tanggal Lahir]";
@@ -1311,13 +1845,10 @@ ${nama}`;
     }
     updateLamaranPreview();
     function copyLamaranText() { navigator.clipboard.writeText(document.getElementById("lamarBody").value); document.getElementById("lamarStatus").textContent = "✅ Teks surat lamaran berhasil disalin!"; }
-    function openMailClient() {
-      window.location.href = `mailto:${encodeURIComponent(document.getElementById("lamarEmail").value.trim())}?subject=${encodeURIComponent(document.getElementById("lamarSubjek").value.trim())}&body=${encodeURIComponent(document.getElementById("lamarBody").value)}`;
-    }
+    function openMailClient() { window.location.href = `mailto:${encodeURIComponent(document.getElementById("lamarEmail").value.trim())}?subject=${encodeURIComponent(document.getElementById("lamarSubjek").value.trim())}&body=${encodeURIComponent(document.getElementById("lamarBody").value)}`; }
 
-    // ==================== 4. TTD DIGITAL & CAP STEMPEL TRANSPARAN ====================
-    const signCanvas = document.getElementById("signCanvas");
-    const signCtx = signCanvas.getContext("2d");
+    // ==================== 9. TTD DIGITAL & CAP STEMPEL ====================
+    const signCanvas = document.getElementById("signCanvas"), signCtx = signCanvas.getContext("2d");
     let isSigning = false, signColor = "#0f172a";
     signCtx.lineWidth = 4; signCtx.lineCap = "round"; signCtx.lineJoin = "round";
 
@@ -1327,8 +1858,7 @@ ${nama}`;
     }
     function getCanvasPos(canvas, e) {
       const rect = canvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
       return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
     }
     function setSignColor(color, el) { signColor = color; el.parentElement.querySelectorAll(".color-swatch").forEach((s) => s.classList.remove("active")); el.classList.add("active"); }
@@ -1339,10 +1869,7 @@ ${nama}`;
     signCanvas.addEventListener("touchmove", (e) => { if (!isSigning) return; e.preventDefault(); const p = getCanvasPos(signCanvas, e); signCtx.strokeStyle = signColor; signCtx.lineTo(p.x, p.y); signCtx.stroke(); }, { passive: false });
     signCanvas.addEventListener("touchend", () => { isSigning = false; });
     function clearSignCanvas() { signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height); }
-    function downloadSignPng(canvasId) {
-      const a = document.createElement("a"); a.download = "TTD_Stempel_Transparan.png";
-      a.href = document.getElementById(canvasId).toDataURL("image/png"); a.click();
-    }
+    function downloadSignPng(canvasId) { const a = document.createElement("a"); a.download = "TTD_Stempel_Transparan.png"; a.href = document.getElementById(canvasId).toDataURL("image/png"); a.click(); }
 
     let rawStampImg = null;
     document.getElementById("stampPhotoInput").addEventListener("change", (e) => {
@@ -1359,51 +1886,32 @@ ${nama}`;
       ctx.drawImage(rawStampImg, 0, 0, c.width, c.height);
       const imgData = ctx.getImageData(0, 0, c.width, c.height), d = imgData.data;
       const thresh = parseInt(document.getElementById("stampThreshold").value, 10);
-      for (let i = 0; i < d.length; i += 4) {
-        if (d[i] > thresh && d[i + 1] > thresh && d[i + 2] > thresh) d[i + 3] = 0;
-      }
+      for (let i = 0; i < d.length; i += 4) { if (d[i] > thresh && d[i + 1] > thresh && d[i + 2] > thresh) d[i + 3] = 0; }
       ctx.putImageData(imgData, 0, 0);
     }
 
-    // ==================== 5. KOMPRES FOTO & PDF (KB TARGET) ====================
+    // ==================== 10. KOMPRES FOTO & PDF ====================
     let compSourceFile = null, compResultBlob = null, compResultName = "";
-    document.getElementById("compressFileInput").addEventListener("change", (e) => {
-      compSourceFile = e.target.files[0];
-      if (compSourceFile) runSmartCompress();
-    });
+    document.getElementById("compressFileInput").addEventListener("change", (e) => { compSourceFile = e.target.files[0]; if (compSourceFile) runSmartCompress(); });
     async function runSmartCompress() {
       if (!compSourceFile) return;
       const targetKB = parseInt(document.getElementById("targetKbSelect").value, 10);
       const maxW = parseInt(document.getElementById("compMaxWidth").value, 10);
       const origKB = (compSourceFile.size / 1024).toFixed(1);
-      document.getElementById("compressStatus").textContent = "⏳ Sedang mengompres file agar sesuai target KB...";
-
       if (compSourceFile.type === "application/pdf") {
         const { PDFDocument } = PDFLib;
         const srcDoc = await PDFDocument.load(await compSourceFile.arrayBuffer());
-        const outBytes = await srcDoc.save({ useObjectStreams: true });
-        compResultBlob = new Blob([outBytes], { type: "application/pdf" });
+        compResultBlob = new Blob([await srcDoc.save({ useObjectStreams: true })], { type: "application/pdf" });
         compResultName = `Kompres_${compSourceFile.name}`;
         document.getElementById("compressStatus").textContent = `✅ PDF Dioptimalkan: ${origKB} KB ➔ ${(compResultBlob.size / 1024).toFixed(1)} KB`;
         document.getElementById("compressActionArea").style.display = "block";
         return;
       }
-
       const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(compSourceFile); });
       const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = dataUrl; });
-      let w = img.width, h = img.height;
-      if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-      const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-
-      let q = 0.92, blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
-      while (blob.size / 1024 > targetKB && q > 0.15) {
-        q -= 0.08;
-        blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
-      }
-      compResultBlob = blob;
+      compResultBlob = await compressImageToTargetKB(img, maxW, targetKB, false);
       compResultName = `Kompres_${compSourceFile.name.replace(/\.[^/.]+$/, "")}.jpg`;
-      document.getElementById("compressStatus").textContent = `✅ Foto Asli: ${origKB} KB ➔ Hasil: ${(blob.size / 1024).toFixed(1)} KB (Target ≤ ${targetKB} KB)`;
+      document.getElementById("compressStatus").textContent = `✅ Foto Asli: ${origKB} KB ➔ Hasil: ${(compResultBlob.size / 1024).toFixed(1)} KB (Target ≤ ${targetKB} KB)`;
       document.getElementById("compressActionArea").style.display = "block";
     }
     document.getElementById("downloadCompBtn").addEventListener("click", () => {
@@ -1411,7 +1919,7 @@ ${nama}`;
       const a = document.createElement("a"); a.href = URL.createObjectURL(compResultBlob); a.download = compResultName; a.click();
     });
 
-    // ==================== 6. QR CODE, WIFI & BARCODE ====================
+    // ==================== 11. QR, WIFI & BARCODE ====================
     function toggleQrModeInputs() {
       const mode = document.getElementById("qrModeSelect").value;
       document.getElementById("qrWifiBox").style.display = mode === "wifi" ? "block" : "none";
@@ -1419,19 +1927,14 @@ ${nama}`;
       renderQrAndBarcode();
     }
     function getQrPayload() {
-      const mode = document.getElementById("qrModeSelect").value;
-      if (mode === "wifi") {
-        const ssid = document.getElementById("wifiSsid").value.trim() || "WiFi_Rumah";
-        const pass = document.getElementById("wifiPass").value.trim();
-        return `WIFI:T:WPA;S:${ssid};P:${pass};;`;
+      if (document.getElementById("qrModeSelect").value === "wifi") {
+        return `WIFI:T:WPA;S:${document.getElementById("wifiSsid").value.trim() || "WiFi_Rumah"};P:${document.getElementById("wifiPass").value.trim()};;`;
       }
       return document.getElementById("qrTextInput").value.trim() || "AR-TOOLS-2026";
     }
     function renderQrAndBarcode() {
-      const mode = document.getElementById("qrModeSelect").value;
-      const payload = getQrPayload();
-      const qrBox = document.getElementById("qrcodeContainer");
-      const bcSvg = document.getElementById("barcodeSvg");
+      const mode = document.getElementById("qrModeSelect").value, payload = getQrPayload();
+      const qrBox = document.getElementById("qrcodeContainer"), bcSvg = document.getElementById("barcodeSvg");
       if (mode === "barcode") {
         qrBox.style.display = "none"; bcSvg.style.display = "block";
         try { JsBarcode("#barcodeSvg", payload.slice(0, 32), { format: "CODE128", width: 2, height: 75, displayValue: true }); } catch (e) {}
@@ -1442,53 +1945,45 @@ ${nama}`;
     }
     function copyQrText() { navigator.clipboard.writeText(getQrPayload()); document.getElementById("qrStatus").textContent = "✅ Payload berhasil disalin!"; }
     function downloadQrOrBarcode() {
-      const mode = document.getElementById("qrModeSelect").value;
-      if (mode === "barcode") {
+      if (document.getElementById("qrModeSelect").value === "barcode") {
         const svgData = new XMLSerializer().serializeToString(document.getElementById("barcodeSvg"));
-        const a = document.createElement("a"); a.download = "Barcode_Label.svg";
-        a.href = "data:image/svg+xml;base64," + btoa(svgData); a.click();
+        const a = document.createElement("a"); a.download = "Barcode_Label.svg"; a.href = "data:image/svg+xml;base64," + btoa(svgData); a.click();
       } else {
         const img = document.querySelector("#qrcodeContainer img") || document.querySelector("#qrcodeContainer canvas");
         if (!img) return;
-        const a = document.createElement("a"); a.download = "QR_Code.png";
-        a.href = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src; a.click();
+        const a = document.createElement("a"); a.download = "QR_Code.png"; a.href = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src; a.click();
       }
     }
     renderQrAndBarcode();
 
-    // ==================== 7. KALKULATOR LEMBUR & BPJS ====================
+    // ==================== 12. KALKULATOR LEMBUR & BPJS ====================
     function calculatePayroll() {
       const gp = parseFloat(document.getElementById("calcGajiPokok").value) || 0;
       const jb = parseFloat(document.getElementById("calcJamBiasa").value) || 0;
       const jl = parseFloat(document.getElementById("calcJamLibur").value) || 0;
       const upahSejam = gp / 173;
-      const lemburBiasa = jb <= 0 ? 0 : jb === 1 ? 1.5 * upahSejam : (1.5 + (jb - 1) * 2) * upahSejam;
-      const lemburLibur = jl * 2 * upahSejam;
-      const totalLembur = Math.round(lemburBiasa + lemburLibur);
+      const totalLembur = Math.round((jb <= 0 ? 0 : jb === 1 ? 1.5 * upahSejam : (1.5 + (jb - 1) * 2) * upahSejam) + jl * 2 * upahSejam);
       const bpjs = Math.round(Math.min(gp, 12000000) * 0.01 + gp * 0.02 + Math.min(gp, 10042300) * 0.01);
-      const thp = Math.max(0, Math.round(gp + totalLembur - bpjs));
       document.getElementById("resUpahSejam").textContent = `Rp ${Math.round(upahSejam).toLocaleString("id-ID")}`;
       document.getElementById("resTotalLembur").textContent = `Rp ${totalLembur.toLocaleString("id-ID")}`;
       document.getElementById("resPotonganBpjs").textContent = `- Rp ${bpjs.toLocaleString("id-ID")}`;
-      document.getElementById("resThp").textContent = `Rp ${thp.toLocaleString("id-ID")}`;
+      document.getElementById("resThp").textContent = `Rp ${Math.max(0, Math.round(gp + totalLembur - bpjs)).toLocaleString("id-ID")}`;
     }
     calculatePayroll();
 
-    // ==================== 8. FOTO KE TEKS (OCR TESSERACT.JS) ====================
+    // ==================== 13. FOTO KE TEKS (OCR) ====================
     document.getElementById("ocrImageInput").addEventListener("change", async (e) => {
       const file = e.target.files[0]; if (!file) return;
       const st = document.getElementById("ocrStatus");
-      st.textContent = "⏳ Memuat mesin OCR & membaca teks pada gambar (mohon tunggu)...";
+      st.textContent = "⏳ Memuat mesin OCR & membaca teks pada gambar...";
       try {
-        const res = await Tesseract.recognize(file, "ind+eng", {
-          logger: (m) => { if (m.status === "recognizing text") st.textContent = `⏳ Membaca teks: ${Math.round(m.progress * 100)}%`; }
-        });
+        const res = await Tesseract.recognize(file, "ind+eng", { logger: (m) => { if (m.status === "recognizing text") st.textContent = `⏳ Membaca teks: ${Math.round(m.progress * 100)}%`; } });
         document.getElementById("ocrResultText").value = res.data.text.trim();
         st.textContent = "✅ Selesai! Teks berhasil diekstrak dari gambar.";
-      } catch (err) { st.textContent = `❌ Gagal memproses OCR: ${err.message}`; }
+      } catch (err) { st.textContent = `❌ Gagal: ${err.message}`; }
     });
 
-    // ==================== 9. PEMBAGI KELOMPOK & SPIN WHEEL ====================
+    // ==================== 14. PEMBAGI KELOMPOK & SPIN WHEEL ====================
     function getMemberNames() { return document.getElementById("memberListInput").value.split("\n").map((s) => s.trim()).filter(Boolean); }
     let wheelAngle = 0, isSpinning = false;
     function drawSpinWheel() {
@@ -1502,30 +1997,24 @@ ${nama}`;
       names.forEach((name, i) => {
         const start = wheelAngle + i * slice;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + slice);
-        ctx.fillStyle = colors[i % colors.length]; ctx.fill();
-        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = colors[i % colors.length]; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2);
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px 'Plus Jakarta Sans', sans-serif"; ctx.textAlign = "right";
         ctx.fillText(name.slice(0, 14), r - 14, 5); ctx.restore();
       });
-      // Pointer segitiga di kanan
       ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(cx + r + 10, cy); ctx.lineTo(cx + r - 12, cy - 10); ctx.lineTo(cx + r - 12, cy + 10); ctx.fill();
     }
     function spinTheWheel() {
-      const names = getMemberNames();
-      if (!names.length || isSpinning) return;
-      isSpinning = true;
-      let speed = 0.35 + Math.random() * 0.25;
+      const names = getMemberNames(); if (!names.length || isSpinning) return;
+      isSpinning = true; let speed = 0.35 + Math.random() * 0.25;
       function anim() {
-        wheelAngle += speed; speed *= 0.975;
-        drawSpinWheel();
+        wheelAngle += speed; speed *= 0.975; drawSpinWheel();
         if (speed > 0.003) requestAnimationFrame(anim);
         else {
           isSpinning = false;
           const slice = (2 * Math.PI) / names.length;
           const norm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI);
-          const idx = Math.floor(norm / slice) % names.length;
-          document.getElementById("winnerResult").innerHTML = `🎉 Hasil Spin Wheel: <strong style="color:#fcd34d;">${names[idx]}</strong>`;
+          document.getElementById("winnerResult").innerHTML = `🎉 Hasil Spin Wheel: <strong style="color:#fcd34d;">${names[Math.floor(norm / slice) % names.length]}</strong>`;
         }
       }
       anim();
@@ -1537,12 +2026,11 @@ ${nama}`;
       const groups = Array.from({ length: count }, () => []);
       shuffled.forEach((n, i) => groups[i % count].push(n));
       document.getElementById("winnerResult").textContent = `✅ Terbagi menjadi ${count} kelompok acak:`;
-      document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, i) => `
-        <div class="group-card"><h4>Kelompok ${i + 1} (${g.length})</h4><ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul></div>`).join("");
+      document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, i) => `<div class="group-card"><h4>Kelompok ${i + 1} (${g.length})</h4><ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul></div>`).join("");
     }
     drawSpinWheel();
 
-    // ==================== 10. PENGHITUNG KATA & PERAPI SPASI ====================
+    // ==================== 15. PENGHITUNG KATA & PERAPI SPASI ====================
     function updateTextStats() {
       const val = document.getElementById("textToolInput").value, tr = val.trim();
       document.getElementById("statWords").textContent = tr ? tr.split(/\s+/).length : 0;
@@ -1558,63 +2046,37 @@ ${nama}`;
       el.value = txt; updateTextStats();
     }
 
-    // ==================== 11. TIMER POMODORO + WHITE NOISE ====================
+    // ==================== 16. TIMER POMODORO + WHITE NOISE ====================
     let pomoSeconds = 25 * 60, pomoBaseSeconds = 25 * 60, pomoInterval = null, audioCtx = null, noiseNode = null;
-    function renderPomoDisplay() {
-      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
-      const s = String(pomoSeconds % 60).padStart(2, "0");
-      document.getElementById("pomoDisplay").textContent = `${m}:${s}`;
-    }
-    function setPomodoroMode(mins, label) {
-      clearInterval(pomoInterval); pomoInterval = null;
-      document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer";
-      pomoBaseSeconds = pomoSeconds = mins * 60;
-      document.getElementById("pomoLabel").textContent = label;
-      renderPomoDisplay();
-    }
+    function renderPomoDisplay() { document.getElementById("pomoDisplay").textContent = `${String(Math.floor(pomoSeconds / 60)).padStart(2, "0")}:${String(pomoSeconds % 60).padStart(2, "0")}`; }
+    function setPomodoroMode(mins, label) { clearInterval(pomoInterval); pomoInterval = null; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; pomoBaseSeconds = pomoSeconds = mins * 60; document.getElementById("pomoLabel").textContent = label; renderPomoDisplay(); }
     function togglePomodoro() {
       const btn = document.getElementById("pomoStartBtn");
       if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; btn.textContent = "▶️ Lanjutkan"; }
-      else {
-        btn.textContent = "⏸️ Jeda";
-        pomoInterval = setInterval(() => {
-          if (pomoSeconds > 0) { pomoSeconds--; renderPomoDisplay(); }
-          else { clearInterval(pomoInterval); pomoInterval = null; alert("⏰ Waktu Pomodoro selesai!"); }
-        }, 1000);
-      }
+      else { btn.textContent = "⏸️ Jeda"; pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; renderPomoDisplay(); } else { clearInterval(pomoInterval); pomoInterval = null; alert("⏰ Waktu Pomodoro selesai!"); } }, 1000); }
     }
     function resetPomodoro() { clearInterval(pomoInterval); pomoInterval = null; pomoSeconds = pomoBaseSeconds; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; renderPomoDisplay(); }
     function toggleFocusNoise() {
       const btn = document.getElementById("noiseToggleBtn");
       if (noiseNode) { noiseNode.disconnect(); noiseNode = null; btn.textContent = "🌧️ Nyalakan Suara Hujan / White Noise Fokus"; return; }
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const bufferSize = 2 * audioCtx.sampleRate, noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
+      const bufferSize = 2 * audioCtx.sampleRate, noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate), output = noiseBuffer.getChannelData(0);
       let lastOut = 0.0;
       for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; output[i] = (lastOut + (0.02 * white)) / 1.02; lastOut = output[i]; output[i] *= 1.8; }
-      noiseNode = audioCtx.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true;
-      noiseNode.connect(audioCtx.destination); noiseNode.start(0);
+      noiseNode = audioCtx.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true; noiseNode.connect(audioCtx.destination); noiseNode.start(0);
       btn.textContent = "🔇 Matikan Suara Fokus";
     }
 
-    // ==================== 12. PAPAN GAMBAR & STIKER ANAK ====================
-    const kidsCanvas = document.getElementById("kidsCanvas");
-    const kidsCtx = kidsCanvas.getContext("2d");
+    // ==================== 17. PAPAN GAMBAR & STIKER ANAK ====================
+    const kidsCanvas = document.getElementById("kidsCanvas"), kidsCtx = kidsCanvas.getContext("2d");
     let isKidsDrawing = false, kidsToolMode = "brush", kidsVal = "#ef4444";
     kidsCtx.fillStyle = "#ffffff"; kidsCtx.fillRect(0, 0, kidsCanvas.width, kidsCanvas.height);
     kidsCtx.lineWidth = 8; kidsCtx.lineCap = "round"; kidsCtx.lineJoin = "round";
-
-    function setKidsTool(mode, val, el) {
-      kidsToolMode = mode; kidsVal = val;
-      el.parentElement.querySelectorAll(".color-swatch, .sticker-btn").forEach((b) => b.classList.remove("active"));
-      el.classList.add("active");
-    }
+    function setKidsTool(mode, val, el) { kidsToolMode = mode; kidsVal = val; el.parentElement.querySelectorAll(".color-swatch, .sticker-btn").forEach((b) => b.classList.remove("active")); el.classList.add("active"); }
     function handleKidsDown(e) {
       const p = getCanvasPos(kidsCanvas, e);
-      if (kidsToolMode === "sticker") {
-        kidsCtx.font = "44px serif"; kidsCtx.textAlign = "center"; kidsCtx.textBaseline = "middle";
-        kidsCtx.fillText(kidsVal, p.x, p.y);
-      } else { isKidsDrawing = true; kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); }
+      if (kidsToolMode === "sticker") { kidsCtx.font = "44px serif"; kidsCtx.textAlign = "center"; kidsCtx.textBaseline = "middle"; kidsCtx.fillText(kidsVal, p.x, p.y); }
+      else { isKidsDrawing = true; kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); }
     }
     kidsCanvas.addEventListener("mousedown", handleKidsDown);
     kidsCanvas.addEventListener("mousemove", (e) => { if (!isKidsDrawing || kidsToolMode !== "brush") return; const p = getCanvasPos(kidsCanvas, e); kidsCtx.strokeStyle = kidsVal; kidsCtx.lineTo(p.x, p.y); kidsCtx.stroke(); });
@@ -1625,7 +2087,7 @@ ${nama}`;
     function clearKidsCanvas() { kidsCtx.fillStyle = "#ffffff"; kidsCtx.fillRect(0, 0, kidsCanvas.width, kidsCanvas.height); }
     function downloadKidsArt() { const a = document.createElement("a"); a.download = "Karya_Gambar_Anak.png"; a.href = kidsCanvas.toDataURL("image/png"); a.click(); }
 
-    // ==================== 13. KUIS BERHITUNG & TEBAK BENDERA / HEWAN ====================
+    // ==================== 18. KUIS BERHITUNG & TEBAK BENDERA / HEWAN ====================
     let kidsScore = 0, mathCorrectAns = 12;
     function switchKidsQuiz(mode) {
       document.getElementById("kidsMathBox").style.display = mode === "math" ? "block" : "none";
@@ -1633,8 +2095,7 @@ ${nama}`;
       if (mode === "guess") nextGuessQuestion();
     }
     function nextMathQuestion() {
-      const lvl = document.getElementById("mathLevelSelect").value;
-      const ops = lvl === "easy" ? ["+", "-"] : ["+", "-", "×", "÷"];
+      const lvl = document.getElementById("mathLevelSelect").value, ops = lvl === "easy" ? ["+", "-"] : ["+", "-", "×", "÷"];
       const op = ops[Math.floor(Math.random() * ops.length)];
       let a = Math.floor(Math.random() * 12) + 2, b = Math.floor(Math.random() * 10) + 1;
       if (op === "+") { mathCorrectAns = a + b; document.getElementById("mathQuestion").textContent = `${a} + ${b} = ?`; }
@@ -1645,10 +2106,8 @@ ${nama}`;
     }
     function checkMathAnswer() {
       const ans = parseInt(document.getElementById("mathAnswerInput").value, 10), fb = document.getElementById("mathFeedback");
-      if (ans === mathCorrectAns) {
-        kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore;
-        fb.textContent = "🎉 Benar! Hebat sekali (+10 poin)"; fb.style.color = "#34d399"; nextMathQuestion();
-      } else { fb.textContent = "❌ Belum tepat, coba hitung lagi!"; fb.style.color = "#fb7185"; }
+      if (ans === mathCorrectAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = "🎉 Benar! Hebat sekali (+10 poin)"; fb.style.color = "#34d399"; nextMathQuestion(); }
+      else { fb.textContent = "❌ Belum tepat, coba hitung lagi!"; fb.style.color = "#fb7185"; }
     }
     nextMathQuestion();
 
@@ -1662,38 +2121,28 @@ ${nama}`;
     ];
     function nextGuessQuestion() {
       const item = guessBank[Math.floor(Math.random() * guessBank.length)];
-      document.getElementById("guessEmoji").textContent = item.emoji;
-      document.getElementById("guessPrompt").textContent = item.q;
+      document.getElementById("guessEmoji").textContent = item.emoji; document.getElementById("guessPrompt").textContent = item.q;
       document.getElementById("guessFeedback").textContent = "";
-      document.getElementById("guessOptions").innerHTML = item.opts.map((opt) =>
-        `<button type="button" class="btn btn-dark" onclick="checkGuessAnswer('${opt}', '${item.ans}')">${opt}</button>`
-      ).join("");
+      document.getElementById("guessOptions").innerHTML = item.opts.map((opt) => `<button type="button" class="btn btn-dark" onclick="checkGuessAnswer('${opt}', '${item.ans}')">${opt}</button>`).join("");
     }
     function checkGuessAnswer(picked, correct) {
       const fb = document.getElementById("guessFeedback");
-      if (picked === correct) {
-        kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore;
-        fb.textContent = `🎉 Tepat! Jawabannya ${correct} (+10 poin)`; fb.style.color = "#34d399";
-        setTimeout(nextGuessQuestion, 900);
-      } else { fb.textContent = "❌ Kurang tepat, pilih jawaban lain!"; fb.style.color = "#fb7185"; }
+      if (picked === correct) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = `🎉 Tepat! Jawabannya ${correct} (+10 poin)`; fb.style.color = "#34d399"; setTimeout(nextGuessQuestion, 900); }
+      else { fb.textContent = "❌ Kurang tepat, pilih jawaban lain!"; fb.style.color = "#fb7185"; }
     }
 
-    // ==================== 14. LINK WA OTOMATIS ====================
-    function applyWaTemplate() {
-      const tpl = document.getElementById("waTemplateSelect").value;
-      if (tpl) { document.getElementById("waGenMsg").value = tpl; updateWaGenLink(); }
-    }
+    // ==================== 19. LINK WA OTOMATIS ====================
+    function applyWaTemplate() { const tpl = document.getElementById("waTemplateSelect").value; if (tpl) { document.getElementById("waGenMsg").value = tpl; updateWaGenLink(); } }
     function updateWaGenLink() {
       let phone = document.getElementById("waGenPhone").value.replace(/[^0-9]/g, "");
       if (phone.startsWith("0")) phone = "62" + phone.slice(1);
       const msg = document.getElementById("waGenMsg").value.trim();
       const url = `https://wa.me/${phone}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
-      document.getElementById("waGenOutput").value = url;
-      document.getElementById("waTestBtn").href = url;
+      document.getElementById("waGenOutput").value = url; document.getElementById("waTestBtn").href = url;
     }
     updateWaGenLink();
 
-    // ==================== 15. NOTA / KUITANSI DIGITAL ====================
+    // ==================== 20. NOTA / KUITANSI DIGITAL ====================
     function renderNotaCanvas() {
       const canvas = document.getElementById("notaCanvas"), ctx = canvas.getContext("2d");
       const toko = document.getElementById("notaToko").value.trim() || "NAMA TOKO / USAHA";
@@ -1732,7 +2181,7 @@ ${nama}`;
       downloadNotaPng();
     }
 
-    // ==================== 16. UBAH WARNA LATAR PAS FOTO (MERAH / BIRU + 2x3, 3x4, 4x6) ====================
+    // ==================== 21. PAS FOTO MERAH / BIRU ====================
     let rawPasImg = null;
     document.getElementById("pasFotoInput").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
@@ -1744,36 +2193,22 @@ ${nama}`;
       const c = document.getElementById("pasFotoCanvas"), ctx = c.getContext("2d");
       const sizeMap = { "2x3": [236, 354], "3x4": [354, 472], "4x6": [472, 709] };
       const [tw, th] = sizeMap[document.getElementById("pasSizeSelect").value];
-      const bgColor = document.getElementById("pasBgColor").value;
       c.width = tw; c.height = th;
-      ctx.fillStyle = bgColor; ctx.fillRect(0, 0, tw, th);
+      ctx.fillStyle = document.getElementById("pasBgColor").value; ctx.fillRect(0, 0, tw, th);
       if (!rawPasImg) return;
-
       const tmp = document.createElement("canvas"); tmp.width = tw; tmp.height = th;
-      const tctx = tmp.getContext("2d");
-      const scale = Math.max(tw / rawPasImg.width, th / rawPasImg.height);
+      const tctx = tmp.getContext("2d"), scale = Math.max(tw / rawPasImg.width, th / rawPasImg.height);
       const dw = rawPasImg.width * scale, dh = rawPasImg.height * scale;
       tctx.drawImage(rawPasImg, (tw - dw) / 2, (th - dh) / 2, dw, dh);
-
       const imgData = tctx.getImageData(0, 0, tw, th), d = imgData.data;
-      // Ambil sampel warna latar dari pojok kiri atas & kanan atas
-      const r0 = d[0], g0 = d[1], b0 = d[2];
-      const tol = parseInt(document.getElementById("pasTolerance").value, 10);
-      for (let i = 0; i < d.length; i += 4) {
-        const dist = Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2);
-        if (dist < tol) d[i + 3] = 0;
-      }
-      tctx.putImageData(imgData, 0, 0);
-      ctx.drawImage(tmp, 0, 0);
+      const r0 = d[0], g0 = d[1], b0 = d[2], tol = parseInt(document.getElementById("pasTolerance").value, 10);
+      for (let i = 0; i < d.length; i += 4) { if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0; }
+      tctx.putImageData(imgData, 0, 0); ctx.drawImage(tmp, 0, 0);
     }
     renderPasFoto();
-    function downloadPasFoto() {
-      const sz = document.getElementById("pasSizeSelect").value;
-      const a = document.createElement("a"); a.download = `PasFoto_${sz}.jpg`;
-      a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click();
-    }
+    function downloadPasFoto() { const a = document.createElement("a"); a.download = `PasFoto_${document.getElementById("pasSizeSelect").value}.jpg`; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
 
-    // ==================== 17. RADAR CUACA ====================
+    // ==================== 22. RADAR CUACA ====================
     let radarMapObj = null, radarMarker = null;
     async function initRadarMap() {
       radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 8);
@@ -1790,12 +2225,9 @@ ${nama}`;
       } catch (e) {}
     }
     function focusRadar(lat, lon, label) { if (!radarMapObj) return; radarMapObj.setView([lat, lon], 9); if (radarMarker) radarMarker.setLatLng([lat, lon]).setPopupContent(label).openPopup(); }
-    function useMyGPS() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => focusRadar(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda"));
-    }
+    function useMyGPS() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition((pos) => focusRadar(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda")); }
 
-    // ==================== 18. TIKTOK HD PATCHER ====================
+    // ==================== 23. TIKTOK HD PATCHER ====================
     let selectedVideoFile = null;
     document.getElementById("videoInput").addEventListener("change", (e) => {
       const file = e.target.files[0]; if (!file) return;
@@ -1816,7 +2248,7 @@ ${nama}`;
     document.getElementById("patchVideoBtn").addEventListener("click", async () => {
       if (!selectedVideoFile) return;
       const mode = document.getElementById("hdrColorMode").value, buf = await selectedVideoFile.arrayBuffer();
-      const bytes = new Uint8Array(buf), view = new DataView(buf);
+      const bytes = new Uint8Array(buf);
       let p = mode === "rec709" ? 1 : 9, t = mode === "pq" ? 16 : mode === "rec709" ? 1 : 18, m = mode === "rec709" ? 1 : 9;
       const colr = new Uint8Array(19), cv = new DataView(colr.buffer);
       cv.setUint32(0, 19); colr.set([0x63,0x6f,0x6c,0x72,0x6e,0x63,0x6c,0x78], 4);
