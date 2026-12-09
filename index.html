@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>AR Super Tools — Portal Utilitas Lengkap | AR Developer</title>
+  <title>AR Super Tools — Portal 12 Utilitas Lengkap | AR Developer</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +16,12 @@
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     :root {
       --bg-base: #070b14;
-      --bg-surface: rgba(15, 22, 38, 0.82);
+      --bg-surface: rgba(15, 22, 38, 0.85);
       --bg-card: #11192c;
       --bg-input: #0a101d;
       --border: rgba(255, 255, 255, 0.09);
@@ -54,11 +55,10 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    /* Glass Panel */
     .glass-panel {
       background: var(--bg-surface);
       backdrop-filter: blur(14px);
@@ -68,12 +68,12 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* Welcome Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(3, 6, 12, 0.8);
+      background: rgba(3, 6, 12, 0.82);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
@@ -81,9 +81,7 @@
       padding: 16px;
       transition: opacity 0.3s ease;
     }
-    .modal-backdrop.hidden {
-      display: none;
-    }
+    .modal-backdrop.hidden { display: none; }
     .modal-box {
       max-width: 430px;
       width: 100%;
@@ -109,11 +107,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .modal-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
+    .modal-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 18px; }
     .modal-quote {
       background: rgba(10, 16, 29, 0.75);
       border: 1px solid var(--border);
@@ -143,9 +137,7 @@
     .hero-header::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 15%;
-      right: 15%;
+      top: 0; left: 15%; right: 15%;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
     }
@@ -171,16 +163,10 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-meta {
-      margin: 0 0 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .hero-meta strong {
-      color: #fff;
-    }
+    .hero-meta { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+    .hero-meta strong { color: #fff; }
     .typewriter-box {
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto 16px;
       padding: 9px 14px;
       border-radius: 12px;
@@ -191,12 +177,7 @@
       color: var(--accent-blue);
       min-height: 36px;
     }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
+    .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .pill-item {
       display: inline-flex;
       align-items: center;
@@ -212,59 +193,44 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .pill-item:hover {
-      border-color: var(--border-hover);
-      background: rgba(245, 158, 11, 0.1);
-    }
-    .pill-online {
-      background: rgba(16, 185, 129, 0.1);
-      border-color: rgba(16, 185, 129, 0.28);
-      color: #6ee7b7;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
-    }
+    .pill-item:hover { border-color: var(--border-hover); background: rgba(245, 158, 11, 0.1); }
+    .pill-online { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
 
-    /* Search & Filter Bar */
-    .filter-bar {
-      margin-bottom: 16px;
-    }
+    /* Search & Category Chips */
+    .filter-bar { margin-bottom: 16px; }
     .filter-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
       padding: 0 4px;
     }
-    .filter-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .fav-filter-btn {
-      background: rgba(255, 255, 255, 0.05);
+    .cat-chip {
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      color: var(--accent-gold-light);
-      padding: 5px 12px;
+      color: var(--muted);
+      padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
     }
-    .fav-filter-btn.active {
-      background: rgba(245, 158, 11, 0.2);
+    .cat-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+    .cat-chip.active {
+      background: rgba(245, 158, 11, 0.18);
       border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
     }
-    .search-input-wrap {
-      position: relative;
-    }
+    .search-input-wrap { position: relative; }
     .search-input-wrap span {
       position: absolute;
       left: 14px;
@@ -294,33 +260,24 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    @media (max-width: 768px) {
-      .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    @media (max-width: 768px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) {
-      .tools-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-header h1 {
-        font-size: 1.65rem;
-      }
+      .tools-grid { grid-template-columns: 1fr; }
+      .hero-header h1 { font-size: 1.65rem; }
     }
 
     .tool-card {
       background: linear-gradient(145deg, rgba(20, 29, 49, 0.92), rgba(12, 18, 32, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       cursor: pointer;
       transition: all 0.25s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
     }
     .tool-card:hover {
       transform: translateY(-3px);
@@ -332,79 +289,49 @@
       background: linear-gradient(145deg, rgba(31, 43, 71, 0.96), rgba(16, 24, 42, 0.98));
       box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 12px 28px -10px rgba(245, 158, 11, 0.3);
     }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .card-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
     }
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .card-actions { display: flex; align-items: center; gap: 6px; }
     .card-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent-blue);
       border: 1px solid rgba(56, 189, 248, 0.22);
     }
     .star-btn {
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: rgba(7, 11, 20, 0.7);
       color: #64748b;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.2s;
     }
-    .star-btn.starred {
-      color: var(--accent-gold);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-    .tool-card h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .tool-card.active h3 {
-      color: var(--accent-gold-light);
-    }
-    .tool-card p {
-      margin: 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
+    .star-btn.starred { color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.4); }
+    .tool-card h3 { margin: 0 0 4px; font-size: 0.98rem; font-weight: 700; color: #fff; }
+    .tool-card.active h3 { color: var(--accent-gold-light); }
+    .tool-card p { margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
 
-    /* Tab Panes (Workspace) */
-    .tab-pane {
-      display: none;
-    }
-    .tab-pane.active {
-      display: block;
-      animation: fadeIn 0.28s ease;
-    }
+    /* Tab Panes */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.28s ease; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -441,36 +368,14 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .upload-area:hover {
-      background: rgba(245, 158, 11, 0.08);
-      border-color: var(--accent-gold);
-    }
-    .upload-area input {
-      display: none;
-    }
-    .upload-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .status-text {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--accent-blue);
-    }
+    .upload-area:hover { background: rgba(245, 158, 11, 0.08); border-color: var(--accent-gold); }
+    .upload-area input { display: none; }
+    .upload-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .status-text { margin-top: 12px; font-size: 0.86rem; font-weight: 600; color: var(--accent-blue); }
 
-    /* Form Inputs */
-    .input-group {
-      margin-bottom: 14px;
-    }
-    .input-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #cbd5e1;
-    }
+    /* Forms */
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
     .form-control {
       width: 100%;
       padding: 12px 14px;
@@ -482,27 +387,17 @@
       color: #fff;
       transition: 0.2s;
     }
-    .form-control:focus {
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
-    }
-    .form-control:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .form-control:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14); }
+    .form-control:disabled { opacity: 0.55; cursor: not-allowed; }
     textarea.form-control {
       font-family: 'JetBrains Mono', 'Courier New', monospace;
       font-size: 0.84rem;
       resize: vertical;
-      min-height: 240px;
+      min-height: 220px;
       line-height: 1.6;
       white-space: pre-wrap;
     }
-    .search-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .search-row { display: flex; gap: 10px; margin-top: 14px; }
 
     /* Buttons */
     .btn {
@@ -521,55 +416,22 @@
       gap: 6px;
       text-decoration: none;
     }
-    .btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-    .btn:disabled {
-      background: #334155;
-      color: #94a3b8;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .btn-green {
-      background: linear-gradient(135deg, var(--green-btn), var(--green-dark));
-      color: #fff;
-    }
-    .btn-wa {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-    }
-    .btn-dark {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid var(--border);
-    }
-    .btn-sm {
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      border-radius: 9px;
-    }
-    .btn-danger {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: #fff;
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; transform: none; }
+    .btn-green { background: linear-gradient(135deg, var(--green-btn), var(--green-dark)); color: #fff; }
+    .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+    .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) {
+      .action-grid, .grid-3 { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; }
     }
 
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    @media (max-width: 560px) {
-      .action-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-row {
-        flex-direction: column;
-      }
-    }
-
-    /* Excel Results */
+    /* Specific Tool Widgets */
     .card-wrapper {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -577,26 +439,16 @@
       padding: 16px;
       margin-bottom: 18px;
     }
-    .card-wrapper canvas {
+    .card-wrapper canvas, .preview-canvas {
       width: 100%;
       height: auto;
       border-radius: 12px;
       display: block;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .info-msg {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 16px;
-    }
+    .info-msg { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 16px; }
 
-    /* PDF Merge List */
-    .file-list {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0;
-    }
+    .file-list { list-style: none; padding: 0; margin: 14px 0; }
     .file-item {
       display: flex;
       align-items: center;
@@ -609,34 +461,11 @@
       margin-bottom: 8px;
       font-size: 0.86rem;
     }
-    .file-item-name {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .file-item-actions {
-      display: flex;
-      gap: 5px;
-    }
+    .file-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #e2e8f0; }
+    .file-item-actions { display: flex; gap: 5px; }
 
-    /* Radar Map & Legend */
-    #radarMap {
-      width: 100%;
-      height: 390px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-top: 12px;
-      z-index: 1;
-    }
-    .loc-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    #radarMap { width: 100%; height: 390px; border-radius: 14px; border: 1px solid var(--border); margin-top: 12px; z-index: 1; }
+    .loc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .radar-legend {
       display: flex;
       flex-wrap: wrap;
@@ -649,37 +478,12 @@
       border-radius: 12px;
       border: 1px solid var(--border);
     }
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
 
-    /* TikTok HD Spec Grid */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .spec-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .spec-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .spec-val {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 3px;
-    }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+    .spec-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .spec-label { font-size: 0.74rem; color: var(--muted); }
+    .spec-val { font-size: 0.95rem; font-weight: 700; color: #fff; margin-top: 3px; }
     .guide-box {
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -691,50 +495,69 @@
       margin-top: 16px;
     }
 
-    /* Marquee & Quote Card */
-    .marquee-box {
-      overflow: hidden;
-      padding: 11px 16px;
+    /* Drawing Canvas (TTD & Kids) */
+    .draw-board {
+      width: 100%;
       border-radius: 14px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(245, 158, 11, 0.22);
+      border: 2px dashed rgba(245, 158, 11, 0.4);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
     }
+    .color-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .color-swatch.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.6); }
+
+    /* QR Box */
+    .qr-output-wrap {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto;
+    }
+
+    /* Group Result Box */
+    .group-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .group-card h4 { margin: 0 0 8px; color: var(--accent-gold-light); font-size: 0.9rem; }
+    .group-card ul { margin: 0; padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; line-height: 1.6; }
+
+    /* Marquee & Footer */
+    .marquee-box { overflow: hidden; padding: 11px 16px; border-radius: 14px; margin-bottom: 16px; border: 1px solid rgba(245, 158, 11, 0.22); }
     .marquee-text {
       display: inline-block;
       white-space: nowrap;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent-gold-light);
-      animation: marqueeAnim 24s linear infinite;
+      animation: marqueeAnim 26s linear infinite;
     }
-    @keyframes marqueeAnim {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-
-    .quote-card {
-      text-align: center;
-      padding: 20px 18px;
-      margin-bottom: 20px;
-    }
-    .quote-card h4 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent-gold-light);
-    }
-    .quote-card p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 16px;
-    }
+    @keyframes marqueeAnim { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+    .quote-card { text-align: center; padding: 20px 18px; margin-bottom: 20px; }
+    .quote-card h4 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--accent-gold-light); }
+    .quote-card p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .footer-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -744,13 +567,13 @@
     <div class="glass-panel modal-box">
       <p class="modal-tag">• AR DEVELOPER PORTAL •</p>
       <h2 class="modal-title">Selamat Datang</h2>
-      <p class="modal-sub">di Portal Utilitas Lengkap AR Super Tools</p>
+      <p class="modal-sub">12 Utilitas Gratis untuk Pelajar, Pekerja, HR, UMKM & Keluarga</p>
       <div class="modal-quote">
-        “Alat yang tepat membuat pekerjaan rumit menjadi ringan, cepat, dan terukur.”
+        “Satu portal ringan untuk membantu pekerjaan harian semua kalangan — cepat, gratis, dan aman di browser.”
         <span>— AR Developer</span>
       </div>
       <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">
-        ⚡ MASUK KE PORTAL TOOLS
+        ⚡ MULAI GUNAKAN TOOLS
       </button>
     </div>
   </div>
@@ -774,9 +597,9 @@
   <div class="container">
     <!-- HERO HEADER -->
     <header class="glass-panel hero-header">
-      <div class="hero-badge">⚡ Portal Utilitas All-in-One</div>
+      <div class="hero-badge">⚡ 12 Utilitas Lengkap • All-in-One</div>
       <h1>AR Super Tools</h1>
-      <p class="hero-meta">Portal Utilitas Lengkap — (<span id="yr"></span>) • <strong>AR Developer</strong></p>
+      <p class="hero-meta">Portal Utilitas Untuk Semua Kalangan (<span id="yr"></span>) • <strong>AR Developer</strong></p>
 
       <div class="typewriter-box">
         <span id="typewriterText"></span>
@@ -791,29 +614,33 @@
         </button>
         <div class="pill-item pill-online">
           <span class="pulse-dot"></span>
-          <span>100% Lokal di Browser</span>
+          <span>100% Diproses di Browser</span>
         </div>
       </div>
     </header>
 
-    <!-- SEARCH & FAVORITE FILTER -->
+    <!-- FILTER KATEGORI & PENCARIAN -->
     <section class="filter-bar">
       <div class="filter-top">
-        <span class="filter-label">Pilih Menu Utilitas</span>
-        <button type="button" id="favFilterBtn" class="fav-filter-btn" onclick="toggleFavFilter()">
-          ★ Favorit (<span id="favCount">0</span>)
-        </button>
+        <div class="cat-chips" id="catChips">
+          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (12)</button>
+          <button type="button" class="cat-chip" onclick="setCategory('kerja', this)">💼 Pekerja & HR</button>
+          <button type="button" class="cat-chip" onclick="setCategory('dokumen', this)">📄 Dokumen & Foto</button>
+          <button type="button" class="cat-chip" onclick="setCategory('edukasi', this)">🎓 Siswa, Guru & Anak</button>
+          <button type="button" class="cat-chip" onclick="setCategory('umkm', this)">🏪 UMKM & Umum</button>
+          <button type="button" class="cat-chip" onclick="setCategory('fav', this)">★ Favorit (<span id="favCount">0</span>)</button>
+        </div>
       </div>
       <div class="search-input-wrap">
         <span>🔍</span>
-        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari alat (Slip Excel, Gabung PDF, Lamaran, Cuaca, TikTok HD)..." oninput="renderMenuCards()" />
+        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari alat (Slip Excel, Kompres Foto, Tanda Tangan, QR Code, Nota, Acak Kelompok, Anak)..." oninput="renderMenuCards()" />
       </div>
     </section>
 
-    <!-- GRID KARTU MENU -->
+    <!-- GRID KARTU 12 MENU -->
     <nav class="tools-grid" id="toolsGrid"></nav>
 
-    <!-- ==================== TAB 1: SLIP EXCEL ==================== -->
+    <!-- ==================== 1. SLIP EXCEL ==================== -->
     <section id="tab-excel" class="tab-pane active">
       <div class="panel">
         <h2>📊 Pencari Data & Kartu Slip Excel</h2>
@@ -821,12 +648,9 @@
           <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xls" />
           <div style="font-size: 2rem; margin-bottom: 6px;">📂</div>
           <div><strong>Klik untuk pilih file Excel (.xlsx / .xlsm)</strong></div>
-          <div class="upload-sub">
-            100% diproses di browser — file tidak diunggah ke server
-          </div>
+          <div class="upload-sub">100% diproses di browser — file tidak diunggah ke server</div>
         </label>
         <div class="status-text" id="excelStatus">Belum ada file Excel dimuat.</div>
-
         <div class="search-row">
           <input type="text" id="keywordInput" class="form-control" placeholder="Ketik nama karyawan atau NIK..." disabled />
           <button class="btn" id="searchBtn" disabled>🔍 Cari</button>
@@ -835,7 +659,7 @@
       <div id="excelResults"></div>
     </section>
 
-    <!-- ==================== TAB 2: GABUNG PDF ==================== -->
+    <!-- ==================== 2. GABUNG PDF ==================== -->
     <section id="tab-pdf" class="tab-pane">
       <div class="panel">
         <h2>📑 Gabung Foto & PDF Jadi Satu File</h2>
@@ -843,18 +667,13 @@
           <input type="file" id="pdfFilesInput" accept="application/pdf,image/jpeg,image/png,image/webp" multiple />
           <div style="font-size: 2rem; margin-bottom: 6px;">📎</div>
           <div><strong>Pilih Banyak Foto (JPG/PNG) atau PDF</strong></div>
-          <div class="upload-sub">
-            Bisa tambah file berkali-kali & atur urutannya sebelum digabung
-          </div>
+          <div class="upload-sub">Bisa tambah file berkali-kali & atur urutannya sebelum digabung</div>
         </label>
-
         <ul class="file-list" id="pdfFileList"></ul>
-
         <div class="input-group">
           <label for="mergedFileName">Nama File Hasil PDF</label>
           <input type="text" id="mergedFileName" class="form-control" value="Berkas_Gabungan_PDF" />
         </div>
-
         <div class="action-grid">
           <button class="btn btn-green" id="mergePdfBtn" disabled>📥 Gabung & Download PDF</button>
           <button class="btn btn-danger" id="clearPdfBtn" disabled>🗑️ Hapus Semua</button>
@@ -863,12 +682,10 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: LAMARAN KERJA ==================== -->
+    <!-- ==================== 3. SURAT LAMARAN ==================== -->
     <section id="tab-lamar" class="tab-pane">
       <div class="panel">
         <h2>✉️ Generator Email & Surat Lamaran Cepat</h2>
-
-        <!-- Data Pelamar (Bisa diisi siapa saja) -->
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Nama Lengkap Pelamar</label>
@@ -879,7 +696,6 @@
             <input type="text" id="lamarTtl" class="form-control" placeholder="Contoh: Jakarta, 12 Mei 2000" oninput="updateLamaranPreview()" />
           </div>
         </div>
-
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Pendidikan Terakhir</label>
@@ -890,8 +706,6 @@
             <input type="text" id="lamarDomisili" class="form-control" placeholder="Contoh: Kota Tangerang, Banten" oninput="updateLamaranPreview()" />
           </div>
         </div>
-
-        <!-- Data Perusahaan Tujuan -->
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Nama Perusahaan / PT Tujuan</label>
@@ -902,7 +716,6 @@
             <input type="text" id="lamarPosisi" class="form-control" placeholder="Contoh: Staff Administrasi / Operator" oninput="updateLamaranPreview()" />
           </div>
         </div>
-
         <div class="action-grid" style="margin-top: 0; margin-bottom: 12px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Email HRD Tujuan</label>
@@ -913,12 +726,10 @@
             <input type="text" id="lamarSubjek" class="form-control" oninput="updateLamaranPreview()" />
           </div>
         </div>
-
         <div class="input-group">
           <label>Isi Badan Email / Surat Lamaran (Titik Dua Rapi & Bisa Diedit)</label>
           <textarea id="lamarBody" class="form-control"></textarea>
         </div>
-
         <div class="action-grid">
           <button class="btn" onclick="copyLamaranText()">📋 Salin Teks Lamaran</button>
           <button class="btn btn-green" onclick="openMailClient()">🚀 Kirim Lewat Aplikasi Email</button>
@@ -927,7 +738,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: RADAR CUACA ==================== -->
+    <!-- ==================== 4. RADAR CUACA ==================== -->
     <section id="tab-cuaca" class="tab-pane">
       <div class="panel">
         <h2>🌦️ Radar Hujan & Citra Awan Real-Time</h2>
@@ -950,7 +761,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: TIKTOK HD PATCHER ==================== -->
+    <!-- ==================== 5. TIKTOK HD PATCHER ==================== -->
     <section id="tab-tiktok" class="tab-pane">
       <div class="panel">
         <h2>🎬 TikTok HD — MP4 HDR Metadata Patcher</h2>
@@ -958,32 +769,17 @@
           <input type="file" id="videoInput" accept="video/mp4,.mp4,.mov" />
           <div style="font-size: 2rem; margin-bottom: 6px;">🎥</div>
           <div><strong>Pilih File Video MP4 (1080p 60fps)</strong></div>
-          <div class="upload-sub">
-            Injeksi tag warna HDR (BT.2020 / HLG) instan tanpa mengurangi ketajaman asli
-          </div>
+          <div class="upload-sub">Injeksi tag warna HDR (BT.2020 / HLG) instan tanpa mengurangi ketajaman asli</div>
         </label>
         <div class="status-text" id="videoStatus">Belum ada file video dipilih.</div>
 
         <div id="videoSpecPanel" style="display: none;">
           <div class="spec-grid">
-            <div class="spec-box">
-              <div class="spec-label">Resolusi & Rasio</div>
-              <div class="spec-val" id="vRes">-</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">Durasi & Ukuran</div>
-              <div class="spec-val" id="vDurSize">-</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">Perkiraan Bitrate</div>
-              <div class="spec-val" id="vBitrate">-</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">Status Struktur MP4</div>
-              <div class="spec-val" id="vAtomStatus">-</div>
-            </div>
+            <div class="spec-box"><div class="spec-label">Resolusi & Rasio</div><div class="spec-val" id="vRes">-</div></div>
+            <div class="spec-box"><div class="spec-label">Durasi & Ukuran</div><div class="spec-val" id="vDurSize">-</div></div>
+            <div class="spec-box"><div class="spec-label">Perkiraan Bitrate</div><div class="spec-val" id="vBitrate">-</div></div>
+            <div class="spec-box"><div class="spec-label">Status Struktur MP4</div><div class="spec-val" id="vAtomStatus">-</div></div>
           </div>
-
           <div class="input-group">
             <label for="hdrColorMode">Profil Injeksi Warna Container (colr nclx)</label>
             <select id="hdrColorMode" class="form-control">
@@ -992,20 +788,219 @@
               <option value="rec709">HD SDR Tajam (BT.709 Full Range)</option>
             </select>
           </div>
-
           <div class="action-grid">
             <button class="btn btn-green" id="patchVideoBtn">⚡ Proses & Unduh MP4 HD</button>
-            <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener" class="btn btn-dark">
-              🌐 Buka TikTok Web Studio
-            </a>
+            <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener" class="btn btn-dark">🌐 Buka TikTok Web Studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KOMPRES FOTO (KB TARGET) ==================== -->
+    <section id="tab-kompres" class="tab-pane">
+      <div class="panel">
+        <h2>🗜️ Kompres Ukuran Foto (JPG / WEBP)</h2>
+        <label class="upload-area">
+          <input type="file" id="compressImgInput" accept="image/jpeg,image/png,image/webp" />
+          <div style="font-size: 2rem; margin-bottom: 6px;">🖼️</div>
+          <div><strong>Pilih Foto KTP, Pas Foto, Ijazah, atau Gambar Produk</strong></div>
+          <div class="upload-sub">Cocok untuk syarat upload lamaran kerja, kampus, atau formulir online</div>
+        </label>
+
+        <div class="action-grid" style="margin-top: 14px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Kualitas Kompresi (<span id="compQualityVal">75</span>%)</label>
+            <input type="range" id="compQuality" min="10" max="95" value="75" class="form-control" style="padding: 8px;" oninput="document.getElementById('compQualityVal').textContent=this.value; processImageCompress();" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Lebar Maksimal (Pixel)</label>
+            <select id="compMaxWidth" class="form-control" onchange="processImageCompress()">
+              <option value="0">Ukuran Asli</option>
+              <option value="1600" selected>1600 px (Dokumen Tajam)</option>
+              <option value="1080">1080 px (Media Sosial / Pas Foto)</option>
+              <option value="800">800 px (Ringan &lt; 200 KB)</option>
+            </select>
           </div>
         </div>
 
-        <div class="guide-box">
-          <strong>Tips Hasil Paling Tajam di TikTok:</strong><br />
-          1. Ekspor video dari CapCut / Premiere Pro pada <strong>1080p • 60 FPS • Bitrate ~12 Mbps</strong>.<br />
-          2. Proses file <code>.mp4</code> menggunakan tombol di atas untuk menyisipkan metadata <strong>HDR BT.2020 / HLG</strong>.<br />
-          3. Unggah lewat <strong>TikTok Web Studio</strong> (aktifkan mode desktop jika lewat browser HP) dan nyalakan opsi <em>"Unggahan berkualitas tinggi"</em>.
+        <div class="status-text" id="compressStatus">Belum ada gambar dipilih.</div>
+        <div id="compressActionArea" style="display:none; margin-top: 14px;">
+          <button class="btn btn-green" style="width:100%;" id="downloadCompBtn">⬇️ Unduh Gambar Hasil Kompres</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. TANDA TANGAN DIGITAL PNG ==================== -->
+    <section id="tab-ttd" class="tab-pane">
+      <div class="panel">
+        <h2>✍️ Tanda Tangan Digital Transparan (PNG)</h2>
+        <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0;">
+          Goreskan tanda tangan Anda di kotak putih di bawah menggunakan jari (HP) atau mouse (PC). Latar belakang otomatis transparan saat diunduh.
+        </p>
+        <div class="color-palette">
+          <span style="font-size: 0.78rem; color: var(--muted);">Warna Tinta:</span>
+          <button type="button" class="color-swatch active" style="background:#0f172a;" onclick="setSignColor('#0f172a', this)"></button>
+          <button type="button" class="color-swatch" style="background:#1d4ed8;" onclick="setSignColor('#1d4ed8', this)"></button>
+          <button type="button" class="color-swatch" style="background:#000000;" onclick="setSignColor('#000000', this)"></button>
+        </div>
+        <canvas id="signCanvas" width="800" height="280" class="draw-board" style="background:#f8fafc;"></canvas>
+        <div class="action-grid">
+          <button type="button" class="btn btn-danger" onclick="clearSignCanvas()">🗑️ Hapus Ulang</button>
+          <button type="button" class="btn btn-green" onclick="downloadSignPng()">⬇️ Simpan TTD Transparan (.PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. QR CODE & LINK WHATSAPP ==================== -->
+    <section id="tab-qr" class="tab-pane">
+      <div class="panel">
+        <h2>📲 Generator QR Code & Link Chat WhatsApp</h2>
+        <div class="action-grid" style="margin-top:0;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Nomor WhatsApp (Opsional — untuk Link Order)</label>
+            <input type="text" id="waPhoneInput" class="form-control" placeholder="Contoh: 081234567890" oninput="buildWaLink()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Pesan Pembuka Otomatis</label>
+            <input type="text" id="waMsgInput" class="form-control" placeholder="Halo, saya ingin bertanya / memesan..." oninput="buildWaLink()" />
+          </div>
+        </div>
+        <div class="input-group" style="margin-top: 12px;">
+          <label>Teks / URL / Link Tujuan QR Code</label>
+          <input type="text" id="qrTextInput" class="form-control" value="https://rahmanerka.my.id" placeholder="Masukkan link website, Google Form, atau teks..." oninput="generateQrCode()" />
+        </div>
+        <div style="text-align: center;">
+          <div class="qr-output-wrap">
+            <div id="qrcodeContainer"></div>
+          </div>
+        </div>
+        <div class="action-grid">
+          <button type="button" class="btn" onclick="copyQrText()">📋 Salin Tautan</button>
+          <button type="button" class="btn btn-green" onclick="downloadQrPng()">⬇️ Unduh Gambar QR (.PNG)</button>
+        </div>
+        <div class="status-text" id="qrStatus"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. BUAT NOTA / KUITANSI DIGITAL ==================== -->
+    <section id="tab-nota" class="tab-pane">
+      <div class="panel">
+        <h2>🧾 Buat Nota / Kuitansi Pembayaran Instan</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Nama Toko / Pengirim</label>
+            <input type="text" id="notaToko" class="form-control" placeholder="Contoh: Toko Berkah Jaya" oninput="renderNotaCanvas()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Nama Pembeli / Penerima</label>
+            <input type="text" id="notaPembeli" class="form-control" placeholder="Contoh: Ibu Siti" oninput="renderNotaCanvas()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Status Pembayaran</label>
+            <select id="notaStatus" class="form-control" onchange="renderNotaCanvas()">
+              <option value="LUNAS">✅ LUNAS</option>
+              <option value="DP / SEBAGIAN">⏳ DP / SEBAGIAN</option>
+              <option value="BELUM LUNAS">⚠️ BELUM LUNAS</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group" style="margin-top: 12px;">
+          <label>Rincian Barang / Jasa (Satu baris per item, format: Nama Item | Harga)</label>
+          <textarea id="notaItems" class="form-control" style="min-height: 110px;" oninput="renderNotaCanvas()">Paket Jasa / Barang A | 150000
+Biaya Pengiriman | 20000</textarea>
+        </div>
+        <canvas id="notaCanvas" width="900" height="520" class="preview-canvas" style="margin-top:10px;"></canvas>
+        <div class="action-grid">
+          <button type="button" class="btn btn-green" onclick="downloadNotaPng()">⬇️ Simpan Gambar Nota (.PNG)</button>
+          <button type="button" class="btn btn-wa" onclick="shareNotaWa()">📲 Kirim Nota ke WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. ACAK KELOMPOK & UNDIAN NAMA ==================== -->
+    <section id="tab-kelompok" class="tab-pane">
+      <div class="panel">
+        <h2>🎲 Pembagi Kelompok & Undian Nama Acak</h2>
+        <div class="input-group">
+          <label>Daftar Nama Siswa / Anggota / Peserta (Satu nama per baris)</label>
+          <textarea id="memberListInput" class="form-control" style="min-height: 140px;" placeholder="Andi&#10;Budi&#10;Citra&#10;Dewi&#10;Eko&#10;Fajar">Andi
+Budi
+Citra
+Dewi
+Eko
+Fajar
+Gita
+Hendra</textarea>
+        </div>
+        <div class="action-grid" style="margin-top:0; align-items: end;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Jumlah Kelompok yang Diinginkan</label>
+            <input type="number" id="groupCountInput" class="form-control" min="2" max="50" value="2" />
+          </div>
+          <div class="action-grid" style="margin-top:0;">
+            <button type="button" class="btn" onclick="generateRandomGroups()">🔀 Bagi Kelompok</button>
+            <button type="button" class="btn btn-green" onclick="pickRandomWinner()">🏆 Acak 1 Pemenang</button>
+          </div>
+        </div>
+        <div class="status-text" id="winnerResult"></div>
+        <div id="groupsOutputGrid" class="tools-grid" style="margin-top: 14px; margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. PERAPI TEKS & HITUNG KATA ==================== -->
+    <section id="tab-teks" class="tab-pane">
+      <div class="panel">
+        <h2>📝 Penghitung Kata & Perapi Teks Copy-Paste</h2>
+        <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 0;">
+          <div class="spec-box"><div class="spec-label">Jumlah Kata</div><div class="spec-val" id="statWords">0</div></div>
+          <div class="spec-box"><div class="spec-label">Karakter (dengan spasi)</div><div class="spec-val" id="statChars">0</div></div>
+          <div class="spec-box"><div class="spec-label">Jumlah Baris</div><div class="spec-val" id="statLines">0</div></div>
+        </div>
+        <div class="input-group">
+          <label>Tempel atau Ketik Teks (Makalah, Artikel, Caption, atau Hasil Copy dari PDF)</label>
+          <textarea id="textToolInput" class="form-control" style="min-height: 180px;" placeholder="Tempel teks Anda di sini..." oninput="updateTextStats()"></textarea>
+        </div>
+        <div class="grid-3">
+          <button type="button" class="btn btn-dark" onclick="transformText('clean')">🧹 Rapikan Spasi & Enter PDF</button>
+          <button type="button" class="btn btn-dark" onclick="transformText('upper')">🔠 HURUF BESAR SEMUA</button>
+          <button type="button" class="btn btn-dark" onclick="transformText('title')">🔡 Huruf Kapital Awal Kata</button>
+        </div>
+        <div class="action-grid">
+          <button type="button" class="btn" onclick="copyTextTool()">📋 Salin Hasil Teks</button>
+          <button type="button" class="btn btn-danger" onclick="document.getElementById('textToolInput').value=''; updateTextStats();">🗑️ Bersihkan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. ANAK: PAPAN GAMBAR & KUIS HITUNG ==================== -->
+    <section id="tab-anak" class="tab-pane">
+      <div class="panel">
+        <h2>🎨 Pojok Anak: Papan Gambar & Kuis Berhitung</h2>
+        <div class="color-palette">
+          <span style="font-size: 0.78rem; color: var(--muted);">Pilih Warna Kuas:</span>
+          <button type="button" class="color-swatch active" style="background:#ef4444;" onclick="setKidsColor('#ef4444', this)"></button>
+          <button type="button" class="color-swatch" style="background:#f59e0b;" onclick="setKidsColor('#f59e0b', this)"></button>
+          <button type="button" class="color-swatch" style="background:#10b981;" onclick="setKidsColor('#10b981', this)"></button>
+          <button type="button" class="color-swatch" style="background:#3b82f6;" onclick="setKidsColor('#3b82f6', this)"></button>
+          <button type="button" class="color-swatch" style="background:#a855f7;" onclick="setKidsColor('#a855f7', this)"></button>
+          <button type="button" class="color-swatch" style="background:#111827;" onclick="setKidsColor('#111827', this)"></button>
+        </div>
+        <canvas id="kidsCanvas" width="800" height="320" class="draw-board" style="background:#ffffff;"></canvas>
+        <div class="action-grid">
+          <button type="button" class="btn btn-danger" onclick="clearKidsCanvas()">🧹 Hapus Gambar</button>
+          <button type="button" class="btn btn-green" onclick="downloadKidsArt()">🖼️ Simpan Karya Anak (.PNG)</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0;" />
+
+        <h3 style="margin: 0 0 10px; color: var(--accent-gold-light); font-size: 1rem;">🧮 Mini Kuis Berhitung Cepat (Skor: <span id="mathScore">0</span>)</h3>
+        <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center;">
+          <div id="mathQuestion" style="font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 12px;">5 + 3 = ?</div>
+          <div class="search-row" style="max-width: 340px; margin: 0 auto;">
+            <input type="number" id="mathAnswerInput" class="form-control" placeholder="Jawaban..." onkeyup="if(event.key==='Enter') checkMathAnswer()" />
+            <button type="button" class="btn btn-green" onclick="checkMathAnswer()">Jawab</button>
+          </div>
+          <div class="status-text" id="mathFeedback"></div>
         </div>
       </div>
     </section>
@@ -1013,7 +1008,7 @@
     <!-- RUNNING TEXT -->
     <div class="glass-panel marquee-box">
       <div class="marquee-text">
-        ⚡ Selamat datang di AR Super Tools • Semua proses file Excel, Gabung PDF, dan Patch Video berjalan 100% lokal di browser tanpa diunggah ke server • Built by AR Developer.
+        ⚡ Selamat datang di AR Super Tools • 12 Utilitas Lengkap untuk Pelajar, Mahasiswa, Guru, Pekerja, HR, UMKM & Anak-Anak • 100% Diproses Aman di Browser Tanpa Upload ke Server • By AR Developer.
       </div>
     </div>
 
@@ -1031,48 +1026,32 @@
     document.getElementById("yr").textContent = currentYear;
     document.getElementById("yrFooter").textContent = currentYear;
 
-    // ==================== DATA & RENDER GRID KARTU HUB ====================
+    // ==================== DATA 12 MENU UTAMA ====================
     const menuItems = [
-      {
-        id: "excel",
-        title: "Slip Excel",
-        icon: "📊",
-        badge: "Data",
-        desc: "Cari rincian data karyawan & cetak kartu slip gaji PNG dari file Excel."
-      },
-      {
-        id: "pdf",
-        title: "Gabung PDF",
-        icon: "📑",
-        badge: "Dokumen",
-        desc: "Gabungkan foto JPG/PNG dan file PDF menjadi satu dokumen rapi."
-      },
-      {
-        id: "lamar",
-        title: "Lamaran",
-        icon: "✉️",
-        badge: "Karir",
-        desc: "Generator surat & badan email lamaran kerja otomatis siap kirim."
-      },
-      {
-        id: "cuaca",
-        title: "Cuaca",
-        icon: "🌦️",
-        badge: "Radar",
-        desc: "Pantau radar hujan & citra awan real-time berdasarkan lokasi atau GPS."
-      },
-      {
-        id: "tiktok",
-        title: "TikTok HD",
-        icon: "🎬",
-        badge: "Video",
-        desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam."
-      }
+      { id: "excel", title: "Slip Excel", icon: "📊", badge: "HR / Kerja", cat: "kerja", desc: "Cari rincian data karyawan & cetak kartu slip gaji PNG dari file Excel." },
+      { id: "pdf", title: "Gabung PDF", icon: "📑", badge: "Dokumen", cat: "dokumen", desc: "Gabungkan foto JPG/PNG dan file PDF menjadi satu dokumen rapi." },
+      { id: "lamar", title: "Surat Lamaran", icon: "✉️", badge: "Karir", cat: "kerja", desc: "Generator surat & badan email lamaran kerja otomatis titik dua rapi." },
+      { id: "kompres", title: "Kompres Foto", icon: "🗜️", badge: "Dokumen", cat: "dokumen", desc: "Perkecil ukuran file foto untuk syarat upload lamaran, kampus & admin." },
+      { id: "ttd", title: "Tanda Tangan", icon: "✍️", badge: "Admin / HR", cat: "kerja", desc: "Buat tanda tangan digital langsung di layar & simpan PNG transparan." },
+      { id: "qr", title: "QR & Link WA", icon: "📲", badge: "UMKM", cat: "umkm", desc: "Buat QR Code instan untuk link website, form, dan order WhatsApp." },
+      { id: "nota", title: "Buat Nota", icon: "🧾", badge: "UMKM", cat: "umkm", desc: "Cetak struk pembayaran / kuitansi digital PNG siap kirim ke pembeli." },
+      { id: "kelompok", title: "Acak Kelompok", icon: "🎲", badge: "Guru / Siswa", cat: "edukasi", desc: "Bagi kelompok belajar otomatis & undi nama peserta secara adil." },
+      { id: "teks", title: "Perapi Teks", icon: "📝", badge: "Mahasiswa", cat: "edukasi", desc: "Hitung jumlah kata, rapikan spasi PDF, dan ubah format huruf kapital." },
+      { id: "anak", title: "Pojok Anak", icon: "🎨", badge: "Anak", cat: "edukasi", desc: "Papan gambar mewarnai warna-warni & kuis berhitung cepat interaktif." },
+      { id: "cuaca", title: "Radar Cuaca", icon: "🌦️", badge: "Umum", cat: "umkm", desc: "Pantau radar hujan & citra awan real-time berdasarkan lokasi atau GPS." },
+      { id: "tiktok", title: "TikTok HD", icon: "🎬", badge: "Kreator", cat: "dokumen", desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam." }
     ];
 
     let activeTabId = "excel";
-    let showOnlyFav = false;
-    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v1") || '["excel"]');
+    let activeCategory = "all";
+    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v2") || '["excel","pdf","kompres"]');
+
+    function setCategory(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderMenuCards();
+    }
 
     function renderMenuCards() {
       const grid = document.getElementById("toolsGrid");
@@ -1080,13 +1059,13 @@
       document.getElementById("favCount").textContent = favorites.length;
 
       const filtered = menuItems.filter((item) => {
-        const matchQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-        const matchFav = showOnlyFav ? favorites.includes(item.id) : true;
-        return matchQuery && matchFav;
+        const matchQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.badge.toLowerCase().includes(query);
+        const matchCat = activeCategory === "all" ? true : activeCategory === "fav" ? favorites.includes(item.id) : item.cat === activeCategory;
+        return matchQuery && matchCat;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="glass-panel info-msg" style="grid-column: 1 / -1;">Tidak ada alat yang cocok dengan pencarian Anda.</div>`;
+        grid.innerHTML = `<div class="glass-panel info-msg" style="grid-column: 1 / -1;">Tidak ada alat yang cocok pada kategori/pencarian ini.</div>`;
         return;
       }
 
@@ -1115,18 +1094,8 @@
 
     function toggleFav(event, id) {
       event.stopPropagation();
-      if (favorites.includes(id)) {
-        favorites = favorites.filter((f) => f !== id);
-      } else {
-        favorites.push(id);
-      }
-      localStorage.setItem("ar_tools_fav_v1", JSON.stringify(favorites));
-      renderMenuCards();
-    }
-
-    function toggleFavFilter() {
-      showOnlyFav = !showOnlyFav;
-      document.getElementById("favFilterBtn").classList.toggle("active", showOnlyFav);
+      favorites = favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
+      localStorage.setItem("ar_tools_fav_v2", JSON.stringify(favorites));
       renderMenuCards();
     }
 
@@ -1144,38 +1113,29 @@
       }
 
       if (tabId === "cuaca") {
-        if (!mapInitialized) {
-          initRadarMap();
-          mapInitialized = true;
-        } else if (radarMapObj) {
-          setTimeout(() => radarMapObj.invalidateSize(), 180);
-        }
+        if (!mapInitialized) { initRadarMap(); mapInitialized = true; }
+        else if (radarMapObj) { setTimeout(() => radarMapObj.invalidateSize(), 180); }
       }
+      if (tabId === "nota") renderNotaCanvas();
     }
 
     renderMenuCards();
 
     // ==================== TYPEWRITER & MODAL ====================
     const phrases = [
-      "Proses Slip Excel 100% Aman di Browser ⚡",
-      "Gabung Foto & PDF Cepat Tanpa Upload 📑",
-      "Radar Cuaca Real-Time & TikTok HD Patcher 🚀"
+      "Slip Excel, Gabung PDF & Kompres Foto 100% Lokal ⚡",
+      "Tanda Tangan PNG, QR Code & Nota Digital UMKM 🧾",
+      "Acak Kelompok Kelas, Perapi Teks & Pojok Anak 🎨"
     ];
     let pIdx = 0, cIdx = 0, deleting = false;
-
     function runTypewriter() {
       const el = document.getElementById("typewriterText");
       if (!el) return;
       const word = phrases[pIdx];
       el.textContent = word.substring(0, cIdx);
-
-      if (!deleting && cIdx < word.length) {
-        cIdx++;
-        setTimeout(runTypewriter, 50);
-      } else if (deleting && cIdx > 0) {
-        cIdx--;
-        setTimeout(runTypewriter, 28);
-      } else {
+      if (!deleting && cIdx < word.length) { cIdx++; setTimeout(runTypewriter, 50); }
+      else if (deleting && cIdx > 0) { cIdx--; setTimeout(runTypewriter, 25); }
+      else {
         deleting = !deleting;
         if (!deleting) pIdx = (pIdx + 1) % phrases.length;
         setTimeout(runTypewriter, deleting ? 1600 : 400);
@@ -1188,14 +1148,12 @@
       modal.style.opacity = "0";
       setTimeout(() => modal.classList.add("hidden"), 280);
     }
-
     function toggleSupportModal(show) {
       document.getElementById("supportModal").classList.toggle("hidden", !show);
     }
 
-    // ==================== LOGIKA TAB 1: SLIP EXCEL ====================
-    let loadedWorkbook = null;
-    let loadedFileName = "";
+    // ==================== 1. SLIP EXCEL ====================
+    let loadedWorkbook = null, loadedFileName = "";
     const excelInput = document.getElementById("excelInput");
     const excelStatus = document.getElementById("excelStatus");
     const keywordInput = document.getElementById("keywordInput");
@@ -1208,7 +1166,6 @@
       loadedFileName = file.name;
       excelStatus.textContent = `⏳ Memuat ${file.name}...`;
       excelResults.innerHTML = "";
-
       const reader = new FileReader();
       reader.onload = (evt) => {
         try {
@@ -1226,17 +1183,11 @@
     });
 
     searchBtn.addEventListener("click", runExcelSearch);
-    keywordInput.addEventListener("keyup", (e) => {
-      if (e.key === "Enter") runExcelSearch();
-    });
+    keywordInput.addEventListener("keyup", (e) => { if (e.key === "Enter") runExcelSearch(); });
 
     function formatDateDDMMYYYY(d) {
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const yyyy = d.getFullYear();
-      return `${dd}-${mm}-${yyyy}`;
+      return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
     }
-
     function formatHeaderLabel(val) {
       if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val);
       const s = String(val ?? "").trim().replace(/\n/g, " ");
@@ -1246,15 +1197,13 @@
       }
       return s;
     }
-
     function formatCellValue(val) {
       if (val === null || val === undefined) return "-";
       if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val);
       if (typeof val === "number") {
-        if (Number.isInteger(val)) {
-          return Math.abs(val) >= 1000 ? val.toLocaleString("id-ID") : String(val);
-        }
-        return val.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return Number.isInteger(val)
+          ? (Math.abs(val) >= 1000 ? val.toLocaleString("id-ID") : String(val))
+          : val.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
       return String(val).trim().replace(/\n/g, " ");
     }
@@ -1262,59 +1211,30 @@
     function searchRecordsInWorkbook(wb, keyword) {
       const kwLower = keyword.trim().toLowerCase();
       const records = [];
-
       for (const sheetName of wb.SheetNames) {
-        const ws = wb.Sheets[sheetName];
-        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
-        if (!rows || rows.length === 0) continue;
-
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null });
+        if (!rows || !rows.length) continue;
         let headerIdx = 0;
-        const limit = Math.min(rows.length, 15);
-        for (let idx = 0; idx < limit; idx++) {
-          const r = rows[idx] || [];
-          const nonEmptyTexts = r.filter((c) => typeof c === "string" && c.trim().length > 0);
-          if (nonEmptyTexts.length >= 3) {
-            headerIdx = idx;
-            break;
-          }
+        for (let idx = 0; idx < Math.min(rows.length, 15); idx++) {
+          if ((rows[idx] || []).filter((c) => typeof c === "string" && c.trim().length > 0).length >= 3) { headerIdx = idx; break; }
         }
-
         const headers = rows[headerIdx] || [];
         for (let rIdx = headerIdx + 1; rIdx < rows.length; rIdx++) {
           const row = rows[rIdx] || [];
-          const rowText = row
-            .filter((c) => c !== null && c !== undefined)
-            .map((c) => String(c).toLowerCase())
-            .join(" ");
+          const rowText = row.filter((c) => c !== null && c !== undefined).map((c) => String(c).toLowerCase()).join(" ");
           if (!rowText.includes(kwLower)) continue;
-
-          let nikVal = "-";
-          let namaVal = keyword.toUpperCase();
+          let nikVal = "-", namaVal = keyword.toUpperCase(), totalItem = null;
           const items = [];
-          let totalItem = null;
-
           for (let colI = 0; colI < row.length; colI++) {
             const cellVal = row[colI];
             if (cellVal === null || cellVal === undefined || String(cellVal).trim() === "") continue;
-
-            const rawH =
-              colI < headers.length && headers[colI] !== null && headers[colI] !== undefined
-                ? headers[colI]
-                : `Kolom ${colI + 1}`;
-            const colTitle = formatHeaderLabel(rawH);
+            const colTitle = formatHeaderLabel(colI < headers.length && headers[colI] != null ? headers[colI] : `Kolom ${colI + 1}`);
             const titleLow = colTitle.toLowerCase();
-
-            if (titleLow.includes("nik") || titleLow === "id") {
-              nikVal = String(cellVal).trim();
-            } else if (titleLow.includes("nama")) {
-              namaVal = formatCellValue(cellVal);
-            } else if (titleLow.includes("total") || titleLow.includes("jumlah") || titleLow.includes("bersih")) {
-              totalItem = [colTitle, formatCellValue(cellVal)];
-            } else {
-              items.push([colTitle, formatCellValue(cellVal)]);
-            }
+            if (titleLow.includes("nik") || titleLow === "id") nikVal = String(cellVal).trim();
+            else if (titleLow.includes("nama")) namaVal = formatCellValue(cellVal);
+            else if (titleLow.includes("total") || titleLow.includes("jumlah") || titleLow.includes("bersih")) totalItem = [colTitle, formatCellValue(cellVal)];
+            else items.push([colTitle, formatCellValue(cellVal)]);
           }
-
           if (items.length > 0 || totalItem) {
             records.push({ sheet: sheetName, rowNum: rIdx + 1, nik: nikVal, nama: namaVal, items, totalItem });
             if (records.length >= 10) return records;
@@ -1340,50 +1260,34 @@
       const tableH = 54 + tableRows * rowH + 20;
       const footerH = totalItem ? 115 : 55;
       const height = headerH + infoH + tableH + footerH + 30;
-
       const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#f4f7fb";
-      ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "#163a6c";
-      ctx.fillRect(0, 0, width, headerH);
-
-      ctx.textBaseline = "top";
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = "#f4f7fb"; ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#163a6c"; ctx.fillRect(0, 0, width, headerH);
+      ctx.textBaseline = "top"; ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Segoe UI', Arial, sans-serif";
       ctx.fillText("RINCIAN DATA KARYAWAN / SLIP GAJI", pad, 34);
-      ctx.fillStyle = "#c3daf8";
-      ctx.font = "20px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = "#c3daf8"; ctx.font = "20px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(`Sheet: ${record.sheet}  •  Baris Excel #${record.rowNum}`, pad, 82);
 
       const yInfo = headerH + 20;
       drawRoundedRect(ctx, pad, yInfo, width - pad * 2, infoH - 15, 14, "#ffffff", "#d7e0ec", 2);
-      ctx.fillStyle = "#5a697d";
-      ctx.font = "20px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = "#5a697d"; ctx.font = "20px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(`NIK : ${record.nik}`, pad + 24, yInfo + 18);
-      ctx.fillStyle = "#12233e";
-      ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = "#12233e"; ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(record.nama, pad + 24, yInfo + 54);
 
       const yTbl = yInfo + infoH + 5;
       drawRoundedRect(ctx, pad, yTbl, width - pad * 2, tableH, 14, "#ffffff", "#d7e0ec", 2);
-      ctx.fillStyle = "#e8f0fc";
-      ctx.fillRect(pad + 2, yTbl + 2, width - pad * 2 - 4, 46);
-      ctx.fillStyle = "#163a6c";
-      ctx.font = "bold 21px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = "#e8f0fc"; ctx.fillRect(pad + 2, yTbl + 2, width - pad * 2 - 4, 46);
+      ctx.fillStyle = "#163a6c"; ctx.font = "bold 21px 'Segoe UI', Arial, sans-serif";
       ctx.fillText("Rincian Kolom & Nominal", pad + 22, yTbl + 12);
 
       const midX = Math.floor(width / 2);
-      ctx.beginPath();
-      ctx.moveTo(midX, yTbl + 52);
-      ctx.lineTo(midX, yTbl + tableH - 12);
-      ctx.strokeStyle = "#e1e8f2";
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(midX, yTbl + 52); ctx.lineTo(midX, yTbl + tableH - 12);
+      ctx.strokeStyle = "#e1e8f2"; ctx.lineWidth = 2; ctx.stroke();
 
       for (let idx = 0; idx < tableRows; idx++) {
         const ry = yTbl + 54 + idx * rowH;
@@ -1419,51 +1323,12 @@
       return canvas;
     }
 
-    function buildWhatsAppText(rec) {
-      const lines = [
-        `*RINCIAN DATA KARYAWAN / SLIP GAJI*`,
-        `Nama: *${rec.nama}*`,
-        `NIK: ${rec.nik}`,
-        `Sheet: ${rec.sheet}`,
-        `──────────────────`,
-      ];
-      rec.items.forEach(([k, v]) => lines.push(`• ${k}: *${v}*`));
-      if (rec.totalItem) {
-        lines.push(`──────────────────`);
-        lines.push(`*${rec.totalItem[0].toUpperCase()}: ${rec.totalItem[1]}*`);
-      }
-      return lines.join("\n");
-    }
-
-    async function shareToWhatsApp(canvas, rec) {
-      const shareText = buildWhatsAppText(rec);
-      const safeName = rec.nama.replace(/[^a-z0-9_-]/gi, "_");
-      const fileName = `Slip_${safeName}.png`;
-      try {
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        const file = new File([blob], fileName, { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Slip Gaji - ${rec.nama}`, text: shareText });
-          return;
-        }
-      } catch (err) {
-        if (err.name === "AbortError") return;
-      }
-      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-    }
-
     function runExcelSearch() {
       if (!loadedWorkbook) return;
       const kw = keywordInput.value.trim();
-      if (kw.length < 2) {
-        excelResults.innerHTML = `<div class="panel info-msg">⚠️ Ketik minimal <strong>2 huruf</strong> nama atau NIK.</div>`;
-        return;
-      }
+      if (kw.length < 2) { excelResults.innerHTML = `<div class="panel info-msg">⚠️ Ketik minimal <strong>2 huruf</strong> nama atau NIK.</div>`; return; }
       const records = searchRecordsInWorkbook(loadedWorkbook, kw);
-      if (records.length === 0) {
-        excelResults.innerHTML = `<div class="panel info-msg">❌ Kata kunci <strong>"${kw}"</strong> tidak ditemukan di <strong>${loadedFileName}</strong>.</div>`;
-        return;
-      }
+      if (!records.length) { excelResults.innerHTML = `<div class="panel info-msg">❌ Kata kunci <strong>"${kw}"</strong> tidak ditemukan di <strong>${loadedFileName}</strong>.</div>`; return; }
 
       excelResults.innerHTML = "";
       records.forEach((rec) => {
@@ -1471,33 +1336,35 @@
         wrapper.className = "card-wrapper";
         const canvas = renderSlipCardCanvas(rec);
         wrapper.appendChild(canvas);
-
         const actionGrid = document.createElement("div");
         actionGrid.className = "action-grid";
 
         const dlBtn = document.createElement("button");
-        dlBtn.className = "btn btn-green";
-        dlBtn.textContent = "⬇️ Simpan PNG";
-        dlBtn.onclick = () => {
-          const link = document.createElement("a");
-          link.download = `Slip_${rec.nama.replace(/[^a-z0-9_-]/gi, "_")}.png`;
-          link.href = canvas.toDataURL("image/png");
-          link.click();
-        };
+        dlBtn.className = "btn btn-green"; dlBtn.textContent = "⬇️ Simpan PNG";
+        dlBtn.onclick = () => { const a = document.createElement("a"); a.download = `Slip_${rec.nama.replace(/[^a-z0-9_-]/gi, "_")}.png`; a.href = canvas.toDataURL("image/png"); a.click(); };
 
         const waBtn = document.createElement("button");
-        waBtn.className = "btn btn-wa";
-        waBtn.textContent = "📲 Share WhatsApp";
-        waBtn.onclick = () => shareToWhatsApp(canvas, rec);
+        waBtn.className = "btn btn-wa"; waBtn.textContent = "📲 Share WhatsApp";
+        waBtn.onclick = async () => {
+          const lines = [`*RINCIAN DATA KARYAWAN / SLIP GAJI*`, `Nama: *${rec.nama}*`, `NIK: ${rec.nik}`, `──────────────────`];
+          rec.items.forEach(([k, v]) => lines.push(`• ${k}: *${v}*`));
+          if (rec.totalItem) lines.push(`──────────────────`, `*${rec.totalItem[0].toUpperCase()}: ${rec.totalItem[1]}*`);
+          const shareText = lines.join("\n");
+          try {
+            const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+            const file = new File([blob], `Slip_${rec.nama.replace(/[^a-z0-9_-]/gi, "_")}.png`, { type: "image/png" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Slip - ${rec.nama}`, text: shareText }); return; }
+          } catch (e) { if (e.name === "AbortError") return; }
+          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+        };
 
-        actionGrid.appendChild(dlBtn);
-        actionGrid.appendChild(waBtn);
+        actionGrid.appendChild(dlBtn); actionGrid.appendChild(waBtn);
         wrapper.appendChild(actionGrid);
         excelResults.appendChild(wrapper);
       });
     }
 
-    // ==================== LOGIKA TAB 2: GABUNG PDF ====================
+    // ==================== 2. GABUNG PDF ====================
     let pdfQueue = [];
     const pdfFilesInput = document.getElementById("pdfFilesInput");
     const pdfFileList = document.getElementById("pdfFileList");
@@ -1508,109 +1375,64 @@
     pdfFilesInput.addEventListener("change", (e) => {
       const files = Array.from(e.target.files);
       if (!files.length) return;
-      pdfQueue.push(...files);
-      pdfFilesInput.value = "";
-      renderPdfQueue();
+      pdfQueue.push(...files); pdfFilesInput.value = ""; renderPdfQueue();
     });
-
     function renderPdfQueue() {
-      pdfFileList.innerHTML = "";
-      pdfQueue.forEach((f, idx) => {
-        const li = document.createElement("li");
-        li.className = "file-item";
-        const badge = f.type === "application/pdf" ? "📄" : "🖼️";
-        li.innerHTML = `
-          <span class="file-item-name">${idx + 1}. ${badge} ${f.name}</span>
+      pdfFileList.innerHTML = pdfQueue.map((f, idx) => `
+        <li class="file-item">
+          <span class="file-item-name">${idx + 1}. ${f.type === "application/pdf" ? "📄" : "🖼️"} ${f.name}</span>
           <div class="file-item-actions">
             <button class="btn btn-sm" onclick="movePdfItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆️</button>
             <button class="btn btn-sm" onclick="movePdfItem(${idx}, 1)" ${idx === pdfQueue.length - 1 ? "disabled" : ""}>⬇️</button>
             <button class="btn btn-sm btn-danger" onclick="removePdfItem(${idx})">✕</button>
           </div>
-        `;
-        pdfFileList.appendChild(li);
-      });
-      mergePdfBtn.disabled = pdfQueue.length === 0;
-      clearPdfBtn.disabled = pdfQueue.length === 0;
+        </li>
+      `).join("");
+      mergePdfBtn.disabled = clearPdfBtn.disabled = pdfQueue.length === 0;
       pdfStatus.textContent = pdfQueue.length ? `Total ${pdfQueue.length} file siap digabung.` : "";
     }
-
-    function movePdfItem(index, dir) {
-      const target = index + dir;
-      if (target < 0 || target >= pdfQueue.length) return;
-      [pdfQueue[index], pdfQueue[target]] = [pdfQueue[target], pdfQueue[index]];
+    function movePdfItem(idx, dir) {
+      const t = idx + dir;
+      if (t < 0 || t >= pdfQueue.length) return;
+      [pdfQueue[idx], pdfQueue[t]] = [pdfQueue[t], pdfQueue[idx]];
       renderPdfQueue();
     }
-
-    function removePdfItem(index) {
-      pdfQueue.splice(index, 1);
-      renderPdfQueue();
-    }
-
-    clearPdfBtn.addEventListener("click", () => {
-      pdfQueue = [];
-      renderPdfQueue();
-    });
+    function removePdfItem(idx) { pdfQueue.splice(idx, 1); renderPdfQueue(); }
+    clearPdfBtn.addEventListener("click", () => { pdfQueue = []; renderPdfQueue(); });
 
     mergePdfBtn.addEventListener("click", async () => {
       if (!pdfQueue.length) return;
       mergePdfBtn.disabled = true;
       pdfStatus.textContent = "⏳ Sedang menggabungkan berkas menjadi PDF...";
-
       try {
         const { PDFDocument } = PDFLib;
         const mergedPdf = await PDFDocument.create();
-
         for (const file of pdfQueue) {
           const buf = await file.arrayBuffer();
           if (file.type === "application/pdf") {
             const srcPdf = await PDFDocument.load(buf);
-            const copiedPages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
-            copiedPages.forEach((page) => mergedPdf.addPage(page));
+            (await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices())).forEach((p) => mergedPdf.addPage(p));
           } else {
-            const imgDataUrl = await new Promise((res) => {
-              const r = new FileReader();
-              r.onload = () => res(r.result);
-              r.readAsDataURL(file);
-            });
-            const imgEl = await new Promise((res) => {
-              const i = new Image();
-              i.onload = () => res(i);
-              i.src = imgDataUrl;
-            });
+            const imgDataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+            const imgEl = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = imgDataUrl; });
             const c = document.createElement("canvas");
-            const maxDim = 1600;
             let w = imgEl.width, h = imgEl.height;
-            if (w > maxDim || h > maxDim) {
-              const ratio = Math.min(maxDim / w, maxDim / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            c.width = w;
-            c.height = h;
-            c.getContext("2d").drawImage(imgEl, 0, 0, w, h);
+            if (w > 1600 || h > 1600) { const ratio = Math.min(1600 / w, 1600 / h); w = Math.round(w * ratio); h = Math.round(h * ratio); }
+            c.width = w; c.height = h; c.getContext("2d").drawImage(imgEl, 0, 0, w, h);
             const jpgBytes = await fetch(c.toDataURL("image/jpeg", 0.85)).then((r) => r.arrayBuffer());
-            const embeddedImg = await mergedPdf.embedJpg(jpgBytes);
             const page = mergedPdf.addPage([w, h]);
-            page.drawImage(embeddedImg, { x: 0, y: 0, width: w, height: h });
+            page.drawImage(await mergedPdf.embedJpg(jpgBytes), { x: 0, y: 0, width: w, height: h });
           }
         }
-
-        const pdfBytes = await mergedPdf.save();
-        const blob = new Blob([pdfBytes], { type: "application/pdf" });
-        const link = document.createElement("a");
+        const blob = new Blob([await mergedPdf.save()], { type: "application/pdf" });
         const outName = (document.getElementById("mergedFileName").value.trim() || "Berkas_Gabungan_PDF") + ".pdf";
-        link.href = URL.createObjectURL(blob);
-        link.download = outName;
-        link.click();
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = outName; a.click();
         pdfStatus.textContent = `✅ Berhasil! File "${outName}" telah diunduh.`;
-      } catch (err) {
-        pdfStatus.textContent = `❌ Gagal menggabungkan PDF: ${err.message}`;
-      } finally {
-        mergePdfBtn.disabled = false;
-      }
+      } catch (err) { pdfStatus.textContent = `❌ Gagal: ${err.message}`; }
+      finally { mergePdfBtn.disabled = false; }
     });
 
-    // ==================== LOGIKA TAB 3: LAMARAN KERJA (UMUM & TITIK DUA RAPI) ====================
+    // ==================== 3. SURAT LAMARAN ====================
     function updateLamaranPreview() {
       const nama = document.getElementById("lamarNama").value.trim() || "[Nama Lengkap Anda]";
       const ttl = document.getElementById("lamarTtl").value.trim() || "[Tempat, Tanggal Lahir]";
@@ -1618,9 +1440,7 @@
       const dom = document.getElementById("lamarDomisili").value.trim() || "[Alamat / Domisili]";
       const pt = document.getElementById("lamarPt").value.trim() || "[Nama Perusahaan]";
       const pos = document.getElementById("lamarPosisi").value.trim() || "[Posisi yang Dilamar]";
-
       document.getElementById("lamarSubjek").value = `Lamaran Kerja - ${pos} - ${nama}`;
-
       document.getElementById("lamarBody").value =
 `Yth. Bapak/Ibu HRD
 ${pt}
@@ -1646,208 +1466,387 @@ Hormat saya,
 ${nama}`;
     }
     updateLamaranPreview();
-
     function copyLamaranText() {
-      const body = document.getElementById("lamarBody").value;
-      navigator.clipboard.writeText(body).then(() => {
-        document.getElementById("lamarStatus").textContent = "✅ Teks surat lamaran berhasil disalin ke clipboard!";
+      navigator.clipboard.writeText(document.getElementById("lamarBody").value).then(() => {
+        document.getElementById("lamarStatus").textContent = "✅ Teks surat lamaran berhasil disalin!";
       });
     }
-
     function openMailClient() {
       const email = document.getElementById("lamarEmail").value.trim();
       const subj = document.getElementById("lamarSubjek").value.trim();
       const body = document.getElementById("lamarBody").value;
-      const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
+      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     }
 
-    // ==================== LOGIKA TAB 4: RADAR CUACA ====================
-    let radarMapObj = null;
-    let radarMarker = null;
-
+    // ==================== 4. RADAR CUACA ====================
+    let radarMapObj = null, radarMarker = null;
     async function initRadarMap() {
       radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 8);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap",
-      }).addTo(radarMapObj);
-
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(radarMapObj);
       radarMarker = L.marker([-6.2088, 106.8456]).addTo(radarMapObj).bindPopup("Jakarta").openPopup();
-
       try {
-        const res = await fetch("https://api.rainviewer.com/public/weather-maps.json");
-        const data = await res.json();
-        const pastFrames = data.radar && data.radar.past;
-        if (pastFrames && pastFrames.length > 0) {
-          const latest = pastFrames[pastFrames.length - 1];
-          L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-            opacity: 0.65,
-            maxNativeZoom: 10,
-            maxZoom: 18,
-            attribution: "Radar: RainViewer",
-          }).addTo(radarMapObj);
+        const data = await (await fetch("https://api.rainviewer.com/public/weather-maps.json")).json();
+        const past = data.radar && data.radar.past;
+        if (past && past.length) {
+          const latest = past[past.length - 1];
+          L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, { opacity: 0.65, maxNativeZoom: 10, maxZoom: 18 }).addTo(radarMapObj);
           const dt = new Date(latest.time * 1000).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
           document.getElementById("cuacaStatus").textContent = `✅ Radar hujan aktif (Pembaruan terakhir: ${dt} WIB).`;
         }
-      } catch (e) {
-        document.getElementById("cuacaStatus").textContent = "⚠️ Peta dasar dimuat, lapisan radar gagal terhubung.";
-      }
+      } catch (e) { document.getElementById("cuacaStatus").textContent = "⚠️ Peta dasar dimuat, lapisan radar gagal terhubung."; }
     }
-
     function focusRadar(lat, lon, label) {
       if (!radarMapObj) return;
       radarMapObj.setView([lat, lon], 9);
-      if (radarMarker) {
-        radarMarker.setLatLng([lat, lon]).setPopupContent(label).openPopup();
-      }
+      if (radarMarker) radarMarker.setLatLng([lat, lon]).setPopupContent(label).openPopup();
     }
-
     function useMyGPS() {
-      if (!navigator.geolocation) {
-        document.getElementById("cuacaStatus").textContent = "❌ Browser tidak mendukung GPS.";
-        return;
-      }
+      if (!navigator.geolocation) { document.getElementById("cuacaStatus").textContent = "❌ Browser tidak mendukung GPS."; return; }
       document.getElementById("cuacaStatus").textContent = "⏳ Mengambil titik lokasi GPS...";
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          focusRadar(latitude, longitude, "Lokasi GPS Anda");
-          document.getElementById("cuacaStatus").textContent = `📍 Koordinat GPS: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-        },
-        () => {
-          document.getElementById("cuacaStatus").textContent = "❌ Izin lokasi GPS ditolak.";
-        }
+        (pos) => { focusRadar(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda"); document.getElementById("cuacaStatus").textContent = `📍 Koordinat: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`; },
+        () => { document.getElementById("cuacaStatus").textContent = "❌ Izin lokasi GPS ditolak."; }
       );
     }
 
-    // ==================== LOGIKA TAB 5: TIKTOK HD MP4 PATCHER ====================
+    // ==================== 5. TIKTOK HD PATCHER ====================
     let selectedVideoFile = null;
-    const videoInput = document.getElementById("videoInput");
-    const videoStatus = document.getElementById("videoStatus");
-    const videoSpecPanel = document.getElementById("videoSpecPanel");
-    const patchVideoBtn = document.getElementById("patchVideoBtn");
-
-    videoInput.addEventListener("change", (e) => {
+    document.getElementById("videoInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       selectedVideoFile = file;
-      videoStatus.textContent = `⏳ Menganalisis ${file.name}...`;
-
       const tempUrl = URL.createObjectURL(file);
       const vid = document.createElement("video");
       vid.preload = "metadata";
       vid.onloadedmetadata = () => {
-        const w = vid.videoWidth;
-        const h = vid.videoHeight;
-        const dur = vid.duration || 1;
-        const sizeMB = file.size / (1024 * 1024);
-        const bitrateMbps = (file.size * 8) / (dur * 1000000);
-
-        document.getElementById("vRes").textContent = `${w} × ${h} px`;
+        const dur = vid.duration || 1, sizeMB = file.size / (1024 * 1024), br = (file.size * 8) / (dur * 1000000);
+        document.getElementById("vRes").textContent = `${vid.videoWidth} × ${vid.videoHeight} px`;
         document.getElementById("vDurSize").textContent = `${dur.toFixed(1)} dtk • ${sizeMB.toFixed(2)} MB`;
-        document.getElementById("vBitrate").textContent = `~${bitrateMbps.toFixed(2)} Mbps`;
-        document.getElementById("vAtomStatus").textContent =
-          w >= 1080 && bitrateMbps >= 8 ? "✅ Siap 1080p HD" : "⚠️ Bitrate/Res Rendah";
-
-        videoSpecPanel.style.display = "block";
-        videoStatus.textContent = `✅ Video dimuat: ${file.name}`;
-        URL.revokeObjectURL(tempUrl);
-      };
-      vid.onerror = () => {
-        videoStatus.textContent = "❌ Gagal membaca metadata video. Pastikan format MP4.";
+        document.getElementById("vBitrate").textContent = `~${br.toFixed(2)} Mbps`;
+        document.getElementById("vAtomStatus").textContent = vid.videoWidth >= 1080 && br >= 8 ? "✅ Siap 1080p HD" : "⚠️ Bitrate/Res Rendah";
+        document.getElementById("videoSpecPanel").style.display = "block";
+        document.getElementById("videoStatus").textContent = `✅ Video dimuat: ${file.name}`;
         URL.revokeObjectURL(tempUrl);
       };
       vid.src = tempUrl;
     });
 
-    function readFourCC(view, offset) {
-      return String.fromCharCode(
-        view.getUint8(offset),
-        view.getUint8(offset + 1),
-        view.getUint8(offset + 2),
-        view.getUint8(offset + 3)
-      );
-    }
-
-    function patchMp4ColorAtom(arrayBuffer, mode) {
-      const bytes = new Uint8Array(arrayBuffer);
-      const view = new DataView(arrayBuffer);
-
-      let primaries = 9, transfer = 18, matrix = 9;
-      if (mode === "pq") {
-        primaries = 9; transfer = 16; matrix = 9;
-      } else if (mode === "rec709") {
-        primaries = 1; transfer = 1; matrix = 1;
-      }
-
-      let patchedExisting = false;
+    document.getElementById("patchVideoBtn").addEventListener("click", async () => {
+      if (!selectedVideoFile) return;
+      const mode = document.getElementById("hdrColorMode").value;
+      const buf = await selectedVideoFile.arrayBuffer();
+      const bytes = new Uint8Array(buf), view = new DataView(buf);
+      let p = 9, t = mode === "pq" ? 16 : mode === "rec709" ? 1 : 18, m = mode === "rec709" ? 1 : 9;
+      if (mode === "rec709") p = 1;
+      let patched = false;
       for (let i = 4; i < bytes.length - 15; i++) {
-        if (
-          bytes[i] === 0x63 &&
-          bytes[i + 1] === 0x6f &&
-          bytes[i + 2] === 0x6c &&
-          bytes[i + 3] === 0x72 &&
-          readFourCC(view, i + 4) === "nclx"
-        ) {
-          view.setUint16(i + 8, primaries);
-          view.setUint16(i + 10, transfer);
-          view.setUint16(i + 12, matrix);
-          view.setUint8(i + 14, 0x80);
-          patchedExisting = true;
+        if (bytes[i] === 0x63 && bytes[i+1] === 0x6f && bytes[i+2] === 0x6c && bytes[i+3] === 0x72 &&
+            String.fromCharCode(view.getUint8(i+4), view.getUint8(i+5), view.getUint8(i+6), view.getUint8(i+7)) === "nclx") {
+          view.setUint16(i+8, p); view.setUint16(i+10, t); view.setUint16(i+12, m); view.setUint8(i+14, 0x80); patched = true;
         }
       }
-
-      if (patchedExisting) {
-        return new Blob([bytes], { type: "video/mp4" });
+      let outBlob;
+      if (patched) outBlob = new Blob([bytes], { type: "video/mp4" });
+      else {
+        const colr = new Uint8Array(19), cv = new DataView(colr.buffer);
+        cv.setUint32(0, 19); colr.set([0x63,0x6f,0x6c,0x72,0x6e,0x63,0x6c,0x78], 4);
+        cv.setUint16(12, p); cv.setUint16(14, t); cv.setUint16(16, m); cv.setUint8(18, 0x80);
+        outBlob = new Blob([bytes, colr], { type: "video/mp4" });
       }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(outBlob);
+      a.download = `${selectedVideoFile.name.replace(/\.[^/.]+$/, "")}_TikTok_HD_${mode.toUpperCase()}.mp4`;
+      a.click();
+      document.getElementById("videoStatus").textContent = "✅ Selesai! Video MP4 HD berhasil diunduh.";
+    });
 
-      const colrAtom = new Uint8Array(19);
-      const colrView = new DataView(colrAtom.buffer);
-      colrView.setUint32(0, 19);
-      colrAtom.set([0x63, 0x6f, 0x6c, 0x72], 4);
-      colrAtom.set([0x6e, 0x63, 0x6c, 0x78], 8);
-      colrView.setUint16(12, primaries);
-      colrView.setUint16(14, transfer);
-      colrView.setUint16(16, matrix);
-      colrView.setUint8(18, 0x80);
+    // ==================== 6. KOMPRES FOTO ====================
+    let rawCompressImg = null, rawCompressFile = null, compressedDataUrl = "";
+    document.getElementById("compressImgInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      rawCompressFile = file;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => { rawCompressImg = img; processImageCompress(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
-      const tagStr = `AR_HDR_${mode.toUpperCase()}_BT2020`;
-      const freeLen = 8 + tagStr.length;
-      const freeAtom = new Uint8Array(freeLen);
-      new DataView(freeAtom.buffer).setUint32(0, freeLen);
-      freeAtom.set([0x66, 0x72, 0x65, 0x65], 4);
-      for (let k = 0; k < tagStr.length; k++) {
-        freeAtom[8 + k] = tagStr.charCodeAt(k);
-      }
+    function processImageCompress() {
+      if (!rawCompressImg || !rawCompressFile) return;
+      const quality = parseInt(document.getElementById("compQuality").value, 10) / 100;
+      const maxW = parseInt(document.getElementById("compMaxWidth").value, 10);
+      let w = rawCompressImg.width, h = rawCompressImg.height;
+      if (maxW > 0 && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(rawCompressImg, 0, 0, w, h);
+      compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
 
-      return new Blob([bytes, colrAtom, freeAtom], { type: "video/mp4" });
+      const origKB = (rawCompressFile.size / 1024).toFixed(1);
+      const newKB = (Math.round((compressedDataUrl.length * 3) / 4) / 1024).toFixed(1);
+      document.getElementById("compressStatus").textContent = `✅ Ukuran Asli: ${origKB} KB ➔ Hasil Kompres: ~${newKB} KB (${w}×${h} px)`;
+      document.getElementById("compressActionArea").style.display = "block";
     }
 
-    patchVideoBtn.addEventListener("click", async () => {
-      if (!selectedVideoFile) return;
-      patchVideoBtn.disabled = true;
-      videoStatus.textContent = "⏳ Menyuntikkan metadata warna HDR ke container MP4...";
-
-      try {
-        const mode = document.getElementById("hdrColorMode").value;
-        const buf = await selectedVideoFile.arrayBuffer();
-        const patchedBlob = patchMp4ColorAtom(buf, mode);
-
-        const baseName = selectedVideoFile.name.replace(/\.[^/.]+$/, "");
-        const outName = `${baseName}_TikTok_HD_${mode.toUpperCase()}.mp4`;
-
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(patchedBlob);
-        link.download = outName;
-        link.click();
-
-        videoStatus.textContent = `✅ Selesai! "${outName}" siap diunggah ke TikTok Web Studio.`;
-      } catch (err) {
-        videoStatus.textContent = `❌ Terjadi kesalahan: ${err.message}`;
-      } finally {
-        patchVideoBtn.disabled = false;
-      }
+    document.getElementById("downloadCompBtn").addEventListener("click", () => {
+      if (!compressedDataUrl) return;
+      const a = document.createElement("a");
+      a.download = `Kompres_${(rawCompressFile.name || "gambar").replace(/\.[^/.]+$/, "")}.jpg`;
+      a.href = compressedDataUrl;
+      a.click();
     });
+
+    // ==================== 7. TANDA TANGAN DIGITAL PNG ====================
+    const signCanvas = document.getElementById("signCanvas");
+    const signCtx = signCanvas.getContext("2d");
+    let isSigning = false, signColor = "#0f172a";
+    signCtx.lineWidth = 4; signCtx.lineCap = "round"; signCtx.lineJoin = "round";
+
+    function getCanvasPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+    function setSignColor(color, el) {
+      signColor = color;
+      el.parentElement.querySelectorAll(".color-swatch").forEach((s) => s.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function startSign(e) { isSigning = true; const p = getCanvasPos(signCanvas, e); signCtx.beginPath(); signCtx.moveTo(p.x, p.y); }
+    function drawSign(e) { if (!isSigning) return; e.preventDefault(); const p = getCanvasPos(signCanvas, e); signCtx.strokeStyle = signColor; signCtx.lineTo(p.x, p.y); signCtx.stroke(); }
+    function endSign() { isSigning = false; }
+
+    signCanvas.addEventListener("mousedown", startSign);
+    signCanvas.addEventListener("mousemove", drawSign);
+    window.addEventListener("mouseup", endSign);
+    signCanvas.addEventListener("touchstart", startSign, { passive: false });
+    signCanvas.addEventListener("touchmove", drawSign, { passive: false });
+    signCanvas.addEventListener("touchend", endSign);
+
+    function clearSignCanvas() { signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height); }
+    function downloadSignPng() {
+      const a = document.createElement("a");
+      a.download = "Tanda_Tangan_Transparan.png";
+      a.href = signCanvas.toDataURL("image/png");
+      a.click();
+    }
+
+    // ==================== 8. QR CODE & LINK WA ====================
+    let qrInstance = null;
+    function generateQrCode() {
+      const txt = document.getElementById("qrTextInput").value.trim() || "https://rahmanerka.my.id";
+      const box = document.getElementById("qrcodeContainer");
+      box.innerHTML = "";
+      qrInstance = new QRCode(box, { text: txt, width: 190, height: 190, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+    }
+    function buildWaLink() {
+      let phone = document.getElementById("waPhoneInput").value.replace(/[^0-9]/g, "");
+      if (!phone) return;
+      if (phone.startsWith("0")) phone = "62" + phone.slice(1);
+      const msg = document.getElementById("waMsgInput").value.trim();
+      const url = `https://wa.me/${phone}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
+      document.getElementById("qrTextInput").value = url;
+      generateQrCode();
+    }
+    function copyQrText() {
+      navigator.clipboard.writeText(document.getElementById("qrTextInput").value).then(() => {
+        document.getElementById("qrStatus").textContent = "✅ Tautan berhasil disalin ke clipboard!";
+      });
+    }
+    function downloadQrPng() {
+      const img = document.querySelector("#qrcodeContainer img") || document.querySelector("#qrcodeContainer canvas");
+      if (!img) return;
+      const a = document.createElement("a");
+      a.download = "QR_Code_AR_Tools.png";
+      a.href = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src;
+      a.click();
+    }
+    generateQrCode();
+
+    // ==================== 9. NOTA / KUITANSI DIGITAL ====================
+    function renderNotaCanvas() {
+      const canvas = document.getElementById("notaCanvas");
+      const ctx = canvas.getContext("2d");
+      const toko = document.getElementById("notaToko").value.trim() || "NAMA TOKO / USAHA";
+      const pembeli = document.getElementById("notaPembeli").value.trim() || "Pelanggan Umum";
+      const status = document.getElementById("notaStatus").value;
+      const lines = document.getElementById("notaItems").value.split("\n").filter((l) => l.trim());
+
+      const rows = lines.map((line) => {
+        const parts = line.split("|");
+        const name = (parts[0] || "Item").trim();
+        const price = parseInt((parts[1] || "0").replace(/[^0-9]/g, ""), 10) || 0;
+        return { name, price };
+      });
+      const total = rows.reduce((sum, r) => sum + r.price, 0);
+
+      canvas.height = Math.max(460, 290 + rows.length * 44);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, canvas.width, 115);
+
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 28px 'Segoe UI', Arial";
+      ctx.fillText(toko.toUpperCase(), 40, 48);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "18px 'Segoe UI', Arial";
+      ctx.fillText(`NOTA PEMBAYARAN  •  Tanggal: ${new Date().toLocaleDateString("id-ID")}`, 40, 84);
+
+      ctx.fillStyle = "#1e293b"; ctx.font = "bold 20px 'Segoe UI', Arial";
+      ctx.fillText(`Kepada Yth: ${pembeli}`, 40, 155);
+      ctx.textAlign = "right";
+      ctx.fillStyle = status === "LUNAS" ? "#059669" : "#d97706";
+      ctx.fillText(`STATUS: ${status}`, canvas.width - 40, 155);
+      ctx.textAlign = "left";
+
+      ctx.strokeStyle = "#cbd5e1"; ctx.beginPath(); ctx.moveTo(40, 175); ctx.lineTo(canvas.width - 40, 175); ctx.stroke();
+
+      let y = 212;
+      rows.forEach((r) => {
+        ctx.fillStyle = "#334155"; ctx.font = "20px 'Segoe UI', Arial";
+        ctx.fillText(`• ${r.name}`, 40, y);
+        ctx.textAlign = "right"; ctx.font = "bold 20px 'Segoe UI', Arial";
+        ctx.fillText(`Rp ${r.price.toLocaleString("id-ID")}`, canvas.width - 40, y);
+        ctx.textAlign = "left";
+        y += 42;
+      });
+
+      y += 12;
+      drawRoundedRect(ctx, 40, y, canvas.width - 80, 68, 12, "#f1f5f9", "#94a3b8", 2);
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 24px 'Segoe UI', Arial";
+      ctx.fillText("TOTAL PEMBAYARAN", 64, y + 42);
+      ctx.textAlign = "right"; ctx.fillStyle = "#059669"; ctx.font = "bold 26px 'Segoe UI', Arial";
+      ctx.fillText(`Rp ${total.toLocaleString("id-ID")}`, canvas.width - 64, y + 43);
+      ctx.textAlign = "left";
+    }
+    function downloadNotaPng() {
+      const a = document.createElement("a");
+      a.download = `Nota_${Date.now()}.png`;
+      a.href = document.getElementById("notaCanvas").toDataURL("image/png");
+      a.click();
+    }
+    async function shareNotaWa() {
+      const canvas = document.getElementById("notaCanvas");
+      try {
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+        const file = new File([blob], "Nota_Pembayaran.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Nota Pembayaran" });
+          return;
+        }
+      } catch (e) {}
+      downloadNotaPng();
+    }
+
+    // ==================== 10. ACAK KELOMPOK & UNDIAN ====================
+    function getMemberNames() {
+      return document.getElementById("memberListInput").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    }
+    function generateRandomGroups() {
+      const names = getMemberNames();
+      const count = Math.max(2, parseInt(document.getElementById("groupCountInput").value, 10) || 2);
+      if (names.length < count) { document.getElementById("winnerResult").textContent = "⚠️ Jumlah nama lebih sedikit dari jumlah kelompok."; return; }
+      const shuffled = [...names].sort(() => Math.random() - 0.5);
+      const groups = Array.from({ length: count }, () => []);
+      shuffled.forEach((name, idx) => groups[idx % count].push(name));
+      document.getElementById("winnerResult").textContent = `✅ Berhasil membagi ${names.length} peserta menjadi ${count} kelompok acak:`;
+      document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, idx) => `
+        <div class="group-card">
+          <h4>Kelompok ${idx + 1} (${g.length} orang)</h4>
+          <ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+    }
+    function pickRandomWinner() {
+      const names = getMemberNames();
+      if (!names.length) return;
+      const chosen = names[Math.floor(Math.random() * names.length)];
+      document.getElementById("winnerResult").innerHTML = `🎉 Nama Terpilih: <strong style="color:#fcd34d; font-size:1.05rem;">${chosen}</strong>`;
+    }
+
+    // ==================== 11. PERAPI TEKS & HITUNG KATA ====================
+    function updateTextStats() {
+      const val = document.getElementById("textToolInput").value;
+      const trimmed = val.trim();
+      document.getElementById("statWords").textContent = trimmed ? trimmed.split(/\s+/).length : 0;
+      document.getElementById("statChars").textContent = val.length;
+      document.getElementById("statLines").textContent = val ? val.split(/\n/).length : 0;
+    }
+    function transformText(mode) {
+      const el = document.getElementById("textToolInput");
+      let txt = el.value;
+      if (mode === "clean") txt = txt.replace(/\r?\n|\r/g, " ").replace(/\s+/g, " ").trim();
+      else if (mode === "upper") txt = txt.toUpperCase();
+      else if (mode === "title") txt = txt.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+      el.value = txt;
+      updateTextStats();
+    }
+    function copyTextTool() {
+      navigator.clipboard.writeText(document.getElementById("textToolInput").value);
+    }
+
+    // ==================== 12. POJOK ANAK (GAMBAR & KUIS) ====================
+    const kidsCanvas = document.getElementById("kidsCanvas");
+    const kidsCtx = kidsCanvas.getContext("2d");
+    let isKidsDrawing = false, kidsColor = "#ef4444";
+    kidsCtx.fillStyle = "#ffffff"; kidsCtx.fillRect(0, 0, kidsCanvas.width, kidsCanvas.height);
+    kidsCtx.lineWidth = 8; kidsCtx.lineCap = "round"; kidsCtx.lineJoin = "round";
+
+    function setKidsColor(color, el) {
+      kidsColor = color;
+      el.parentElement.querySelectorAll(".color-swatch").forEach((s) => s.classList.remove("active"));
+      el.classList.add("active");
+    }
+    kidsCanvas.addEventListener("mousedown", (e) => { isKidsDrawing = true; const p = getCanvasPos(kidsCanvas, e); kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); });
+    kidsCanvas.addEventListener("mousemove", (e) => { if (!isKidsDrawing) return; const p = getCanvasPos(kidsCanvas, e); kidsCtx.strokeStyle = kidsColor; kidsCtx.lineTo(p.x, p.y); kidsCtx.stroke(); });
+    window.addEventListener("mouseup", () => { isKidsDrawing = false; });
+    kidsCanvas.addEventListener("touchstart", (e) => { isKidsDrawing = true; const p = getCanvasPos(kidsCanvas, e); kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); }, { passive: false });
+    kidsCanvas.addEventListener("touchmove", (e) => { if (!isKidsDrawing) return; e.preventDefault(); const p = getCanvasPos(kidsCanvas, e); kidsCtx.strokeStyle = kidsColor; kidsCtx.lineTo(p.x, p.y); kidsCtx.stroke(); }, { passive: false });
+    kidsCanvas.addEventListener("touchend", () => { isKidsDrawing = false; });
+
+    function clearKidsCanvas() { kidsCtx.fillStyle = "#ffffff"; kidsCtx.fillRect(0, 0, kidsCanvas.width, kidsCanvas.height); }
+    function downloadKidsArt() {
+      const a = document.createElement("a");
+      a.download = "Gambar_Kreatif_Anak.png";
+      a.href = kidsCanvas.toDataURL("image/png");
+      a.click();
+    }
+
+    let mathCorrectAns = 8, mathScoreVal = 0;
+    function nextMathQuestion() {
+      const a = Math.floor(Math.random() * 15) + 1;
+      const b = Math.floor(Math.random() * 12) + 1;
+      const ops = ["+", "-", "×"];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      if (op === "+") mathCorrectAns = a + b;
+      else if (op === "-") mathCorrectAns = a + b - b; // hasil positif
+      else mathCorrectAns = a * b;
+      const displayA = op === "-" ? a + b : a;
+      document.getElementById("mathQuestion").textContent = `${displayA} ${op} ${b} = ?`;
+      document.getElementById("mathAnswerInput").value = "";
+    }
+    function checkMathAnswer() {
+      const userAns = parseInt(document.getElementById("mathAnswerInput").value, 10);
+      const fb = document.getElementById("mathFeedback");
+      if (userAns === mathCorrectAns) {
+        mathScoreVal += 10;
+        document.getElementById("mathScore").textContent = mathScoreVal;
+        fb.textContent = "🎉 Hebat! Jawaban kamu benar (+10 poin)!";
+        fb.style.color = "#34d399";
+        nextMathQuestion();
+      } else {
+        fb.textContent = "❌ Belum tepat, coba hitung lagi ya!";
+        fb.style.color = "#fb7185";
+      }
+    }
+    nextMathQuestion();
   </script>
 </body>
 </html>
