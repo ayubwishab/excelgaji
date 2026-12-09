@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#163a6c" />
-  <title>AR Super Tools — Portal Multifungsi</title>
+  <meta name="theme-color" content="#070b14" />
+  <title>AR Super Tools — Portal Utilitas Lengkap | AR Developer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Libraries CDN -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -14,164 +19,497 @@
 
   <style>
     :root {
-      --primary: #163a6c;
-      --primary-dark: #0f294d;
-      --primary-light: #e8f0fc;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --border: #d7e0ec;
-      --text: #12233e;
-      --muted: #5a697d;
+      --bg-base: #070b14;
+      --bg-surface: rgba(15, 22, 38, 0.82);
+      --bg-card: #11192c;
+      --bg-input: #0a101d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(245, 158, 11, 0.55);
+      --accent-gold: #f59e0b;
+      --accent-gold-light: #fcd34d;
+      --accent-blue: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green-btn: #10b981;
+      --green-dark: #059669;
       --wa-green: #1da851;
-      --green-btn: #125f30;
+      --danger: #ef4444;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       margin: 0;
-      padding: 16px 12px 60px;
-      background: var(--bg);
+      padding: 20px 14px 64px;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.09) 0%, transparent 42%);
       color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
+
     .container {
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* Header */
-    .header-box {
-      background: linear-gradient(135deg, var(--primary), #225499);
-      color: #fff;
-      padding: 20px 22px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(22, 58, 108, 0.16);
-    }
-    .header-box h1 {
-      margin: 0 0 4px;
-      font-size: 1.3rem;
-    }
-    .header-box p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: #cbe0fa;
+    /* Glass Panel */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* Navigation 5 Tabs */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      background: var(--card);
-      padding: 7px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      position: sticky;
-      top: 8px;
-      z-index: 999;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* Welcome Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 6, 12, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.3s ease;
     }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 4px;
+    .modal-backdrop.hidden {
+      display: none;
+    }
+    .modal-box {
+      max-width: 430px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .modal-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      background: linear-gradient(90deg, #fcd34d, #f59e0b, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .modal-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .modal-quote {
+      background: rgba(10, 16, 29, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .modal-quote span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      padding: 28px 22px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--accent-gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-header h1 {
+      margin: 0 0 6px;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fde68a, #f59e0b, #fcd34d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-meta {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .hero-meta strong {
+      color: #fff;
+    }
+    .typewriter-box {
+      max-width: 460px;
+      margin: 0 auto 16px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--accent-blue);
+      min-height: 36px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      text-decoration: none;
       cursor: pointer;
       transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
     }
-    .tab-btn span.icon { font-size: 1.2rem; }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
+    .pill-item:hover {
+      border-color: var(--border-hover);
+      background: rgba(245, 158, 11, 0.1);
     }
-    .tab-btn:not(.active):hover {
-      background: var(--primary-light);
-      color: var(--primary);
+    .pill-online {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
     }
 
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-
-    /* Shared UI Components */
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+    /* Search & Filter Bar */
+    .filter-bar {
       margin-bottom: 16px;
     }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1.08rem;
-      color: var(--primary);
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
     }
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .fav-filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--accent-gold-light);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .fav-filter-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--accent-gold);
+    }
+    .search-input-wrap {
+      position: relative;
+    }
+    .search-input-wrap span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .hub-search-input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      border-radius: 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .hub-search-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    /* Grid Cards (3 Columns Desktop) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-header h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    .tool-card {
+      background: linear-gradient(145deg, rgba(20, 29, 49, 0.92), rgba(12, 18, 32, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 26px -8px rgba(245, 158, 11, 0.24);
+    }
+    .tool-card.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(145deg, rgba(31, 43, 71, 0.96), rgba(16, 24, 42, 0.98));
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 12px 28px -10px rgba(245, 158, 11, 0.3);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .star-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.7);
+      color: #64748b;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .star-btn.starred {
+      color: var(--accent-gold);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .tool-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tool-card.active h3 {
+      color: var(--accent-gold-light);
+    }
+    .tool-card p {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Tab Panes (Workspace) */
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Upload Area */
     .upload-area {
       display: block;
       width: 100%;
-      border: 2px dashed #9cb6dc;
-      border-radius: 12px;
-      padding: 20px 14px;
+      border: 2px dashed rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 24px 16px;
       text-align: center;
-      background: #f9fbfe;
+      background: rgba(10, 16, 29, 0.65);
       cursor: pointer;
       transition: 0.2s;
     }
     .upload-area:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--accent-gold);
     }
-    .upload-area input { display: none; }
+    .upload-area input {
+      display: none;
+    }
+    .upload-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
     .status-text {
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin-top: 12px;
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--accent-blue);
     }
+
+    /* Form Inputs */
     .input-group {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .input-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
+      margin-bottom: 6px;
+      color: #cbd5e1;
     }
     .form-control {
       width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
       outline: none;
-      background: #fff;
+      background: var(--bg-input);
+      color: #fff;
+      transition: 0.2s;
     }
-    .form-control:focus { border-color: var(--primary); }
+    .form-control:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+    .form-control:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
     textarea.form-control {
       resize: vertical;
-      min-height: 210px;
-      line-height: 1.5;
+      min-height: 220px;
+      line-height: 1.55;
     }
     .search-row {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 14px;
     }
+
+    /* Buttons */
     .btn {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #070b14;
       border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
       display: inline-flex;
@@ -180,50 +518,74 @@
       gap: 6px;
       text-decoration: none;
     }
-    .btn:hover { background: var(--primary-dark); }
-    .btn:disabled { background: #9bb0cc; cursor: not-allowed; }
-    .btn-green { background: var(--green-btn); }
-    .btn-green:hover { background: #0d4924; }
-    .btn-wa { background: var(--wa-green); }
-    .btn-wa:hover { background: #168c42; }
-    .btn-dark { background: #18181b; }
-    .btn-dark:hover { background: #000000; }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; }
-    .btn-danger { background: #c0392b; }
-    .btn-danger:hover { background: #992d22; }
+    .btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green-btn), var(--green-dark));
+      color: #fff;
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+    }
+    .btn-dark {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+    }
 
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     @media (max-width: 560px) {
-      .action-grid { grid-template-columns: 1fr; }
-      .tab-btn { font-size: 0.72rem; padding: 8px 2px; }
-      .tab-btn span.icon { font-size: 1.1rem; }
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-row {
+        flex-direction: column;
+      }
     }
 
-    /* Excel Card Results */
+    /* Excel Results */
     .card-wrapper {
-      background: var(--card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 16px;
       margin-bottom: 18px;
     }
     .card-wrapper canvas {
       width: 100%;
       height: auto;
-      border-radius: 10px;
+      border-radius: 12px;
       display: block;
-      border: 1px solid #e1e8f2;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .info-msg {
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
-      padding: 14px;
+      padding: 16px;
     }
 
     /* PDF Merge List */
@@ -237,50 +599,51 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
-      background: #f9fbfe;
+      padding: 10px 14px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .file-item-name {
       flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-weight: 500;
+      font-weight: 600;
+      color: #e2e8f0;
     }
     .file-item-actions {
       display: flex;
-      gap: 4px;
+      gap: 5px;
     }
 
     /* Radar Map & Legend */
     #radarMap {
       width: 100%;
-      height: 380px;
-      border-radius: 12px;
+      height: 390px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      margin-top: 10px;
+      margin-top: 12px;
       z-index: 1;
     }
     .loc-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .radar-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 12px;
       font-size: 0.78rem;
       color: var(--muted);
-      background: #f9fbfe;
-      padding: 8px 12px;
-      border-radius: 10px;
+      background: var(--bg-input);
+      padding: 10px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
     .legend-dot {
@@ -288,81 +651,165 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      margin-right: 4px;
+      margin-right: 5px;
     }
 
     /* TikTok HD Spec Grid */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin: 14px 0;
     }
     .spec-box {
-      background: #f9fbfe;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
     .spec-label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
     .spec-val {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
+      color: #fff;
+      margin-top: 3px;
     }
     .guide-box {
-      background: #eef6ff;
-      border: 1px solid #bfd8f8;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.83rem;
-      line-height: 1.5;
-      color: #163a6c;
-      margin-top: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #bae6fd;
+      margin-top: 16px;
+    }
+
+    /* Marquee & Quote Card */
+    .marquee-box {
+      overflow: hidden;
+      padding: 11px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+    }
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-gold-light);
+      animation: marqueeAnim 24s linear infinite;
+    }
+    @keyframes marqueeAnim {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .quote-card {
+      text-align: center;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+    }
+    .quote-card h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+    }
+    .quote-card p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .footer-note {
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 24px;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-box">
-      <h1>⚡ AR Super Tools</h1>
-      <p>Portal Utilitas Lengkap — Build by Ayub R (<span id="yr"></span>) • AR Developer</p>
-    </div>
 
-    <!-- Navigasi 5 Tab -->
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('excel', this)">
-        <span class="icon">📊</span>
-        <span>Slip Excel</span>
+  <!-- MODAL SELAMAT DATANG -->
+  <div id="welcomeModal" class="modal-backdrop">
+    <div class="glass-panel modal-box">
+      <p class="modal-tag">• AR DEVELOPER PORTAL •</p>
+      <h2 class="modal-title">Selamat Datang</h2>
+      <p class="modal-sub">di Portal Utilitas Lengkap AR Super Tools</p>
+      <div class="modal-quote">
+        “Alat yang tepat membuat pekerjaan rumit menjadi ringan, cepat, dan terukur.”
+        <span>— Ayub Rahmandani (AR Developer)</span>
+      </div>
+      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">
+        ⚡ MASUK KE PORTAL TOOLS
       </button>
-      <button class="tab-btn" onclick="switchTab('pdf', this)">
-        <span class="icon">📑</span>
-        <span>Gabung PDF</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('lamar', this)">
-        <span class="icon">✉️</span>
-        <span>Lamaran</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('cuaca', this)">
-        <span class="icon">🌦️</span>
-        <span>Cuaca</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('tiktok', this)">
-        <span class="icon">🎬</span>
-        <span>TikTok HD</span>
-      </button>
-    </nav>
+    </div>
+  </div>
+
+  <!-- MODAL DUKUNGAN / QRIS -->
+  <div id="supportModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleSupportModal(false)">
+    <div class="glass-panel modal-box" style="max-width: 360px;">
+      <p class="modal-tag">☕ DUKUNG DEVELOPER</p>
+      <h3 style="margin: 0 0 6px; color: #fff;">Traktir Kopi AR Developer</h3>
+      <p style="font-size: 0.78rem; color: var(--muted); margin: 0 0 14px;">
+        Dukunganmu membantu pengembangan tools gratis agar terus bertambah.
+      </p>
+      <div style="background: #fff; padding: 14px; border-radius: 16px; display: inline-block; margin-bottom: 14px;">
+        <!-- Ganti src dengan gambar QRIS asli milikmu jika diinginkan -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://rahmanerka.my.id" alt="QRIS AR Developer" style="width: 170px; height: 170px; display: block;" />
+        <div style="color: #0f172a; font-size: 0.72rem; font-weight: 800; margin-top: 6px;">AR SERVICE / RAHMAN ERKA</div>
+      </div>
+      <button class="btn btn-dark" style="width: 100%;" onclick="toggleSupportModal(false)">Tutup</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HERO HEADER -->
+    <header class="glass-panel hero-header">
+      <div class="hero-badge">⚡ Portal Utilitas All-in-One</div>
+      <h1>AR Super Tools</h1>
+      <p class="hero-meta">Portal Utilitas Lengkap — Build by <strong>Ayub R</strong> (<span id="yr"></span>) • <strong>AR Developer</strong></p>
+
+      <div class="typewriter-box">
+        <span id="typewriterText"></span>
+      </div>
+
+      <div class="hero-pills">
+        <a href="https://rahmanerka.my.id" target="_blank" rel="noopener" class="pill-item">
+          🌐 rahmanerka.my.id
+        </a>
+        <button type="button" class="pill-item" onclick="toggleSupportModal(true)">
+          ☕ Dukung / Donasi
+        </button>
+        <div class="pill-item pill-online">
+          <span class="pulse-dot"></span>
+          <span>100% Lokal di Browser</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEARCH & FAVORITE FILTER -->
+    <section class="filter-bar">
+      <div class="filter-top">
+        <span class="filter-label">Pilih Menu Utilitas</span>
+        <button type="button" id="favFilterBtn" class="fav-filter-btn" onclick="toggleFavFilter()">
+          ★ Favorit (<span id="favCount">0</span>)
+        </button>
+      </div>
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari alat (Slip Excel, Gabung PDF, Lamaran, Cuaca, TikTok HD)..." oninput="renderMenuCards()" />
+      </div>
+    </section>
+
+    <!-- GRID KARTU MENU (PENGGANTI NAV-TABS LAMA) -->
+    <nav class="tools-grid" id="toolsGrid"></nav>
 
     <!-- ==================== TAB 1: SLIP EXCEL ==================== -->
     <section id="tab-excel" class="tab-pane active">
@@ -370,9 +817,9 @@
         <h2>📊 Pencari Data & Kartu Slip Excel</h2>
         <label class="upload-area">
           <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xls" />
-          <div style="font-size: 1.7rem; margin-bottom: 4px;">📂</div>
+          <div style="font-size: 2rem; margin-bottom: 6px;">📂</div>
           <div><strong>Klik untuk pilih file Excel (.xlsx / .xlsm)</strong></div>
-          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+          <div class="upload-sub">
             100% diproses di browser — file tidak diunggah ke server
           </div>
         </label>
@@ -392,9 +839,9 @@
         <h2>📑 Gabung Foto & PDF Jadi Satu File</h2>
         <label class="upload-area">
           <input type="file" id="pdfFilesInput" accept="application/pdf,image/jpeg,image/png,image/webp" multiple />
-          <div style="font-size: 1.7rem; margin-bottom: 4px;">📎</div>
+          <div style="font-size: 2rem; margin-bottom: 6px;">📎</div>
           <div><strong>Pilih Banyak Foto (JPG/PNG) atau PDF</strong></div>
-          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+          <div class="upload-sub">
             Bisa tambah file berkali-kali & atur urutannya sebelum digabung
           </div>
         </label>
@@ -481,9 +928,9 @@
         <h2>🎬 TikTok HD — MP4 HDR Metadata Patcher</h2>
         <label class="upload-area">
           <input type="file" id="videoInput" accept="video/mp4,.mp4,.mov" />
-          <div style="font-size: 1.7rem; margin-bottom: 4px;">🎥</div>
+          <div style="font-size: 2rem; margin-bottom: 6px;">🎥</div>
           <div><strong>Pilih File Video MP4 (1080p 60fps)</strong></div>
-          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+          <div class="upload-sub">
             Injeksi tag warna HDR (BT.2020 / HLG) instan tanpa mengurangi ketajaman asli
           </div>
         </label>
@@ -529,35 +976,193 @@
         <div class="guide-box">
           <strong>Tips Hasil Paling Tajam di TikTok:</strong><br />
           1. Ekspor video dari CapCut / Premiere Pro pada <strong>1080p • 60 FPS • Bitrate ~12 Mbps</strong>.<br />
-          2. Proses file `.mp4` menggunakan tombol di atas untuk menyisipkan metadata <strong>HDR BT.2020 / HLG</strong>.<br />
+          2. Proses file <code>.mp4</code> menggunakan tombol di atas untuk menyisipkan metadata <strong>HDR BT.2020 / HLG</strong>.<br />
           3. Unggah lewat <strong>TikTok Web Studio</strong> (aktifkan mode desktop jika lewat browser HP) dan nyalakan opsi <em>"Unggahan berkualitas tinggi"</em>.
         </div>
       </div>
     </section>
 
-    <div class="footer-note">AR Developer • Ayub Rahmandani</div>
+    <!-- RUNNING TEXT -->
+    <div class="glass-panel marquee-box">
+      <div class="marquee-text">
+        ⚡ Selamat datang di AR Super Tools • Semua proses file Excel, Gabung PDF, dan Patch Video berjalan 100% lokal di browser tanpa diunggah ke server • Built by Ayub Rahmandani (AR Developer).
+      </div>
+    </div>
+
+    <!-- QUOTE CARD -->
+    <div class="glass-panel quote-card">
+      <h4>“Kerjakan Lebih Cerdas, Jika Ingin Hasil Lebih Maksimal”</h4>
+      <p>By AR Developer • Ayub Rahmandani</p>
+    </div>
+
+    <div class="footer-note">AR Developer • Ayub Rahmandani © <span id="yrFooter"></span></div>
   </div>
 
   <script>
-    document.getElementById("yr").textContent = new Date().getFullYear();
+    const currentYear = new Date().getFullYear();
+    document.getElementById("yr").textContent = currentYear;
+    document.getElementById("yrFooter").textContent = currentYear;
+
+    // ==================== DATA & RENDER GRID KARTU HUB ====================
+    const menuItems = [
+      {
+        id: "excel",
+        title: "Slip Excel",
+        icon: "📊",
+        badge: "Data",
+        desc: "Cari rincian data karyawan & cetak kartu slip gaji PNG dari file Excel."
+      },
+      {
+        id: "pdf",
+        title: "Gabung PDF",
+        icon: "📑",
+        badge: "Dokumen",
+        desc: "Gabungkan foto JPG/PNG dan file PDF menjadi satu dokumen rapi."
+      },
+      {
+        id: "lamar",
+        title: "Lamaran",
+        icon: "✉️",
+        badge: "Karir",
+        desc: "Generator surat & badan email lamaran kerja otomatis siap kirim."
+      },
+      {
+        id: "cuaca",
+        title: "Cuaca",
+        icon: "🌦️",
+        badge: "Radar",
+        desc: "Pantau radar hujan & citra awan real-time untuk Tangerang & Sragen."
+      },
+      {
+        id: "tiktok",
+        title: "TikTok HD",
+        icon: "🎬",
+        badge: "Video",
+        desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam."
+      }
+    ];
+
+    let activeTabId = "excel";
+    let showOnlyFav = false;
+    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v1") || '["excel"]');
+
+    function renderMenuCards() {
+      const grid = document.getElementById("toolsGrid");
+      const query = document.getElementById("toolSearchInput").value.toLowerCase().trim();
+      document.getElementById("favCount").textContent = favorites.length;
+
+      const filtered = menuItems.filter((item) => {
+        const matchQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        const matchFav = showOnlyFav ? favorites.includes(item.id) : true;
+        return matchQuery && matchFav;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="glass-panel info-msg" style="grid-column: 1 / -1;">Tidak ada alat yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const isFav = favorites.includes(item.id);
+        const isActive = activeTabId === item.id;
+        return `
+          <div class="tool-card ${isActive ? "active" : ""}" onclick="switchTab('${item.id}')">
+            <div class="card-top">
+              <div class="card-icon">${item.icon}</div>
+              <div class="card-actions">
+                <span class="card-badge">${item.badge}</span>
+                <button type="button" class="star-btn ${isFav ? "starred" : ""}" onclick="toggleFav(event, '${item.id}')" title="Favorit">
+                  ${isFav ? "★" : "☆"}
+                </button>
+              </div>
+            </div>
+            <div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleFav(event, id) {
+      event.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter((f) => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("ar_tools_fav_v1", JSON.stringify(favorites));
+      renderMenuCards();
+    }
+
+    function toggleFavFilter() {
+      showOnlyFav = !showOnlyFav;
+      document.getElementById("favFilterBtn").classList.toggle("active", showOnlyFav);
+      renderMenuCards();
+    }
 
     // ==================== NAVIGASI TAB ====================
     let mapInitialized = false;
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll(".tab-pane").forEach((el) => el.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      renderMenuCards();
 
-      document.getElementById("tab-" + tabId).classList.add("active");
-      btnEl.classList.add("active");
+      document.querySelectorAll(".tab-pane").forEach((el) => el.classList.remove("active"));
+      const targetPane = document.getElementById("tab-" + tabId);
+      if (targetPane) {
+        targetPane.classList.add("active");
+        targetPane.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
 
       if (tabId === "cuaca") {
         if (!mapInitialized) {
           initRadarMap();
           mapInitialized = true;
         } else if (radarMapObj) {
-          setTimeout(() => radarMapObj.invalidateSize(), 150);
+          setTimeout(() => radarMapObj.invalidateSize(), 180);
         }
       }
+    }
+
+    renderMenuCards();
+
+    // ==================== TYPEWRITER & MODAL ====================
+    const phrases = [
+      "Proses Slip Excel 100% Aman di Browser ⚡",
+      "Gabung Foto & PDF Cepat Tanpa Upload 📑",
+      "Radar Cuaca Real-Time & TikTok HD Patcher 🚀"
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+
+    function runTypewriter() {
+      const el = document.getElementById("typewriterText");
+      if (!el) return;
+      const word = phrases[pIdx];
+      el.textContent = word.substring(0, cIdx);
+
+      if (!deleting && cIdx < word.length) {
+        cIdx++;
+        setTimeout(runTypewriter, 50);
+      } else if (deleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(runTypewriter, 28);
+      } else {
+        deleting = !deleting;
+        if (!deleting) pIdx = (pIdx + 1) % phrases.length;
+        setTimeout(runTypewriter, deleting ? 1600 : 400);
+      }
+    }
+    runTypewriter();
+
+    function closeWelcomeModal() {
+      const modal = document.getElementById("welcomeModal");
+      modal.style.opacity = "0";
+      setTimeout(() => modal.classList.add("hidden"), 280);
+    }
+
+    function toggleSupportModal(show) {
+      document.getElementById("supportModal").classList.toggle("hidden", !show);
     }
 
     // ==================== LOGIKA TAB 1: SLIP EXCEL ====================
@@ -1122,7 +1727,6 @@ Ayub Rahmandani`;
       vid.src = tempUrl;
     });
 
-    // Helper membaca 4-character code atom MP4
     function readFourCC(view, offset) {
       return String.fromCharCode(
         view.getUint8(offset),
@@ -1132,15 +1736,10 @@ Ayub Rahmandani`;
       );
     }
 
-    // Injeksi / pembaruan atom warna 'colr' (nclx) di dalam VisualSampleEntry (avc1/hvc1/hev1)
     function patchMp4ColorAtom(arrayBuffer, mode) {
       const bytes = new Uint8Array(arrayBuffer);
       const view = new DataView(arrayBuffer);
 
-      // Parameter NCLX: [colorPrimaries(2B), transferCharacteristics(2B), matrixCoefficients(2B), fullRangeFlag(1B)]
-      // HLG: Primaries=9 (BT.2020), Transfer=18 (ARIB STD-B67 HLG), Matrix=9 (BT.2020 NCL), FullRange=0x80
-      // PQ : Primaries=9 (BT.2020), Transfer=16 (SMPTE ST 2084 PQ), Matrix=9 (BT.2020 NCL), FullRange=0x80
-      // 709: Primaries=1 (BT.709),  Transfer=1 (BT.709),            Matrix=1 (BT.709),      FullRange=0x80
       let primaries = 9, transfer = 18, matrix = 9;
       if (mode === "pq") {
         primaries = 9; transfer = 16; matrix = 9;
@@ -1148,14 +1747,13 @@ Ayub Rahmandani`;
         primaries = 1; transfer = 1; matrix = 1;
       }
 
-      // Cari atom 'colr' yang sudah ada di dalam file
       let patchedExisting = false;
       for (let i = 4; i < bytes.length - 15; i++) {
         if (
-          bytes[i] === 0x63 && // 'c'
-          bytes[i + 1] === 0x6f && // 'o'
-          bytes[i + 2] === 0x6c && // 'l'
-          bytes[i + 3] === 0x72 && // 'r'
+          bytes[i] === 0x63 &&
+          bytes[i + 1] === 0x6f &&
+          bytes[i + 2] === 0x6c &&
+          bytes[i + 3] === 0x72 &&
           readFourCC(view, i + 4) === "nclx"
         ) {
           view.setUint16(i + 8, primaries);
@@ -1170,24 +1768,21 @@ Ayub Rahmandani`;
         return new Blob([bytes], { type: "video/mp4" });
       }
 
-      // Jika belum memiliki atom 'colr', sisipkan atom 'colr' (19 byte) ke akhir container
-      // dan perbarui metadata encoder header dengan penanda HDR kompatibel
       const colrAtom = new Uint8Array(19);
       const colrView = new DataView(colrAtom.buffer);
-      colrView.setUint32(0, 19); // Size = 19 bytes
-      colrAtom.set([0x63, 0x6f, 0x6c, 0x72], 4); // 'colr'
-      colrAtom.set([0x6e, 0x63, 0x6c, 0x78], 8); // 'nclx'
+      colrView.setUint32(0, 19);
+      colrAtom.set([0x63, 0x6f, 0x6c, 0x72], 4);
+      colrAtom.set([0x6e, 0x63, 0x6c, 0x78], 8);
       colrView.setUint16(12, primaries);
       colrView.setUint16(14, transfer);
       colrView.setUint16(16, matrix);
       colrView.setUint8(18, 0x80);
 
-      // Buat atom free/uuid penanda profil HDR untuk kompatibilitas parser web
       const tagStr = `AR_HDR_${mode.toUpperCase()}_BT2020`;
       const freeLen = 8 + tagStr.length;
       const freeAtom = new Uint8Array(freeLen);
       new DataView(freeAtom.buffer).setUint32(0, freeLen);
-      freeAtom.set([0x66, 0x72, 0x65, 0x65], 4); // 'free'
+      freeAtom.set([0x66, 0x72, 0x65, 0x65], 4);
       for (let k = 0; k < tagStr.length; k++) {
         freeAtom[8 + k] = tagStr.charCodeAt(k);
       }
