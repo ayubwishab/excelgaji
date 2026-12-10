@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>AR Super Tools — Portal 42 Utilitas Lengkap: Pelajar, Mahasiswa, CPNS, Guru, HR & UMKM | AR Developer</title>
-  <meta name="description" content="Portal 42 alat digital gratis 100% di browser: Kompres PDF, Ganti Latar Pas Foto Merah/Biru, Kalkulator Subnetting IPv4, Sitasi APA/IEEE, CAT SKD CPNS, dan lainnya." />
+  <title>AR Super Tools — Portal 43 Utilitas Lengkap: Pelajar, Mahasiswa, CPNS, Guru, HR & UMKM | AR Developer</title>
+  <meta name="description" content="Portal 43 alat digital gratis 100% di browser: Kompres PDF, Ganti Latar Pas Foto Merah/Biru, Kalkulator Subnetting IPv4, Sitasi APA/IEEE, CAT SKD CPNS, dan lainnya." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +198,7 @@
       display: flex; align-items: center; gap: 8px;
     }
 
-    /* Workflow Bar: Lanjutkan ke Alat Berikutnya */
+    /* Workflow Bar */
     .workflow-bar {
       margin-top: 16px;
       padding: 14px 16px;
@@ -247,6 +247,7 @@
     .btn-green { background: linear-gradient(135deg, var(--green-btn), var(--green-dark)); color: #fff; }
     .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
     .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid var(--border); }
+    .btn-outline { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #fff; }
     .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 9px; }
     .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
 
@@ -296,13 +297,7 @@
     .file-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #e2e8f0; }
     .file-item-actions { display: flex; gap: 5px; }
 
-    #radarMap { width: 100%; height: 390px; border-radius: 14px; border: 1px solid var(--border); margin-top: 12px; z-index: 1; }
     .loc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .radar-legend {
-      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 0.78rem; color: var(--muted);
-      background: var(--bg-input); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
-    }
-    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
 
     .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
     .spec-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
@@ -395,16 +390,16 @@
     <div class="glass-panel modal-box">
       <p class="modal-tag">• AR DEVELOPER PORTAL •</p>
       <h2 class="modal-title">Selamat Datang</h2>
-      <p class="modal-sub">42 Utilitas Lengkap: Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru, HR & UMKM</p>
+      <p class="modal-sub">43 Utilitas Lengkap: Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru, HR & UMKM</p>
       <div class="modal-quote">
         “Satu portal lengkap dari sekolah, semester 1 hingga wisuda skripsi, persiapan CPNS SSCASN, administrasi Guru & HR, hingga UMKM — 100% gratis dan aman di browser.”
         <span>— AR Developer</span>
       </div>
-      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 42 TOOLS</button>
+      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 43 TOOLS</button>
     </div>
   </div>
 
-  <!-- MODAL DUKUNGAN QRIS ARST0RE (OTOMATIS MUNCUL SETELAH MODAL SELAMAT DATANG) -->
+  <!-- MODAL DUKUNGAN QRIS ARST0RE -->
   <div id="supportModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleSupportModal(false)">
     <div class="glass-panel modal-box" style="max-width: 380px;">
       <p class="modal-tag">☕ DUKUNG DEVELOPER</p>
@@ -428,7 +423,7 @@
   <div class="container">
     <!-- HERO HEADER -->
     <header class="glass-panel hero-header">
-      <div class="hero-badge">⚡ 42 Utilitas Lengkap • Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru & HR</div>
+      <div class="hero-badge">⚡ 43 Utilitas Lengkap • Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru & HR</div>
       <h1>AR Super Tools</h1>
       <p class="hero-meta">Portal Utilitas Untuk Semua Kalangan (<span id="yr"></span>) • <strong>AR Developer</strong></p>
       <div class="typewriter-box"><span id="typewriterText"></span></div>
@@ -443,23 +438,23 @@
     <section class="filter-bar">
       <div class="filter-top">
         <div class="cat-chips">
-          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (42)</button>
+          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (43)</button>
           <button type="button" class="cat-chip mhs-highlight" onclick="setCategory('mahasiswa', this)">🎓 Pelajar & Mahasiswa (14)</button>
           <button type="button" class="cat-chip cpns-highlight" onclick="setCategory('cpns', this)">🏛️ CPNS & ASN (5)</button>
           <button type="button" class="cat-chip" onclick="setCategory('guru', this)">👩‍🏫 Guru & Sekolah (4)</button>
           <button type="button" class="cat-chip" onclick="setCategory('kerja', this)">💼 HR & Pekerja (11)</button>
           <button type="button" class="cat-chip" onclick="setCategory('anak', this)">🧸 Anak (2)</button>
-          <button type="button" class="cat-chip" onclick="setCategory('umkm', this)">🏪 UMKM & Umum (6)</button>
+          <button type="button" class="cat-chip" onclick="setCategory('umkm', this)">🏪 UMKM & Umum (7)</button>
           <button type="button" class="cat-chip" onclick="setCategory('fav', this)">★ Favorit (<span id="favCount">0</span>)</button>
         </div>
       </div>
       <div class="search-input-wrap">
         <span>🔍</span>
-        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 42 alat (Kompres PDF, Pas Foto Merah/Biru, Subnetting IPv4, Sitasi APA/IEEE, IPS/IPK, CAT SKD)..." oninput="renderMenuCards()" />
+        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 43 alat (Kompres PDF, Pas Foto Merah/Biru, Subnetting IPv4, Sitasi APA/IEEE, CAT SKD, CCTV)..." oninput="renderMenuCards()" />
       </div>
     </section>
 
-    <!-- GRID KARTU 42 MENU -->
+    <!-- GRID KARTU MENU -->
     <nav class="tools-grid" id="toolsGrid"></nav>
 
     <!-- ==================== MAHASISWA 1: GENERATOR SITASI & DAFTAR PUSTAKA ==================== -->
@@ -1156,7 +1151,6 @@ Dewi Anggraini | 0081234504</textarea>
           <canvas id="stampCanvas" width="700" height="280" class="preview-canvas checker-bg"></canvas>
           <button type="button" class="btn btn-green" style="width:100%; margin-top:12px;" onclick="downloadSignPng('stampCanvas')">⬇️ Unduh TTD / Stempel Transparan (.PNG)</button>
         </div>
-        <!-- WORKFLOW BAR -->
         <div class="workflow-bar show">
           <div class="workflow-title">⚡ Lanjutkan ke Alat Berikutnya (TTD Otomatis Dibawa):</div>
           <div class="workflow-btns">
@@ -1501,7 +1495,6 @@ Ongkos Kirim | 20000</textarea></div>
           <canvas id="pasFotoCanvas" width="354" height="472" style="max-width:240px; border-radius:12px; border:2px solid var(--border);"></canvas>
         </div>
         <button type="button" class="btn btn-green" style="width:100%; margin-top:14px;" onclick="downloadPasFoto()">⬇️ Unduh Pas Foto Siap Cetak (.JPG)</button>
-        <!-- WORKFLOW BAR -->
         <div class="workflow-bar show">
           <div class="workflow-title">⚡ Lanjutkan ke Alat Berikutnya (File Pas Foto Otomatis Dibawa):</div>
           <div class="workflow-btns">
@@ -1512,7 +1505,7 @@ Ongkos Kirim | 20000</textarea></div>
       </div>
     </section>
 
-    <!-- ==================== INFO CUACA, PREDIKSI HUJAN & IKU (INDEKS KUALITAS UDARA) ==================== -->
+    <!-- ==================== INFO CUACA, PREDIKSI HUJAN & IKU ==================== -->
     <section id="tab-cuaca" class="tab-pane">
       <div class="panel">
         <h2>🌦️ Cek Cuaca, Prediksi Jam Hujan & Kualitas Udara (IKU)</h2>
@@ -1525,7 +1518,6 @@ Ongkos Kirim | 20000</textarea></div>
         <div class="status-text" id="cuacaStatus">Menampilkan cuaca real-time, jadwal hujan & Indeks Kualitas Udara (IKU).</div>
         <div id="weatherLocationChoices" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
 
-        <!-- KARTU HASIL CUACA & IKU WILAYAH TERPILIH -->
         <div id="weatherMainCard" style="background:var(--bg-input); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -1538,12 +1530,10 @@ Ongkos Kirim | 20000</textarea></div>
             </div>
           </div>
 
-          <!-- BANNER JADWAL HUJAN -->
           <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28); font-size:0.9rem; font-weight:700; color:#bae6fd;" id="wRainForecastBanner">
             ⏳ Mengecek jadwal hujan per jam hari ini...
           </div>
 
-          <!-- KARTU INDEKS KUALITAS UDARA (IKU / AQI) -->
           <div id="wAqiCard" style="margin-top:10px; padding:12px 14px; border-radius:12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
               <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">🍃 INDEKS KUALITAS UDARA (IKU / US AQI)</div>
@@ -1556,11 +1546,9 @@ Ongkos Kirim | 20000</textarea></div>
             </div>
           </div>
 
-          <!-- TIMELINE PER JAM (8 JAM KE DEPAN) -->
           <div id="wHourlyGrid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:14px;"></div>
         </div>
 
-        <!-- PANTAUAN KOTA-KOTA BESAR INDONESIA -->
         <h3 style="margin:20px 0 10px; font-size:0.96rem; color:var(--accent-gold-light);">🏙️ Pantauan Cuaca, Jam Hujan & IKU Kota-Kota Besar Indonesia</h3>
         <div id="majorCitiesGrid" class="tools-grid" style="margin-bottom:0;"></div>
       </div>
@@ -1600,10 +1588,21 @@ Ongkos Kirim | 20000</textarea></div>
       </div>
     </section>
 
+    <!-- ==================== DIREKTORI CCTV KABUPATEN ==================== -->
+    <section id="tab-cctv" class="tab-pane">
+      <div class="panel">
+        <h2>📹 Direktori Portal CCTV Lalu Lintas Kabupaten / Kota</h2>
+        <div class="search-row" style="margin-top:0;">
+          <input type="text" id="cctvSearchInput" class="form-control" placeholder="Ketik nama kabupaten / kota (misal: Tangerang, Sragen, Jakarta, Bandung, Surabaya)..." oninput="filterCctvPortals()" />
+        </div>
+        <div id="cctvGrid" class="tools-grid" style="margin-top:14px; margin-bottom:0;"></div>
+      </div>
+    </section>
+
     <!-- RUNNING TEXT -->
     <div class="glass-panel marquee-box">
       <div class="marquee-text">
-        ⚡ AR Super Tools (42 Utilitas Lengkap) • Paket Pelajar & Mahasiswa Semester 1–8 (Sitasi APA/IEEE, Kalkulator IPS/IPK & Rapor SNBP, Subnetting IPv4, Dikte Suara, Flashcard UTS, Statistik SPSS, CV Magang, Kerangka Skripsi Bab 1–5 & Timeline Sidang), CPNS SSCASN, Guru, HR & UMKM • By AR Developer.
+        ⚡ AR Super Tools (43 Utilitas Lengkap) • Paket Pelajar & Mahasiswa Semester 1–8 (Sitasi APA/IEEE, Kalkulator IPS/IPK & Rapor SNBP, Subnetting IPv4, Dikte Suara, Flashcard UTS, Statistik SPSS, CV Magang, Kerangka Skripsi Bab 1–5 & Timeline Sidang), CPNS SSCASN, Guru, HR & UMKM • By AR Developer.
       </div>
     </div>
 
@@ -1621,9 +1620,8 @@ Ongkos Kirim | 20000</textarea></div>
     document.getElementById("yr").textContent = currentYear;
     document.getElementById("yrFooter").textContent = currentYear;
 
-    // ==================== DATA 42 MENU LENGKAP ====================
+    // ==================== DATA 43 MENU LENGKAP ====================
     const menuItems = [
-      // 7 FITUR MAHASISWA (SEMESTER 1 - 8)
       { id: "mhs-sitasi", title: "Sitasi & Daftar Pustaka", icon: "📚", badge: "Sem 1–8", cat: "mahasiswa", desc: "Generator kutipan & daftar pustaka otomatis gaya APA 7th, IEEE & Chicago." },
       { id: "mhs-ipk", title: "Kalkulator IPS & IPK", icon: "🎓", badge: "Sem 1–8", cat: "mahasiswa", desc: "Hitung IPS semester, IPK kumulatif & simulasi target predikat Cum Laude." },
       { id: "mhs-flashcard", title: "Flashcard Hafalan UTS", icon: "🃏", badge: "Sem 1–6", cat: "mahasiswa", desc: "Ubah rangkuman materi kuliah menjadi kartu bolak-balik (Active Recall)." },
@@ -1631,32 +1629,25 @@ Ongkos Kirim | 20000</textarea></div>
       { id: "mhs-magang", title: "CV Magang & Izin Kuliah", icon: "📝", badge: "Sem 5–7", cat: "mahasiswa", desc: "Generator CV ATS-Friendly Magang MBKM & surat izin/dispensasi kuliah." },
       { id: "mhs-skripsi", title: "Kerangka & Checker Skripsi", icon: "📑", badge: "Sem Akhir", cat: "mahasiswa", desc: "Buat kerangka Bab 1–5 otomatis dari judul & deteksi kata tidak baku KBBI." },
       { id: "mhs-timeline", title: "Timeline Sidang & Biaya", icon: "🗓️", badge: "Sem Akhir", cat: "mahasiswa", desc: "Hitung jadwal mundur dari target tanggal wisuda serta estimasi biaya cetak." },
-
-      // 3 FITUR BARU PELAJAR & JARINGAN
       { id: "subnet", title: "Kalkulator Subnetting IPv4", icon: "🌐", badge: "SMK TKJ / Baru", cat: "mahasiswa", isNew: true, desc: "Hitung Subnet Mask, Network ID, Broadcast & range IP host aktif." },
       { id: "suara", title: "Dikte Suara ke Teks", icon: "🎙️", badge: "Catatan / Baru", cat: "mahasiswa", isNew: true, desc: "Ubah rekaman suara menjadi teks catatan otomatis & pembaca materi (TTS)." },
       { id: "snbp", title: "Kalkulator Rapor SNBP", icon: "🏫", badge: "Pelajar / Baru", cat: "mahasiswa", isNew: true, desc: "Hitung rata-rata nilai rapor semester 1–5 dan pantau tren kenaikan nilai." },
-
-      // 4 FITUR PENDUKUNG BELAJAR EKSISTING
       { id: "ocr", title: "Foto ke Teks (OCR)", icon: "📷", badge: "Kuliah / Modul", cat: "mahasiswa", desc: "Ubah foto catatan papan tulis atau buku cetak menjadi teks yang bisa disalin." },
       { id: "teks", title: "Hitung Kata & Spasi", icon: "🧹", badge: "Makalah / Jurnal", cat: "mahasiswa", desc: "Hitung jumlah kata/karakter, rapikan spasi copy-paste PDF & format huruf." },
       { id: "kelompok", title: "Kelompok & Spin", icon: "🎡", badge: "Presentasi", cat: "mahasiswa", desc: "Pembagi kelompok tugas kuliah acak & pemutar roda nama (Spin Wheel)." },
       { id: "pomodoro", title: "Timer Pomodoro", icon: "⏱️", badge: "Fokus Belajar", cat: "mahasiswa", desc: "Timer belajar 25 menit + suara hujan / white noise untuk konsentrasi penuh." },
 
-      // 5 FITUR CPNS & ASN
       { id: "sscasn-doc", title: "Preset Dokumen SSCASN", icon: "🏛️", badge: "CPNS / BKN", cat: "cpns", isCpns: true, desc: "1-klik ubah Swafoto, Pas Foto Merah 4x6, KTP & Ijazah sesuai batas KB SSCASN." },
       { id: "cat-skd", title: "Simulator CAT SKD", icon: "🖥️", badge: "TWK•TIU•TKP", cat: "cpns", isCpns: true, desc: "Simulasi ujian CAT SKD CPNS berwaktu dengan skor Passing Grade BKN." },
       { id: "kraepelin", title: "Tes Koran / Kraepelin", icon: "🔢", badge: "Psikotes SKB", cat: "cpns", isCpns: true, desc: "Latihan tes kecepatan & ketelitian hitung angka berderet (Pauli/Kraepelin)." },
       { id: "cpns-surat", title: "Surat 5 Poin & Lamaran", icon: "📜", badge: "CPNS Resmi", cat: "cpns", isCpns: true, desc: "Generator Surat Pernyataan 5 Poin BKN & Surat Lamaran CPNS siap e-Meterai." },
       { id: "cpns-skor", title: "Skor SKD+SKB & Checklist", icon: "⚖️", badge: "SSCASN", cat: "cpns", isCpns: true, desc: "Hitung nilai akhir integrasi SKD 40% + SKB 60% & checklist berkas wajib CPNS." },
 
-      // 4 FITUR GURU & SEKOLAH
       { id: "guru-nilai", title: "Katrol Nilai & Analisis KKM", icon: "📈", badge: "Guru / Sekolah", cat: "guru", desc: "Hitung rata-rata, ketuntasan KKM, konversi rentang nilai rapor & ekspor Excel." },
       { id: "guru-soal", title: "Acak Soal Paket A & B", icon: "🔀", badge: "Guru / Ujian", cat: "guru", desc: "Acak urutan soal & opsi A–E anti-contek menjadi Paket A & B beserta kunci." },
       { id: "guru-rapor", title: "Narasi Rapor & Proyek P5", icon: "📋", badge: "e-Rapor", cat: "guru", desc: "Ubah skor 1–4 menjadi deskripsi capaian e-Rapor / Dapodik & dimensi P5." },
       { id: "guru-kartu", title: "Kartu Ujian & Kursi Acak", icon: "🪪", badge: "Panitia Ujian", cat: "guru", desc: "Cetak kartu peserta ujian ber-QR Code dengan pengacakan nomor kursi otomatis." },
 
-      // 11 FITUR HR & PEKERJA
       { id: "hr-absen", title: "Rekap Absensi Fingerprint", icon: "⏱️", badge: "HR / Pabrik", cat: "kerja", desc: "Hitung hari hadir & akumulasi menit keterlambatan dari file Excel absensi." },
       { id: "hr-pesangon", title: "Kompensasi PKWT & Pesangon", icon: "💼", badge: "HR / Karyawan", cat: "kerja", desc: "Kalkulator kompensasi habis kontrak PKWT, pesangon UPMK & gaji prorata." },
       { id: "hr-surat", title: "Surat PKWT, SP & Paklaring", icon: "📄", badge: "HR / Admin", cat: "kerja", desc: "Generator draf resmi Kontrak PKWT, Surat Peringatan (SP-1) & Paklaring kerja." },
@@ -1669,20 +1660,18 @@ Ongkos Kirim | 20000</textarea></div>
       { id: "lamar", title: "Surat Lamaran Kerja", icon: "✉️", badge: "Karir", cat: "kerja", desc: "Generator email & surat lamaran kerja perusahaan dengan titik dua sejajar." },
       { id: "pdf", title: "Gabung PDF", icon: "📑", badge: "Dokumen", cat: "kerja", desc: "Gabungkan banyak foto JPG/PNG dan file PDF menjadi satu dokumen rapi." },
 
-      // 2 FITUR ANAK
       { id: "anak-gambar", title: "Papan Gambar Anak", icon: "🎨", badge: "Anak", cat: "anak", desc: "Kanvas mewarnai warna-warni dengan kuas & stempel stiker lucu untuk anak." },
       { id: "anak-kuis", title: "Kuis Hitung & Tebak", icon: "🧩", badge: "Anak SD", cat: "anak", desc: "Kuis berhitung (+ − × ÷) serta permainan tebak bendera & hewan berlevel." },
 
-      // 6 FITUR UMKM & UMUM
       { id: "qr-scan", title: "Scanner QR Code", icon: "📸", badge: "Utilitas / Baru", cat: "umkm", isNew: true, desc: "Pindai & baca tautan dari foto atau screenshot QR Code secara instan." },
       { id: "wa-link", title: "Link WA Otomatis", icon: "💬", badge: "UMKM", cat: "umkm", desc: "Buat tautan wa.me lengkap dengan template pesan pesanan otomatis." },
       { id: "nota", title: "Nota & Kuitansi", icon: "🧾", badge: "UMKM", cat: "umkm", desc: "Buat struk pembayaran / kuitansi instan format PNG siap kirim WhatsApp." },
       { id: "pasfoto", title: "Pas Foto Merah/Biru", icon: "🪪", badge: "Umum", cat: "umkm", desc: "Ubah latar belakang pas foto menjadi Merah/Biru ukuran 2x3, 3x4, atau 4x6." },
-      { id: "cuaca", title: "Radar Cuaca", icon: "🌦️", badge: "Umum", cat: "umkm", desc: "Pantau radar hujan & citra awan real-time berdasarkan lokasi atau GPS." },
-      { id: "tiktok", title: "TikTok HD", icon: "🎬", badge: "Kreator", cat: "umkm", desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam." }
+      { id: "cuaca", title: "Radar Cuaca & IKU", icon: "🌦️", badge: "Umum", cat: "umkm", desc: "Pantau jadwal hujan per jam & Indeks Kualitas Udara berdasarkan lokasi/GPS." },
+      { id: "tiktok", title: "TikTok HD", icon: "🎬", badge: "Kreator", cat: "umkm", desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam." },
+      { id: "cctv", title: "Direktori CCTV Kabupaten", icon: "📹", badge: "Lalu Lintas", cat: "umkm", isNew: true, desc: "Cari kabupaten/kota dan langsung lanjut ke portal resmi CCTV Dishub/Diskominfo." }
     ];
 
-    // Mapping Slug URL SEO untuk seluruh alat
     const toolSlugs = {
       "mhs-sitasi": "sitasi-daftar-pustaka",
       "mhs-ipk": "kalkulator-ips-ipk",
@@ -1725,7 +1714,8 @@ Ongkos Kirim | 20000</textarea></div>
       "nota": "buat-nota-kuitansi",
       "pasfoto": "ganti-background-foto",
       "cuaca": "radar-cuaca-realtime",
-      "tiktok": "tiktok-hd-patcher"
+      "tiktok": "tiktok-hd-patcher",
+      "cctv": "cctv-kabupaten"
     };
 
     let activeTabId = "mhs-sitasi";
@@ -1781,7 +1771,6 @@ Ongkos Kirim | 20000</textarea></div>
       renderMenuCards();
     }
 
-    let mapInitialized = false;
     function switchTab(tabId, updateUrl = true) {
       activeTabId = tabId;
       renderMenuCards();
@@ -1803,9 +1792,8 @@ Ongkos Kirim | 20000</textarea></div>
         try { window.history.pushState({ tabId }, "", "/" + slug); } catch (e) { window.location.hash = slug; }
       }
 
-      if (tabId === "cuaca") {
-        initWeatherPortal();
-      }
+      if (tabId === "cuaca") initWeatherPortal();
+      if (tabId === "cctv") filterCctvPortals();
       if (tabId === "mhs-sitasi") generateCitation();
       if (tabId === "mhs-ipk") calcStudentGpa();
       if (tabId === "mhs-flashcard") loadFlashcards();
@@ -1827,9 +1815,9 @@ Ongkos Kirim | 20000</textarea></div>
     }
     renderMenuCards();
 
-    // ==================== TYPEWRITER & MODALS (AUTO-POPUP QRIS) ====================
+    // ==================== TYPEWRITER & MODALS ====================
     const phrases = [
-      "42 Utilitas Lengkap: Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru & HR 🎓",
+      "43 Utilitas Lengkap: Pelajar, Mahasiswa (Sem 1–8), CPNS, Guru & HR 🎓",
       "Kompres PDF, Pas Foto Merah/Biru, Subnetting IPv4 & Sitasi APA/IEEE 📚",
       "Statistik Deskriptif SPSS, Kerangka Skripsi Bab 1–5 & Timeline Sidang 📑"
     ];
@@ -1860,7 +1848,7 @@ Ongkos Kirim | 20000</textarea></div>
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
     }
 
-    // ==================== TRANSFER FILE ANTAR-ALAT (WORKFLOW) ====================
+    // ==================== TRANSFER FILE ANTAR-ALAT ====================
     function transferPasFotoTo(targetTab) {
       const c = document.getElementById("pasFotoCanvas");
       c.toBlob((blob) => {
@@ -1901,7 +1889,7 @@ Ongkos Kirim | 20000</textarea></div>
       document.getElementById("pdfStatus").textContent = "✅ File hasil kompres otomatis masuk ke antrean Gabung PDF!";
     }
 
-    // ==================== 4 ALAT BARU ====================
+    // ==================== SUBNETTING, SUARA, SNBP, QR SCAN ====================
     (function initCidrOptions() {
       const sel = document.getElementById("subCidrInput");
       if (!sel) return;
@@ -2023,7 +2011,7 @@ Ongkos Kirim | 20000</textarea></div>
       }
     });
 
-    // ==================== MAHASISWA 1: SITASI & DAFTAR PUSTAKA ====================
+    // ==================== MAHASISWA 1 - 7 ====================
     let currentFullCitation = "";
     function generateCitation() {
       const style = document.getElementById("citStyle").value;
@@ -2055,7 +2043,6 @@ Ongkos Kirim | 20000</textarea></div>
     }
     generateCitation();
 
-    // ==================== MAHASISWA 2: KALKULATOR IPS & IPK ====================
     const gradeWeights = { "A": 4.0, "AB": 3.5, "A-": 3.7, "B+": 3.3, "B": 3.0, "BC": 2.5, "B-": 2.7, "C+": 2.3, "C": 2.0, "D": 1.0, "E": 0.0 };
     function calcStudentGpa() {
       const lines = document.getElementById("ipkCoursesInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -2088,7 +2075,6 @@ Ongkos Kirim | 20000</textarea></div>
     }
     calcStudentGpa();
 
-    // ==================== MAHASISWA 3: FLASHCARD HAFALAN UTS ====================
     let flashCardsArr = [], flashIdx = 0, flashFlipped = false;
     function loadFlashcards() {
       flashCardsArr = document.getElementById("flashRawInput").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
@@ -2119,7 +2105,6 @@ Ongkos Kirim | 20000</textarea></div>
     }
     loadFlashcards();
 
-    // ==================== MAHASISWA 4: STATISTIK DESKRIPTIF ====================
     let lastStatSummary = [];
     function calcDescriptiveStats() {
       const nums = document.getElementById("statDataInput").value.split(/[\s,;|\n]+/).map(Number).filter((n) => !isNaN(n));
@@ -2163,7 +2148,6 @@ Ongkos Kirim | 20000</textarea></div>
     }
     calcDescriptiveStats();
 
-    // ==================== MAHASISWA 5, 6, 7 ====================
     function renderStudentDoc() {
       const type = document.getElementById("mhsDocSelect").value;
       const mhs = document.getElementById("mhsNameNim").value.trim() || "[Nama Mahasiswa / NIM]";
@@ -2663,407 +2647,321 @@ Ongkos Kirim | 20000</textarea></div>
       names.forEach((name, i) => { const start = wheelAngle + i * slice; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + slice); ctx.fillStyle = colors[i % colors.length]; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke(); ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "right"; ctx.fillText(name.slice(0, 14), r - 14, 5); ctx.restore(); });
     }
     function spinTheWheel() {
-      const names = getMemberNames(); if (!names.length || isSpinning) return; isSpinning = true; let speed = 0.4;
-      function anim() { wheelAngle += speed; speed *= 0.975; drawSpinWheel(); if (speed > 0.003) requestAnimationFrame(anim); else { isSpinning = false; const slice = (2 * Math.PI) / names.length, norm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI); document.getElementById("winnerResult").innerHTML = `🎉 Pemenang: <strong style="color:#fcd34d;">${names[Math.floor(norm / slice) % names.length]}</strong>`; } }
+      const names = getMemberNames(); if (!names.length || isSpinning) return; isSpinning = true; let vel = 0.45 + Math.random() * 0.25;
+      function anim() { wheelAngle += vel; vel *= 0.985; drawSpinWheel(); if (vel > 0.002) requestAnimationFrame(anim); else { isSpinning = false; const slice = (2 * Math.PI) / names.length, norm = (2 * Math.PI - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI); document.getElementById("winnerResult").textContent = `🎉 Terpilih: ${names[Math.floor(norm / slice) % names.length]}`; } }
       anim();
     }
-    function generateRandomGroups() { const names = getMemberNames(), count = Math.max(2, parseInt(document.getElementById("groupCountInput").value, 10) || 2), shuffled = [...names].sort(() => Math.random() - 0.5), groups = Array.from({ length: count }, () => []); shuffled.forEach((n, i) => groups[i % count].push(n)); document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, i) => `<div class="group-card"><h4>Kelompok ${i + 1}</h4><ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul></div>`).join(""); }
-    drawSpinWheel();
+    function generateRandomGroups() {
+      const names = getMemberNames(), gCount = Math.max(2, Math.min(50, parseInt(document.getElementById("groupCountInput").value, 10) || 2));
+      for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+      const groups = Array.from({ length: gCount }, () => []); names.forEach((n, idx) => groups[idx % gCount].push(n));
+      document.getElementById("groupsOutputGrid").innerHTML = groups.map((m, i) => `<div class="group-card"><h4>Kelompok ${i + 1}</h4><ul>${m.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+    }
 
-    function updateTextStats() { const val = document.getElementById("textToolInput").value, tr = val.trim(); document.getElementById("statWords").textContent = tr ? tr.split(/\s+/).length : 0; document.getElementById("statChars").textContent = val.length; document.getElementById("statLines").textContent = val ? val.split(/\n/).length : 0; }
-    function transformText(mode) { const el = document.getElementById("textToolInput"); let txt = el.value; if (mode === "clean") txt = txt.replace(/\r?\n|\r/g, " ").replace(/\s+/g, " ").trim(); else if (mode === "upper") txt = txt.toUpperCase(); else if (mode === "title") txt = txt.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); else if (mode === "sentence") txt = txt.toLowerCase().replace(/(^\s*\w|[\.\!\?]\s*\w)/g, (c) => c.toUpperCase()); el.value = txt; updateTextStats(); }
+    function updateTextStats() { const val = document.getElementById("textToolInput").value; document.getElementById("statChars").textContent = val.length; document.getElementById("statWords").textContent = val.trim() ? val.trim().split(/\s+/).length : 0; document.getElementById("statLines").textContent = val.trim() ? val.trim().split(/\n+/).length : 0; }
+    function transformText(mode) { const el = document.getElementById("textToolInput"); let v = el.value; if (mode === "clean") v = v.replace(/\r?\n+/g, " ").replace(/\s{2,}/g, " ").trim(); else if (mode === "upper") v = v.toUpperCase(); else if (mode === "title") v = v.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); else if (mode === "sentence") v = v.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase()); el.value = v; updateTextStats(); }
 
-    let pomoSeconds = 25 * 60, pomoInterval = null, noiseCtx = null, noiseNode = null;
+    let pomoSeconds = 25 * 60, pomoInterval = null, pomoRunning = false;
     function updatePomoDisplay() { document.getElementById("pomoDisplay").textContent = `${String(Math.floor(pomoSeconds / 60)).padStart(2, "0")}:${String(pomoSeconds % 60).padStart(2, "0")}`; }
-    function setPomodoroMode(mins, label) { clearInterval(pomoInterval); pomoInterval = null; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; document.getElementById("pomoLabel").textContent = label; pomoSeconds = mins * 60; updatePomoDisplay(); }
-    function togglePomodoro() { const btn = document.getElementById("pomoStartBtn"); if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; btn.textContent = "▶️ Lanjutkan"; } else { btn.textContent = "⏸️ Jeda"; pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; updatePomoDisplay(); } else { clearInterval(pomoInterval); pomoInterval = null; alert("⏰ Waktu selesai!"); } }, 1000); } }
+    function setPomodoroMode(mins, label) { clearInterval(pomoInterval); pomoRunning = false; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; pomoSeconds = mins * 60; document.getElementById("pomoLabel").textContent = label; updatePomoDisplay(); }
+    function togglePomodoro() {
+      const btn = document.getElementById("pomoStartBtn");
+      if (pomoRunning) { clearInterval(pomoInterval); pomoRunning = false; btn.textContent = "▶️ Lanjutkan"; }
+      else { pomoRunning = true; btn.textContent = "⏸️ Jeda"; pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; updatePomoDisplay(); } else { clearInterval(pomoInterval); pomoRunning = false; btn.textContent = "▶️ Mulai"; alert("⏰ Waktu selesai!"); } }, 1000); }
+    }
     function resetPomodoro() { setPomodoroMode(25, "Sesi Fokus (25 Menit)"); }
+    let audioCtx = null, noiseNode = null, isNoiseOn = false;
     function toggleFocusNoise() {
       const btn = document.getElementById("noiseToggleBtn");
-      if (noiseNode) { noiseNode.disconnect(); noiseNode = null; btn.textContent = "🌧️ Nyalakan Suara Hujan / White Noise Fokus"; return; }
-      noiseCtx = noiseCtx || new (window.AudioContext || window.webkitAudioContext)(); const bufferSize = 2 * noiseCtx.sampleRate, noiseBuffer = noiseCtx.createBuffer(1, bufferSize, noiseCtx.sampleRate), output = noiseBuffer.getChannelData(0);
-      let lastOut = 0.0; for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; output[i] = (lastOut + 0.02 * white) / 1.02; lastOut = output[i]; output[i] *= 0.25; }
-      noiseNode = noiseCtx.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true; noiseNode.connect(noiseCtx.destination); noiseNode.start(0); btn.textContent = "🔇 Matikan Suara Fokus";
+      if (isNoiseOn) { if (noiseNode) noiseNode.disconnect(); isNoiseOn = false; btn.textContent = "🌧️ Nyalakan Suara Hujan / White Noise Fokus"; }
+      else { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const buffer = audioCtx.createBuffer(1, 2 * audioCtx.sampleRate, audioCtx.sampleRate), out = buffer.getChannelData(0); for (let i = 0; i < buffer.length; i++) out[i] = Math.random() * 2 - 1; noiseNode = audioCtx.createBufferSource(); noiseNode.buffer = buffer; noiseNode.loop = true; const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 420; const gain = audioCtx.createGain(); gain.gain.value = 0.08; noiseNode.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noiseNode.start(0); isNoiseOn = true; btn.textContent = "🔇 Matikan Suara Fokus"; }
     }
 
     const kidsCanvas = document.getElementById("kidsCanvas"), kidsCtx = kidsCanvas.getContext("2d");
-    let kidsDrawing = false, kidsMode = "brush", kidsBrushColor = "#ef4444", kidsSticker = "⭐";
+    let kidsDrawing = false, kidsMode = "brush", kidsVal = "#ef4444"; kidsCtx.lineWidth = 8; kidsCtx.lineCap = "round"; kidsCtx.lineJoin = "round";
     function clearKidsCanvas() { kidsCtx.fillStyle = "#ffffff"; kidsCtx.fillRect(0, 0, kidsCanvas.width, kidsCanvas.height); }
     clearKidsCanvas();
-    function setKidsTool(mode, val, el) { kidsMode = mode; if (mode === "brush") kidsBrushColor = val; else kidsSticker = val; el.parentElement.querySelectorAll("button").forEach((b) => b.classList.remove("active")); el.classList.add("active"); }
-    function handleKidsStart(e) { const p = getCanvasPos(kidsCanvas, e); if (kidsMode === "sticker") { kidsCtx.font = "44px Arial"; kidsCtx.textAlign = "center"; kidsCtx.textBaseline = "middle"; kidsCtx.fillText(kidsSticker, p.x, p.y); return; } kidsDrawing = true; kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); }
-    function handleKidsMove(e) { if (!kidsDrawing || kidsMode !== "brush") return; if (e.cancelable) e.preventDefault(); const p = getCanvasPos(kidsCanvas, e); kidsCtx.lineWidth = 8; kidsCtx.lineCap = "round"; kidsCtx.strokeStyle = kidsBrushColor; kidsCtx.lineTo(p.x, p.y); kidsCtx.stroke(); }
+    function setKidsTool(mode, val, el) { kidsMode = mode; kidsVal = val; document.querySelectorAll("#tab-anak-gambar .color-swatch, #tab-anak-gambar .sticker-btn").forEach((b) => b.classList.remove("active")); el.classList.add("active"); }
+    function handleKidsStart(e) { const p = getCanvasPos(kidsCanvas, e); if (kidsMode === "sticker") { kidsCtx.font = "44px serif"; kidsCtx.fillText(kidsVal, p.x - 22, p.y + 16); return; } kidsDrawing = true; kidsCtx.beginPath(); kidsCtx.moveTo(p.x, p.y); }
+    function handleKidsMove(e) { if (!kidsDrawing || kidsMode !== "brush") return; if (e.touches) e.preventDefault(); const p = getCanvasPos(kidsCanvas, e); kidsCtx.strokeStyle = kidsVal; kidsCtx.lineTo(p.x, p.y); kidsCtx.stroke(); }
     kidsCanvas.addEventListener("mousedown", handleKidsStart); kidsCanvas.addEventListener("mousemove", handleKidsMove); window.addEventListener("mouseup", () => { kidsDrawing = false; });
     kidsCanvas.addEventListener("touchstart", handleKidsStart, { passive: false }); kidsCanvas.addEventListener("touchmove", handleKidsMove, { passive: false }); kidsCanvas.addEventListener("touchend", () => { kidsDrawing = false; });
     function downloadKidsArt() { const a = document.createElement("a"); a.download = "Karya_Gambar_Anak.png"; a.href = kidsCanvas.toDataURL("image/png"); a.click(); }
 
-    let kidsScore = 0, currentMathAns = 12, currentGuessAns = "Indonesia";
-    const guessBank = [{ emoji: "🇮🇩", q: "Bendera negara manakah ini?", ans: "Indonesia", opts: ["Indonesia", "Singapura", "Jepang", "Malaysia"] }, { emoji: "🇯🇵", q: "Bendera negara manakah ini?", ans: "Jepang", opts: ["Korea Selatan", "Jepang", "Thailand", "China"] }, { emoji: "🐘", q: "Hewan darat terbesar dengan belalai panjang adalah...", ans: "Gajah", opts: ["Jerapah", "Badak", "Gajah", "Kuda Nil"] }, { emoji: "🐧", q: "Burung yang pandai berenang di kutub selatan adalah...", ans: "Penguin", opts: ["Elang", "Penguin", "Merpati", "Burung Hantu"] }];
-    function switchKidsQuiz(mode) { document.getElementById("kidsMathBox").style.display = mode === "math" ? "block" : "none"; document.getElementById("kidsGuessBox").style.display = mode === "guess" ? "block" : "none"; if (mode === "guess") nextGuessQuestion(); }
-    function nextMathQuestion() { const lv = document.getElementById("mathLevelSelect").value, ops = lv === "hard" ? ["+", "-", "×", "÷"] : ["+", "-"], op = ops[Math.floor(Math.random() * ops.length)]; let a = Math.floor(Math.random() * 15) + 3, b = Math.floor(Math.random() * 10) + 2; if (op === "-" && b > a) [a, b] = [b, a]; if (op === "÷") a = b * (Math.floor(Math.random() * 9) + 2); currentMathAns = op === "+" ? a + b : op === "-" ? a - b : op === "×" ? a * b : a / b; document.getElementById("mathQuestion").textContent = `${a} ${op} ${b} = ?`; document.getElementById("mathAnswerInput").value = ""; }
-    function checkMathAnswer() { const val = parseInt(document.getElementById("mathAnswerInput").value, 10), fb = document.getElementById("mathFeedback"); if (val === currentMathAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = "🎉 Benar! +10 Poin"; setTimeout(() => { fb.textContent = ""; nextMathQuestion(); }, 900); } else { fb.textContent = "🤔 Coba hitung lagi ya!"; } }
-    function nextGuessQuestion() { const item = guessBank[Math.floor(Math.random() * guessBank.length)]; currentGuessAns = item.ans; document.getElementById("guessEmoji").textContent = item.emoji; document.getElementById("guessPrompt").textContent = item.q; document.getElementById("guessOptions").innerHTML = item.opts.map((o) => `<button type="button" class="btn btn-dark" onclick="checkGuessAnswer('${o}')">${o}</button>`).join(""); }
-    function checkGuessAnswer(choice) { const fb = document.getElementById("guessFeedback"); if (choice === currentGuessAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = `🌟 Hebat! Jawabannya ${currentGuessAns}`; setTimeout(() => { fb.textContent = ""; nextGuessQuestion(); }, 900); } else { fb.textContent = "❌ Belum tepat, coba pilih yang lain!"; } }
-    nextMathQuestion();
+    let kidsScore = 0, currentMathAns = 12;
+    function switchKidsQuiz(m) { document.getElementById("kidsMathBox").style.display = m === "math" ? "block" : "none"; document.getElementById("kidsGuessBox").style.display = m === "guess" ? "block" : "none"; if (m === "guess") nextGuessQuestion(); }
+    function nextMathQuestion() {
+      const hard = document.getElementById("mathLevelSelect").value === "hard", ops = hard ? ["+", "-", "×", "÷"] : ["+", "-"], op = ops[Math.floor(Math.random() * ops.length)];
+      let a = Math.floor(Math.random() * 15) + 3, b = Math.floor(Math.random() * 12) + 2;
+      if (op === "-" && a < b) [a, b] = [b, a];
+      if (op === "÷") { currentMathAns = a; a = a * b; } else if (op === "×") currentMathAns = a * b; else if (op === "+") currentMathAns = a + b; else currentMathAns = a - b;
+      document.getElementById("mathQuestion").textContent = `${a} ${op} ${b} = ?`; document.getElementById("mathAnswerInput").value = "";
+    }
+    function checkMathAnswer() { const val = parseInt(document.getElementById("mathAnswerInput").value, 10), fb = document.getElementById("mathFeedback"); if (val === currentMathAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = "🎉 Hebat! Jawaban Benar!"; nextMathQuestion(); } else fb.textContent = "😅 Coba hitung lagi ya!"; }
+    const guessBank = [{ emoji: "🇮🇩", prompt: "Bendera negara manakah ini?", ans: "Indonesia", opts: ["Indonesia", "Singapura", "Jepang", "Malaysia"] }, { emoji: "🇯🇵", prompt: "Bendera negara manakah ini?", ans: "Jepang", opts: ["Korea Selatan", "Jepang", "Tiongkok", "Thailand"] }, { emoji: "🐘", prompt: "Hewan apakah ini?", ans: "Gajah", opts: ["Jerapah", "Gajah", "Badak", "Zebra"] }];
+    let guessIdx = 0;
+    function nextGuessQuestion() { const item = guessBank[guessIdx % guessBank.length]; document.getElementById("guessEmoji").textContent = item.emoji; document.getElementById("guessPrompt").textContent = item.prompt; document.getElementById("guessOptions").innerHTML = item.opts.map((opt) => `<button type="button" class="btn btn-dark" onclick="checkGuess('${opt}', '${item.ans}')">${opt}</button>`).join(""); }
+    function checkGuess(chosen, ans) { const fb = document.getElementById("guessFeedback"); if (chosen === ans) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; fb.textContent = `🌟 Betul! Itu ${ans}!`; guessIdx++; setTimeout(nextGuessQuestion, 700); } else fb.textContent = "🙈 Belum tepat, coba pilih yang lain!"; }
 
-    function applyWaTemplate() { const tpl = document.getElementById("waTemplateSelect").value; if (tpl) document.getElementById("waGenMsg").value = tpl; updateWaGenLink(); }
-    function updateWaGenLink() { let phone = document.getElementById("waGenPhone").value.replace(/[^0-9]/g, ""); if (phone.startsWith("0")) phone = "62" + phone.slice(1); const link = `https://wa.me/${phone}?text=${encodeURIComponent(document.getElementById("waGenMsg").value.trim())}`; document.getElementById("waGenOutput").value = link; document.getElementById("waTestBtn").href = link; }
+    function applyWaTemplate() { const tpl = document.getElementById("waTemplateSelect").value; if (tpl) { document.getElementById("waGenMsg").value = tpl; updateWaGenLink(); } }
+    function updateWaGenLink() { let phone = document.getElementById("waGenPhone").value.replace(/[^0-9]/g, ""); if (phone.startsWith("0")) phone = "62" + phone.slice(1); const link = `https://wa.me/${phone || "6281234567890"}?text=${encodeURIComponent(document.getElementById("waGenMsg").value)}`; document.getElementById("waGenOutput").value = link; document.getElementById("waTestBtn").href = link; }
     updateWaGenLink();
 
     function renderNotaCanvas() {
-      const c = document.getElementById("notaCanvas"), ctx = c.getContext("2d"), toko = document.getElementById("notaToko").value.trim() || "TOKO / USAHA ANDA", pembeli = document.getElementById("notaPembeli").value.trim() || "Pelanggan", status = document.getElementById("notaStatus").value, lines = document.getElementById("notaItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
-      const items = lines.map((l) => { const p = l.split("|"); return { name: (p[0] || "Item").trim(), price: parseInt((p[1] || "0").replace(/[^0-9]/g, ""), 10) || 0 }; }), total = items.reduce((s, it) => s + it.price, 0);
-      c.height = Math.max(420, 290 + items.length * 42); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, c.width, 110);
-      ctx.fillStyle = "#fcd34d"; ctx.font = "bold 28px Arial"; ctx.fillText(toko.toUpperCase(), 40, 48); ctx.fillStyle = "#cbd5e1"; ctx.font = "18px Arial"; ctx.fillText(`NOTA PEMBAYARAN  •  ${new Date().toLocaleDateString("id-ID")}`, 40, 82);
-      ctx.fillStyle = "#1e293b"; ctx.font = "bold 20px Arial"; ctx.fillText(`Kepada: ${pembeli}`, 40, 150); ctx.fillStyle = status === "LUNAS" ? "#059669" : "#d97706"; ctx.textAlign = "right"; ctx.fillText(`STATUS: ${status}`, c.width - 40, 150); ctx.textAlign = "left";
-      let y = 200; items.forEach((it, idx) => { if (idx % 2 === 0) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(40, y - 24, c.width - 80, 38); } ctx.fillStyle = "#0f172a"; ctx.font = "19px Arial"; ctx.fillText(`${idx + 1}. ${it.name}`, 52, y); ctx.textAlign = "right"; ctx.fillText(`Rp ${it.price.toLocaleString("id-ID")}`, c.width - 52, y); ctx.textAlign = "left"; y += 40; });
-      drawRoundedRect(ctx, 40, y + 10, c.width - 80, 64, 10, "#ecfdf5", "#10b981", 2); ctx.fillStyle = "#065f46"; ctx.font = "bold 24px Arial"; ctx.fillText("TOTAL PEMBAYARAN", 60, y + 50); ctx.textAlign = "right"; ctx.fillText(`Rp ${total.toLocaleString("id-ID")}`, c.width - 60, y + 50); ctx.textAlign = "left";
+      const c = document.getElementById("notaCanvas"), ctx = c.getContext("2d"), toko = document.getElementById("notaToko").value.trim() || "TOKO BERKAH JAYA", pembeli = document.getElementById("notaPembeli").value.trim() || "Pelanggan", status = document.getElementById("notaStatus").value, lines = document.getElementById("notaItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
+      const parsed = lines.map((l) => { const p = l.split("|"); return { name: (p[0] || "Item").trim(), price: parseInt((p[1] || "0").replace(/[^0-9]/g, ""), 10) || 0 }; }), total = parsed.reduce((acc, it) => acc + it.price, 0);
+      c.height = 300 + Math.max(parsed.length, 1) * 44; ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, c.width, 105);
+      ctx.fillStyle = "#fcd34d"; ctx.font = "bold 28px 'Segoe UI', Arial"; ctx.fillText(toko.toUpperCase(), 36, 44); ctx.fillStyle = "#cbd5e1"; ctx.font = "17px 'Segoe UI', Arial"; ctx.fillText(`Kepada: ${pembeli}  •  ${new Date().toLocaleDateString("id-ID")}`, 36, 78);
+      ctx.fillStyle = status === "LUNAS" ? "#10b981" : "#f59e0b"; ctx.fillRect(c.width - 230, 30, 194, 44); ctx.fillStyle = "#ffffff"; ctx.font = "bold 18px 'Segoe UI', Arial"; ctx.fillText(status, c.width - 205, 58);
+      let y = 145; parsed.forEach((it, idx) => { if (idx % 2 === 1) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(30, y - 24, c.width - 60, 40); } ctx.fillStyle = "#1e293b"; ctx.font = "19px 'Segoe UI', Arial"; ctx.textAlign = "left"; ctx.fillText(`${idx + 1}. ${it.name}`, 42, y); ctx.textAlign = "right"; ctx.fillText(`Rp ${it.price.toLocaleString("id-ID")}`, c.width - 42, y); y += 44; });
+      ctx.textAlign = "left"; drawRoundedRect(ctx, 30, y + 10, c.width - 60, 64, 12, "#ecfdf5", "#10b981", 2); ctx.fillStyle = "#065f46"; ctx.font = "bold 22px 'Segoe UI', Arial"; ctx.fillText("TOTAL PEMBAYARAN", 48, y + 48); ctx.textAlign = "right"; ctx.fillText(`Rp ${total.toLocaleString("id-ID")}`, c.width - 48, y + 48);
     }
-    function downloadNotaPng() { const a = document.createElement("a"); a.download = "Nota_Pembayaran.png"; a.href = document.getElementById("notaCanvas").toDataURL("image/png"); a.click(); }
-    function shareNotaWa() { window.open(`https://wa.me/?text=${encodeURIComponent(`*NOTA PEMBAYARAN - ${document.getElementById("notaToko").value || "Toko"}*\nPelanggan: ${document.getElementById("notaPembeli").value || "-"}\nStatus: *${document.getElementById("notaStatus").value}*`)}`, "_blank"); }
     renderNotaCanvas();
+    function downloadNotaPng() { const a = document.createElement("a"); a.download = "Nota_Pembayaran.png"; a.href = document.getElementById("notaCanvas").toDataURL("image/png"); a.click(); }
+    function shareNotaWa() { window.open(`https://wa.me/?text=${encodeURIComponent(`*NOTA PEMBAYARAN - ${document.getElementById("notaToko").value || "TOKO"}*\nStatus: *${document.getElementById("notaStatus").value}*`)}`, "_blank"); }
 
-    let rawPasFotoImg = null;
-    document.getElementById("pasFotoInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { rawPasFotoImg = im; renderPasFoto(); }; im.src = ev.target.result; }; r.readAsDataURL(f); });
+    let rawPasImg = null;
+    document.getElementById("pasFotoInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { rawPasImg = im; renderPasFoto(); }; im.src = ev.target.result; }; r.readAsDataURL(f); });
     function renderPasFoto() {
       const c = document.getElementById("pasFotoCanvas"), ctx = c.getContext("2d"), sizeMap = { "2x3": [236, 354], "3x4": [354, 472], "4x6": [472, 709] }, [w, h] = sizeMap[document.getElementById("pasSizeSelect").value];
-      c.width = w; c.height = h; ctx.fillStyle = document.getElementById("pasBgColor").value; ctx.fillRect(0, 0, w, h); if (!rawPasFotoImg) return;
-      const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h; const tctx = tmp.getContext("2d"), scale = Math.max(w / rawPasFotoImg.width, h / rawPasFotoImg.height);
-      tctx.drawImage(rawPasFotoImg, (w - rawPasFotoImg.width * scale) / 2, (h - rawPasFotoImg.height * scale) / 2, rawPasFotoImg.width * scale, rawPasFotoImg.height * scale);
+      c.width = w; c.height = h; ctx.fillStyle = document.getElementById("pasBgColor").value; ctx.fillRect(0, 0, w, h); if (!rawPasImg) return;
+      const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h; const tctx = tmp.getContext("2d"), scale = Math.max(w / rawPasImg.width, h / rawPasImg.height);
+      tctx.drawImage(rawPasImg, (w - rawPasImg.width * scale) / 2, (h - rawPasImg.height * scale) / 2, rawPasImg.width * scale, rawPasImg.height * scale);
       const imgData = tctx.getImageData(0, 0, w, h), d = imgData.data, tol = parseInt(document.getElementById("pasTolerance").value, 10), r0 = d[0], g0 = d[1], b0 = d[2];
       for (let i = 0; i < d.length; i += 4) { if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0; }
       tctx.putImageData(imgData, 0, 0); ctx.drawImage(tmp, 0, 0);
     }
-    function downloadPasFoto() { const a = document.createElement("a"); a.download = `PasFoto_${document.getElementById("pasSizeSelect").value}.jpg`; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
     renderPasFoto();
+    function downloadPasFoto() { const a = document.createElement("a"); a.download = "Pas_Foto.jpg"; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
 
-    // ==================== PORTAL CUACA, PREDIKSI HUJAN & IKU (NOMINATIM + OPEN-METEO) ====================
-    let weatherInitialized = false;
+    // ==================== CUACA & IKU ====================
     const majorCitiesList = [
-      { name: "DKI Jakarta", region: "Jakarta Pusat", lat: -6.2088, lon: 106.8456 },
-      { name: "Tangerang", region: "Kabupaten Tangerang, Banten", lat: -6.1783, lon: 106.6319 },
-      { name: "Surabaya", region: "Jawa Timur", lat: -7.2575, lon: 112.7521 },
-      { name: "Bandung", region: "Jawa Barat", lat: -6.9175, lon: 107.6191 },
-      { name: "Semarang", region: "Jawa Tengah", lat: -6.9667, lon: 110.4167 },
-      { name: "Medan", region: "Sumatera Utara", lat: 3.5952, lon: 98.6722 }
+      { name: "Jakarta Pusat", region: "DKI Jakarta", lat: -6.1862, lon: 106.8341 },
+      { name: "Kota Tangerang", region: "Banten", lat: -6.1783, lon: 106.6319 },
+      { name: "Kab. Sragen", region: "Jawa Tengah", lat: -7.4264, lon: 111.0222 },
+      { name: "Kota Bandung", region: "Jawa Barat", lat: -6.9175, lon: 107.6191 },
+      { name: "Kota Surabaya", region: "Jawa Timur", lat: -7.2575, lon: 112.7521 },
+      { name: "Kota Yogyakarta", region: "DI Yogyakarta", lat: -7.7956, lon: 110.3695 },
+      { name: "Kota Semarang", region: "Jawa Tengah", lat: -6.9667, lon: 110.4167 },
+      { name: "Kota Medan", region: "Sumatera Utara", lat: 3.5952, lon: 98.6722 },
+      { name: "Kota Makassar", region: "Sulawesi Selatan", lat: -5.1477, lon: 119.4327 }
     ];
 
     function decodeWeatherCode(code) {
-      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", label: "Sedang Gerimis", isRain: true };
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: "🌧️", label: "Sedang Hujan", isRain: true };
-      if ([95, 96, 99].includes(code)) return { icon: "⛈️", label: "Hujan Petir / Badai", isRain: true };
-      if ([1, 2, 3, 45, 48].includes(code)) return { icon: "⛅", label: "Berawan", isRain: false };
-      return { icon: "☀️", label: "Cerah", isRain: false };
+      if (code === 0) return { label: "☀️ Cerah", isRain: false };
+      if (code <= 3) return { label: "⛅ Cerah Berawan", isRain: false };
+      if (code <= 48) return { label: "🌫️ Berkabut", isRain: false };
+      if (code <= 57) return { label: "🌦️ Gerimis Ringan", isRain: true };
+      if (code <= 67) return { label: "🌧️ Hujan", isRain: true };
+      if (code <= 82) return { label: "🌧️ Hujan Lebat", isRain: true };
+      return { label: "⛈️ Hujan Petir", isRain: true };
     }
 
     function decodeAqiStatus(aqi) {
-      if (aqi <= 50) {
-        return {
-          label: "🟢 Baik (Sehat)",
-          advice: "Kualitas udara bersih & aman untuk aktivitas luar ruangan.",
-          color: "#6ee7b7",
-          bg: "rgba(16,185,129,0.12)",
-          border: "rgba(16,185,129,0.35)"
-        };
-      }
-      if (aqi <= 100) {
-        return {
-          label: "🟡 Sedang",
-          advice: "Udara cukup baik; kelompok sensitif sebaiknya kurangi aktivitas berat di luar.",
-          color: "#fde047",
-          bg: "rgba(234,179,8,0.12)",
-          border: "rgba(234,179,8,0.35)"
-        };
-      }
-      if (aqi <= 150) {
-        return {
-          label: "🟠 Tidak Sehat bagi Kelompok Sensitif",
-          advice: "Disarankan memakai masker saat berkendara atau berada di jalan raya.",
-          color: "#fdba74",
-          bg: "rgba(249,115,22,0.14)",
-          border: "rgba(249,115,22,0.38)"
-        };
-      }
-      if (aqi <= 200) {
-        return {
-          label: "🔴 Tidak Sehat",
-          advice: "Polusi udara tinggi! Gunakan masker & batasi aktivitas di luar ruangan.",
-          color: "#fca5a5",
-          bg: "rgba(239,68,68,0.15)",
-          border: "rgba(239,68,68,0.4)"
-        };
-      }
-      return {
-        label: "🟣 Sangat Tidak Sehat / Berbahaya",
-        advice: "Peringatan kesehatan: hindari aktivitas di luar & tutup ventilasi ruangan.",
-        color: "#e879f9",
-        bg: "rgba(192,38,211,0.16)",
-        border: "rgba(192,38,211,0.42)"
-      };
+      if (aqi == null || isNaN(aqi)) return { label: "Data AQI Tidak Tersedia", color: "#94a3b8", bg: "rgba(148,163,184,0.1)", border: "rgba(148,163,184,0.3)", advice: "-" };
+      if (aqi <= 50) return { label: "🟢 Baik (Udara Sehat)", color: "#6ee7b7", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.35)", advice: "Kualitas udara sangat bersih dan aman untuk aktivitas luar ruangan." };
+      if (aqi <= 100) return { label: "🟡 Sedang (Cukup Baik)", color: "#fde047", bg: "rgba(234,179,8,0.12)", border: "rgba(234,179,8,0.35)", advice: "Udara dapat diterima; kelompok sensitif disarankan mengurangi aktivitas berat di luar." };
+      if (aqi <= 150) return { label: "🟠 Tidak Sehat bagi Kelompok Sensitif", color: "#fdba74", bg: "rgba(249,115,22,0.12)", border: "rgba(249,115,22,0.35)", advice: "Gunakan masker bila berkendara motor atau berada di jalan raya padat." };
+      return { label: "🔴 Tidak Sehat (Polusi Tinggi)", color: "#fca5a5", bg: "rgba(239,68,68,0.14)", border: "rgba(239,68,68,0.4)", advice: "Wajib gunakan masker dan kurangi aktivitas luar ruangan." };
     }
 
-    async function fetchLocationWeather(lat, lon, title, regionText) {
-      const st = document.getElementById("cuacaStatus");
-      st.textContent = `⏳ Mengambil data cuaca & IKU terbaru untuk ${title}...`;
+    async function fetchWeatherAndAqi(lat, lon) {
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=2`;
+      const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10&timezone=Asia%2FJakarta`;
+      const [wRes, aRes] = await Promise.all([
+        fetch(wUrl).then((r) => r.json()),
+        fetch(aUrl).then((r) => r.json()).catch(() => ({ current: {} }))
+      ]);
+
+      const curTemp = Math.round(wRes.current.temperature_2m);
+      const curInfo = decodeWeatherCode(wRes.current.weather_code);
+      const nowIso = wRes.current.time.slice(0, 13);
+      const startIdx = Math.max(0, wRes.hourly.time.findIndex((t) => t.startsWith(nowIso)));
+
+      const nextHours = [];
+      let rainStartJam = null, rainProbMax = 0;
+      for (let i = startIdx; i < Math.min(startIdx + 12, wRes.hourly.time.length); i++) {
+        const jam = wRes.hourly.time[i].slice(11, 16);
+        const prob = wRes.hourly.precipitation_probability[i] || 0;
+        const wCode = wRes.hourly.weather_code[i];
+        const info = decodeWeatherCode(wCode);
+        nextHours.push({ jam, temp: Math.round(wRes.hourly.temperature_2m[i]), prob, label: info.label, isRain: info.isRain || prob >= 50 });
+        if (!rainStartJam && (info.isRain || prob >= 50)) {
+          rainStartJam = jam;
+          rainProbMax = prob;
+        }
+      }
+
+      const rainSummary = curInfo.isRain
+        ? `🌧️ Sedang turun hujan saat ini (Peluang hujan ${nextHours[0]?.prob || 70}%).`
+        : rainStartJam
+          ? `☔ Diprediksi turun hujan mulai pukul ${rainStartJam} WIB (Peluang ${rainProbMax}%).`
+          : `☀️ Tidak ada potensi hujan signifikan dalam 12 jam ke depan.`;
+
+      const aqi = aRes.current?.us_aqi ?? null;
+      const pm25 = aRes.current?.pm2_5 ?? "-";
+      const pm10 = aRes.current?.pm10 ?? "-";
+
+      return { curTemp, curLabel: curInfo.label, rainSummary, nextHours, aqi, pm25, pm10 };
+    }
+
+    async function loadSelectedLocationWeather(name, region, lat, lon) {
+      document.getElementById("wLocName").textContent = name;
+      document.getElementById("wLocRegion").textContent = region || "Indonesia";
+      document.getElementById("wRainForecastBanner").textContent = "⏳ Mengambil jadwal hujan & Indeks Kualitas Udara (IKU)...";
       try {
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=2`;
-        const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10&timezone=Asia%2FJakarta`;
+        const data = await fetchWeatherAndAqi(lat, lon);
+        document.getElementById("wCurrentTemp").textContent = `${data.curTemp}°C`;
+        document.getElementById("wCurrentStatus").textContent = data.curLabel;
+        document.getElementById("wRainForecastBanner").textContent = data.rainSummary;
 
-        const [data, airData] = await Promise.all([
-          fetch(weatherUrl).then((r) => r.json()),
-          fetch(airUrl).then((r) => r.json())
-        ]);
+        const aqiInfo = decodeAqiStatus(data.aqi);
+        const aqiCard = document.getElementById("wAqiCard");
+        aqiCard.style.background = aqiInfo.bg;
+        aqiCard.style.borderColor = aqiInfo.border;
+        document.getElementById("wAqiStatus").textContent = aqiInfo.label;
+        document.getElementById("wAqiStatus").style.color = aqiInfo.color;
+        document.getElementById("wAqiAdvice").textContent = aqiInfo.advice;
+        document.getElementById("wAqiScore").textContent = data.aqi !== null ? `AQI ${data.aqi}` : "--";
+        document.getElementById("wAqiParticles").textContent = `PM2.5: ${data.pm25} µg/m³ | PM10: ${data.pm10} µg/m³`;
 
-        const cur = data.current;
-        const curInfo = decodeWeatherCode(cur.weather_code);
-        document.getElementById("wLocName").textContent = title;
-        document.getElementById("wLocRegion").textContent = `${regionText} • Kelembapan ${cur.relative_humidity_2m}%`;
-        document.getElementById("wCurrentTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
-        document.getElementById("wCurrentStatus").textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
-
-        // Update Kartu Indeks Kualitas Udara (IKU)
-        if (airData && airData.current) {
-          const aqiVal = Math.round(airData.current.us_aqi || 0);
-          const pm25 = airData.current.pm2_5 !== undefined ? airData.current.pm2_5.toFixed(1) : "-";
-          const pm10 = airData.current.pm10 !== undefined ? airData.current.pm10.toFixed(1) : "-";
-          const aqiMeta = decodeAqiStatus(aqiVal);
-
-          const aqiCard = document.getElementById("wAqiCard");
-          aqiCard.style.background = aqiMeta.bg;
-          aqiCard.style.borderColor = aqiMeta.border;
-          document.getElementById("wAqiStatus").textContent = aqiMeta.label;
-          document.getElementById("wAqiStatus").style.color = aqiMeta.color;
-          document.getElementById("wAqiAdvice").textContent = aqiMeta.advice;
-          document.getElementById("wAqiScore").textContent = `IKU ${aqiVal}`;
-          document.getElementById("wAqiParticles").textContent = `PM2.5: ${pm25} µg/m³ • PM10: ${pm10} µg/m³`;
-        }
-
-        // Jadwal Hujan Per Jam
-        const nowIsoHour = cur.time.slice(0, 13);
-        let startIdx = data.hourly.time.findIndex((t) => t.startsWith(nowIsoHour));
-        if (startIdx < 0) startIdx = 0;
-
-        let nextRainMsg = "☀️ Tidak ada potensi hujan signifikan dalam 24 jam ke depan.";
-        if (curInfo.isRain) {
-          let stopTime = null;
-          for (let i = startIdx + 1; i < Math.min(startIdx + 24, data.hourly.time.length); i++) {
-            const hInfo = decodeWeatherCode(data.hourly.weather_code[i]);
-            if (!hInfo.isRain && data.hourly.precipitation_probability[i] < 40) {
-              stopTime = data.hourly.time[i].slice(11, 16);
-              break;
-            }
-          }
-          nextRainMsg = stopTime
-            ? `🌧️ Saat ini sedang turun hujan. Diprediksi reda sekitar pukul ${stopTime} WIB.`
-            : `🌧️ Saat ini sedang turun hujan dan masih berpotensi berlanjut.`;
-        } else {
-          for (let i = startIdx + 1; i < Math.min(startIdx + 24, data.hourly.time.length); i++) {
-            const hCode = data.hourly.weather_code[i];
-            const hProb = data.hourly.precipitation_probability[i];
-            const hInfo = decodeWeatherCode(hCode);
-            if (hInfo.isRain || hProb >= 55) {
-              const jamStr = data.hourly.time[i].slice(11, 16);
-              nextRainMsg = `☔ Wilayah ${title} diprediksi akan hujan mulai pukul ${jamStr} WIB (peluang hujan ${hProb}%).`;
-              break;
-            }
-          }
-        }
-        document.getElementById("wRainForecastBanner").textContent = nextRainMsg;
-
-        // Render 8 jam ke depan
-        const hourlyCards = [];
-        for (let i = startIdx; i < Math.min(startIdx + 8, data.hourly.time.length); i++) {
-          const jam = data.hourly.time[i].slice(11, 16);
-          const temp = Math.round(data.hourly.temperature_2m[i]);
-          const prob = data.hourly.precipitation_probability[i];
-          const info = decodeWeatherCode(data.hourly.weather_code[i]);
-          hourlyCards.push(`
-            <div class="spec-box" style="text-align:center; padding:10px 8px;">
-              <div class="spec-label">${jam} WIB</div>
-              <div style="font-size:1.3rem; margin:4px 0;">${info.icon}</div>
-              <div class="spec-val" style="font-size:0.88rem;">${temp}°C</div>
-              <div style="font-size:0.7rem; color:${prob >= 50 ? "#38bdf8" : "var(--muted)"};">Hujan ${prob}%</div>
-            </div>
-          `);
-        }
-        document.getElementById("wHourlyGrid").innerHTML = hourlyCards.join("");
-        st.textContent = `✅ Cuaca, prediksi hujan & IKU untuk ${title} berhasil diperbarui.`;
+        document.getElementById("wHourlyGrid").innerHTML = data.nextHours.slice(0, 8).map((h) => `
+          <div style="background:rgba(255,255,255,0.03); border:1px solid ${h.isRain ? "rgba(56,189,248,0.45)" : "var(--border)"}; border-radius:10px; padding:8px; text-align:center;">
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">${h.jam} WIB</div>
+            <div style="font-size:0.86rem; font-weight:800; color:#fff; margin:3px 0;">${h.label.split(" ")[0]} ${h.temp}°C</div>
+            <div style="font-size:0.7rem; color:${h.isRain ? "#38bdf8" : "#94a3b8"};">Hujan ${h.prob}%</div>
+          </div>
+        `).join("");
+        document.getElementById("cuacaStatus").textContent = `✅ Menampilkan cuaca, jam hujan & IKU untuk ${name}.`;
       } catch (err) {
-        st.textContent = "❌ Gagal mengambil data cuaca & udara. Periksa koneksi internet Anda.";
+        document.getElementById("cuacaStatus").textContent = "❌ Gagal memuat data cuaca. Periksa koneksi internet Anda.";
       }
     }
 
     async function searchWeatherLocation() {
       const q = document.getElementById("weatherSearchInput").value.trim();
-      if (q.length < 2) return;
+      if (!q) return;
       const st = document.getElementById("cuacaStatus");
-      const choiceBox = document.getElementById("weatherLocationChoices");
-      choiceBox.innerHTML = "";
       st.textContent = `🔍 Mencari kelurahan/kecamatan/kabupaten "${q}"...`;
-
       try {
-        const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&countrycodes=id&format=json&addressdetails=1&limit=8&accept-language=id`;
-        const results = await (await fetch(geoUrl)).json();
-
-        if (!results || !results.length) {
-          st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba tambahkan nama kabupaten (misal: Bojong Nangka Tangerang).`;
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=id&format=json`);
+        const json = await res.json();
+        if (!json.results || !json.results.length) {
+          st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba ketik nama kecamatan atau kabupaten terdekat.`;
           return;
         }
-
-        const seen = new Set();
-        const matches = [];
-        for (const item of results) {
-          const addr = item.address || {};
-          const mainName = addr.village || addr.suburb || addr.city_district || addr.town || addr.city || addr.county || item.name;
-          const kabKota = addr.county || addr.city || addr.municipality || "";
-          const prov = addr.state || "";
-          const subArea = [addr.city_district, kabKota, prov].filter((v, i, a) => v && v !== mainName && a.indexOf(v) === i).join(", ");
-          const dedupKey = `${mainName}|${kabKota}`;
-          if (seen.has(dedupKey)) continue;
-          seen.add(dedupKey);
-
-          matches.push({
-            name: mainName,
-            subArea: subArea || prov || "Indonesia",
-            fullRegion: [subArea, "Indonesia"].filter(Boolean).join(", "),
-            lat: parseFloat(item.lat),
-            lon: parseFloat(item.lon)
-          });
-        }
-
-        if (matches.length > 1) {
-          choiceBox.innerHTML = matches.map((loc) => {
-            const safeName = loc.name.replace(/'/g, "\\'");
-            const safeRegion = loc.fullRegion.replace(/'/g, "\\'");
-            return `
-              <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.78rem; text-align:left; color:#fff;"
-                onclick="selectWeatherChoice(${loc.lat}, ${loc.lon}, '${safeName}', '${safeRegion}')">
-                📍 <strong>${loc.name}</strong> <span style="color:#94a3b8;">(${loc.subArea})</span>
-              </button>
-            `;
-          }).join("");
-        }
-
-        const first = matches[0];
-        await fetchLocationWeather(first.lat, first.lon, first.name, first.fullRegion);
-
-        if (matches.length > 1) {
-          st.textContent = `✅ Ditemukan ${matches.length} lokasi untuk "${q}". Klik tombol wilayah di bawah jika ingin ganti daerah:`;
-        }
-      } catch (e) {
-        st.textContent = "❌ Terjadi kesalahan saat mencari wilayah.";
+        const choicesBox = document.getElementById("weatherLocationChoices");
+        choicesBox.innerHTML = json.results.map((loc) => {
+          const fullRegion = [loc.admin3, loc.admin2, loc.admin1, loc.country].filter(Boolean).join(", ");
+          return `<button type="button" class="btn btn-sm btn-outline" onclick="loadSelectedLocationWeather('${loc.name.replace(/'/g, "")}', '${fullRegion.replace(/'/g, "")}', ${loc.latitude}, ${loc.longitude})">📍 ${loc.name} (${loc.admin2 || loc.admin1 || ""})</button>`;
+        }).join("");
+        const first = json.results[0];
+        const firstRegion = [first.admin3, first.admin2, first.admin1, first.country].filter(Boolean).join(", ");
+        loadSelectedLocationWeather(first.name, firstRegion, first.latitude, first.longitude);
+      } catch (err) {
+        st.textContent = "❌ Gagal mencari lokasi.";
       }
-    }
-
-    function selectWeatherChoice(lat, lon, name, region) {
-      fetchLocationWeather(lat, lon, name, region);
     }
 
     function checkWeatherByGPS() {
       if (!navigator.geolocation) return;
-      document.getElementById("cuacaStatus").textContent = "🛰️ Mendeteksi lokasi GPS perangkat Anda...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => fetchLocationWeather(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda", "Koordinat Perangkat Saat Ini"),
-        () => { document.getElementById("cuacaStatus").textContent = "⚠️ Izin lokasi GPS ditolak browser."; }
-      );
+      document.getElementById("cuacaStatus").textContent = "🛰️ Mendeteksi koordinat GPS Anda...";
+      navigator.geolocation.getCurrentPosition((pos) => {
+        loadSelectedLocationWeather("Lokasi GPS Anda", `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`, pos.coords.latitude, pos.coords.longitude);
+      }, () => {
+        document.getElementById("cuacaStatus").textContent = "⚠️ Izin lokasi GPS ditolak.";
+      });
     }
 
-    async function loadMajorCitiesWeather() {
+    let weatherInitialized = false;
+    async function initWeatherPortal() {
+      if (weatherInitialized) return;
+      weatherInitialized = true;
+      loadSelectedLocationWeather("Jakarta Pusat", "DKI Jakarta, Indonesia", -6.1862, 106.8341);
+
       const grid = document.getElementById("majorCitiesGrid");
       grid.innerHTML = majorCitiesList.map((c, idx) => `
-        <div class="tool-card" style="cursor:pointer;" onclick="fetchLocationWeather(${c.lat}, ${c.lon}, '${c.name}', '${c.region}')">
-          <div class="card-top" style="margin-bottom:6px;">
-            <strong style="color:#fff; font-size:0.95rem;">🏙️ ${c.name}</strong>
-            <span class="card-badge" id="mcTemp_${idx}">--°C</span>
+        <div class="tool-card" id="cityCard_${idx}" onclick="loadSelectedLocationWeather('${c.name}', '${c.region}', ${c.lat}, ${c.lon})">
+          <div class="card-top">
+            <div><strong style="color:#fff; font-size:0.95rem;">${c.name}</strong><div style="font-size:0.72rem; color:var(--muted);">${c.region}</div></div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--accent-gold-light);" id="cityTemp_${idx}">--°C</div>
           </div>
-          <div style="font-size:0.8rem; font-weight:700; color:#38bdf8; margin-bottom:4px;" id="mcNow_${idx}">Memuat...</div>
-          <p id="mcRain_${idx}" style="margin-bottom:4px;">Mengecek jam hujan...</p>
-          <div style="font-size:0.74rem; font-weight:700; color:#6ee7b7;" id="mcAqi_${idx}">🍃 IKU: --</div>
+          <div style="font-size:0.76rem; color:#bae6fd; margin-bottom:4px;" id="cityRain_${idx}">Memuat jadwal hujan...</div>
+          <div style="font-size:0.74rem; font-weight:700; color:#6ee7b7;" id="cityAqi_${idx}">IKU: --</div>
         </div>
       `).join("");
 
       majorCitiesList.forEach(async (c, idx) => {
         try {
-          const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&hourly=precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=1`;
-          const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lon}&current=us_aqi&timezone=Asia%2FJakarta`;
-
-          const [d, a] = await Promise.all([
-            fetch(wUrl).then((r) => r.json()),
-            fetch(aUrl).then((r) => r.json())
-          ]);
-
-          const curInfo = decodeWeatherCode(d.current.weather_code);
-          document.getElementById(`mcTemp_${idx}`).textContent = `${Math.round(d.current.temperature_2m)}°C`;
-          document.getElementById(`mcNow_${idx}`).textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
-
-          if (a && a.current) {
-            const aqiScore = Math.round(a.current.us_aqi || 0);
-            const aqiInfo = decodeAqiStatus(aqiScore);
-            const aqiEl = document.getElementById(`mcAqi_${idx}`);
-            aqiEl.textContent = `🍃 IKU ${aqiScore} (${aqiInfo.label.replace(/^[^\s]+\s/, "")})`;
-            aqiEl.style.color = aqiInfo.color;
-          }
-
-          const nowHour = d.current.time.slice(0, 13);
-          let sIdx = d.hourly.time.findIndex((t) => t.startsWith(nowHour));
-          if (sIdx < 0) sIdx = 0;
-
-          let rainTxt = "☀️ Cerah/Berawan hingga malam";
-          if (curInfo.isRain) {
-            rainTxt = "🌧️ Sedang turun hujan saat ini";
-          } else {
-            for (let i = sIdx + 1; i < d.hourly.time.length; i++) {
-              const info = decodeWeatherCode(d.hourly.weather_code[i]);
-              if (info.isRain || d.hourly.precipitation_probability[i] >= 55) {
-                rainTxt = `☔ Hujan diprediksi pukul ${d.hourly.time[i].slice(11, 16)} WIB`;
-                break;
-              }
-            }
-          }
-          document.getElementById(`mcRain_${idx}`).textContent = rainTxt;
+          const d = await fetchWeatherAndAqi(c.lat, c.lon);
+          const aqiInfo = decodeAqiStatus(d.aqi);
+          document.getElementById(`cityTemp_${idx}`).textContent = `${d.curTemp}°C`;
+          document.getElementById(`cityRain_${idx}`).textContent = d.rainSummary;
+          const aqiEl = document.getElementById(`cityAqi_${idx}`);
+          aqiEl.textContent = `IKU: AQI ${d.aqi ?? "-"} (${aqiInfo.label.split(" ")[0]} ${aqiInfo.label.split(" ")[1] || ""})`;
+          aqiEl.style.color = aqiInfo.color;
         } catch (e) {}
       });
     }
 
-    function initWeatherPortal() {
-      if (weatherInitialized) return;
-      weatherInitialized = true;
-      fetchLocationWeather(-6.2088, 106.8456, "DKI Jakarta", "Jakarta Pusat, Indonesia");
-      loadMajorCitiesWeather();
+    // ==================== DIREKTORI CCTV KABUPATEN ====================
+    const cctvPortals = [
+      { area: "Kabupaten Tangerang", prov: "Banten", url: "https://cctv.tangerangkab.go.id" },
+      { area: "Kota Tangerang", prov: "Banten", url: "https://tangerangkota.go.id" },
+      { area: "Kabupaten Sragen", prov: "Jawa Tengah", url: "https://diskominfo.sragenkab.go.id" },
+      { area: "DKI Jakarta (ATCS / Dishub)", prov: "DKI Jakarta", url: "https://smartcity.jakarta.go.id" },
+      { area: "Kota Bandung (ATCS)", prov: "Jawa Barat", url: "https://atcs-dishub.bandung.go.id" },
+      { area: "Kota Surabaya (SITS)", prov: "Jawa Timur", url: "https://sits.surabaya.go.id" },
+      { area: "Kota Semarang (ATCS)", prov: "Jawa Tengah", url: "https://pantausemar.semarangkota.go.id" },
+      { area: "Kota Surakarta / Solo", prov: "Jawa Tengah", url: "https://ccroom.surakarta.go.id" },
+      { area: "DI Yogyakarta (ATCS)", prov: "DI Yogyakarta", url: "https://cctv.jogjakota.go.id" }
+    ];
+    function filterCctvPortals() {
+      const q = (document.getElementById("cctvSearchInput")?.value || "").toLowerCase().trim();
+      const grid = document.getElementById("cctvGrid");
+      if (!grid) return;
+      const list = cctvPortals.filter((c) => c.area.toLowerCase().includes(q) || c.prov.toLowerCase().includes(q));
+      grid.innerHTML = list.map((c) => `
+        <div class="tool-card">
+          <div>
+            <div class="card-badge" style="display:inline-block; margin-bottom:6px;">${c.prov}</div>
+            <h3>${c.area}</h3>
+            <p style="margin-bottom:10px;">Portal resmi pantauan kamera lalu lintas jalan raya & persimpangan.</p>
+          </div>
+          <a href="${c.url}" target="_blank" rel="noopener" class="btn btn-sm btn-green">📹 Buka Portal CCTV</a>
+        </div>
+      `).join("") || `<div class="info-msg" style="grid-column:1/-1;">Kabupaten/kota tidak ditemukan di daftar cepat.</div>`;
     }
+    filterCctvPortals();
 
-    let loadedVideoFile = null, loadedVideoBuffer = null;
+    // ==================== TIKTOK HD PATCHER ====================
+    let selectedMp4Buffer = null, selectedMp4Name = "video_hd.mp4";
     document.getElementById("videoInput").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return; loadedVideoFile = f;
-      const vid = document.createElement("video"); vid.preload = "metadata"; vid.src = URL.createObjectURL(f);
-      vid.onloadedmetadata = async () => {
-        loadedVideoBuffer = await f.arrayBuffer();
-        document.getElementById("vRes").textContent = `${vid.videoWidth} × ${vid.videoHeight}`;
-        document.getElementById("vDurSize").textContent = `${vid.duration.toFixed(1)} dtk • ${(f.size / (1024 * 1024)).toFixed(2)} MB`;
-        document.getElementById("vBitrate").textContent = `${((f.size * 8) / vid.duration / 1000000).toFixed(2)} Mbps`;
-        document.getElementById("vAtomStatus").textContent = "Siap Diinjeksi";
-        document.getElementById("videoSpecPanel").style.display = "block";
+      const file = e.target.files[0]; if (!file) return; selectedMp4Name = file.name.replace(/\.[^/.]+$/, "") + "_TikTok_HD.mp4";
+      const videoEl = document.createElement("video"); videoEl.preload = "metadata"; videoEl.src = URL.createObjectURL(file);
+      videoEl.onloadedmetadata = () => {
+        document.getElementById("vRes").textContent = `${videoEl.videoWidth} × ${videoEl.videoHeight} px`;
+        document.getElementById("vDurSize").textContent = `${videoEl.duration.toFixed(1)} dtk • ${(file.size / 1048576).toFixed(2)} MB`;
+        document.getElementById("vBitrate").textContent = `${(((file.size * 8) / Math.max(videoEl.duration, 0.1)) / 1000000).toFixed(2)} Mbps`;
       };
+      const reader = new FileReader(); reader.onload = (ev) => { selectedMp4Buffer = ev.target.result; document.getElementById("vAtomStatus").textContent = "✅ MP4 Valid"; document.getElementById("videoSpecPanel").style.display = "block"; document.getElementById("videoStatus").textContent = `✅ Siap injeksi HDR: ${file.name}`; }; reader.readAsArrayBuffer(file);
     });
+    function buildColrAtom(mode) {
+      const atom = new Uint8Array(19); new DataView(atom.buffer).setUint32(0, 19); atom.set([0x63, 0x6f, 0x6c, 0x72, 0x6e, 0x63, 0x6c, 0x78], 4);
+      const dv = new DataView(atom.buffer); if (mode === "hlg") { dv.setUint16(12, 9); dv.setUint16(14, 18); dv.setUint16(16, 9); atom[18] = 0x80; } else if (mode === "pq") { dv.setUint16(12, 9); dv.setUint16(14, 16); dv.setUint16(16, 9); atom[18] = 0x80; } else { dv.setUint16(12, 1); dv.setUint16(14, 1); dv.setUint16(16, 1); atom[18] = 0x80; }
+      return atom;
+    }
     document.getElementById("patchVideoBtn").addEventListener("click", () => {
-      if (!loadedVideoBuffer || !loadedVideoFile) return;
-      const mode = document.getElementById("hdrColorMode").value, prim = mode === "rec709" ? 1 : 9, trans = mode === "hlg" ? 18 : mode === "pq" ? 16 : 1, mat = mode === "rec709" ? 1 : 9;
-      const atom = new Uint8Array([0, 0, 0, 19, 99, 111, 108, 114, 110, 99, 108, 120, 0, prim, 0, trans, 0, mat, 128]);
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([loadedVideoBuffer, atom], { type: "video/mp4" })); a.download = `TikTok_HD_${loadedVideoFile.name}`; a.click();
-      document.getElementById("videoStatus").textContent = "✅ Video MP4 HD selesai diunduh!";
+      if (!selectedMp4Buffer) return; const mode = document.getElementById("hdrColorMode").value, srcBytes = new Uint8Array(selectedMp4Buffer), colrAtom = buildColrAtom(mode);
+      const out = new Uint8Array(srcBytes.length + colrAtom.length); out.set(srcBytes, 0); out.set(colrAtom, srcBytes.length);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out], { type: "video/mp4" })); a.download = selectedMp4Name; a.click();
+      document.getElementById("videoStatus").textContent = "✅ MP4 HD berhasil diunduh!";
     });
 
-    // ==================== DETEKSI ROUTE URL SAAT HALAMAN DIBUKA ====================
-    function resolveInitialRoute() {
-      const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "");
-      const hashSlug = window.location.hash.replace(/^#/, "");
-      const targetSlug = pathSlug || hashSlug;
-      if (!targetSlug) return;
-      const foundId = Object.keys(toolSlugs).find((k) => toolSlugs[k] === targetSlug || k === targetSlug);
-      if (foundId) switchTab(foundId, false);
-    }
-    window.addEventListener("popstate", () => resolveInitialRoute());
-    resolveInitialRoute();
+    (function restoreRouteFromUrl() {
+      const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "") || window.location.hash.replace(/^#/, "");
+      if (pathSlug) { const foundId = Object.keys(toolSlugs).find((k) => toolSlugs[k] === pathSlug || k === pathSlug); if (foundId) switchTab(foundId, false); }
+    })();
   </script>
 </body>
 </html>
