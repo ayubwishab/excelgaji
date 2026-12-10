@@ -1512,20 +1512,20 @@ Ongkos Kirim | 20000</textarea></div>
       </div>
     </section>
 
-    <!-- ==================== INFO CUACA & PREDIKSI JAM HUJAN (KECAMATAN / KOTA) ==================== -->
+    <!-- ==================== INFO CUACA, PREDIKSI HUJAN & IKU (INDEKS KUALITAS UDARA) ==================== -->
     <section id="tab-cuaca" class="tab-pane">
       <div class="panel">
-        <h2>🌦️ Cek Cuaca Saat Ini & Prediksi Jam Hujan (Kecamatan / Kabupaten)</h2>
+        <h2>🌦️ Cek Cuaca, Prediksi Jam Hujan & Kualitas Udara (IKU)</h2>
         <div class="search-row" style="margin-top:0;">
-          <input type="text" id="weatherSearchInput" class="form-control" placeholder="Ketik Kecamatan / Kabupaten / Kota (misal: Cibodas, Sragen, Bandung)..." onkeyup="if(event.key==='Enter') searchWeatherLocation()" />
-          <button type="button" class="btn" onclick="searchWeatherLocation()">🔍 Cek Cuaca</button>
+          <input type="text" id="weatherSearchInput" class="form-control" placeholder="Ketik Kelurahan / Kecamatan / Kabupaten (misal: Bojong Nangka, Cibodas, Sragen)..." onkeyup="if(event.key==='Enter') searchWeatherLocation()" />
+          <button type="button" class="btn" onclick="searchWeatherLocation()">🔍 Cek Cuaca & IKU</button>
           <button type="button" class="btn btn-green" onclick="checkWeatherByGPS()">🛰️ GPS Saya</button>
         </div>
 
-        <div class="status-text" id="cuacaStatus">Menampilkan kondisi cuaca real-time & jam prediksi hujan hari ini.</div>
+        <div class="status-text" id="cuacaStatus">Menampilkan cuaca real-time, jadwal hujan & Indeks Kualitas Udara (IKU).</div>
         <div id="weatherLocationChoices" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
 
-        <!-- KARTU HASIL PENCARIAN KECAMATAN / KABUPATEN -->
+        <!-- KARTU HASIL CUACA & IKU WILAYAH TERPILIH -->
         <div id="weatherMainCard" style="background:var(--bg-input); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -1538,8 +1538,22 @@ Ongkos Kirim | 20000</textarea></div>
             </div>
           </div>
 
+          <!-- BANNER JADWAL HUJAN -->
           <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28); font-size:0.9rem; font-weight:700; color:#bae6fd;" id="wRainForecastBanner">
             ⏳ Mengecek jadwal hujan per jam hari ini...
+          </div>
+
+          <!-- KARTU INDEKS KUALITAS UDARA (IKU / AQI) -->
+          <div id="wAqiCard" style="margin-top:10px; padding:12px 14px; border-radius:12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">🍃 INDEKS KUALITAS UDARA (IKU / US AQI)</div>
+              <div style="font-size:0.95rem; font-weight:800; color:#6ee7b7;" id="wAqiStatus">Memuat status udara...</div>
+              <div style="font-size:0.75rem; color:#cbd5e1; margin-top:2px;" id="wAqiAdvice">Menganalisis polutan PM2.5 & PM10...</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.45rem; font-weight:800; color:#fff;" id="wAqiScore">--</div>
+              <div style="font-size:0.72rem; color:var(--muted);" id="wAqiParticles">PM2.5: -- | PM10: --</div>
+            </div>
           </div>
 
           <!-- TIMELINE PER JAM (8 JAM KE DEPAN) -->
@@ -1547,7 +1561,7 @@ Ongkos Kirim | 20000</textarea></div>
         </div>
 
         <!-- PANTAUAN KOTA-KOTA BESAR INDONESIA -->
-        <h3 style="margin:20px 0 10px; font-size:0.96rem; color:var(--accent-gold-light);">🏙️ Pantauan Cuaca & Jam Hujan Kota-Kota Besar Indonesia</h3>
+        <h3 style="margin:20px 0 10px; font-size:0.96rem; color:var(--accent-gold-light);">🏙️ Pantauan Cuaca, Jam Hujan & IKU Kota-Kota Besar Indonesia</h3>
         <div id="majorCitiesGrid" class="tools-grid" style="margin-bottom:0;"></div>
       </div>
     </section>
@@ -2723,14 +2737,15 @@ Ongkos Kirim | 20000</textarea></div>
     function downloadPasFoto() { const a = document.createElement("a"); a.download = `PasFoto_${document.getElementById("pasSizeSelect").value}.jpg`; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
     renderPasFoto();
 
+    // ==================== PORTAL CUACA, PREDIKSI HUJAN & IKU (NOMINATIM + OPEN-METEO) ====================
     let weatherInitialized = false;
     const majorCitiesList = [
       { name: "DKI Jakarta", region: "Jakarta Pusat", lat: -6.2088, lon: 106.8456 },
+      { name: "Tangerang", region: "Kabupaten Tangerang, Banten", lat: -6.1783, lon: 106.6319 },
       { name: "Surabaya", region: "Jawa Timur", lat: -7.2575, lon: 112.7521 },
       { name: "Bandung", region: "Jawa Barat", lat: -6.9175, lon: 107.6191 },
       { name: "Semarang", region: "Jawa Tengah", lat: -6.9667, lon: 110.4167 },
-      { name: "Medan", region: "Sumatera Utara", lat: 3.5952, lon: 98.6722 },
-      { name: "Makassar", region: "Sulawesi Selatan", lat: -5.1477, lon: 119.4327 }
+      { name: "Medan", region: "Sumatera Utara", lat: 3.5952, lon: 98.6722 }
     ];
 
     function decodeWeatherCode(code) {
@@ -2741,12 +2756,63 @@ Ongkos Kirim | 20000</textarea></div>
       return { icon: "☀️", label: "Cerah", isRain: false };
     }
 
+    function decodeAqiStatus(aqi) {
+      if (aqi <= 50) {
+        return {
+          label: "🟢 Baik (Sehat)",
+          advice: "Kualitas udara bersih & aman untuk aktivitas luar ruangan.",
+          color: "#6ee7b7",
+          bg: "rgba(16,185,129,0.12)",
+          border: "rgba(16,185,129,0.35)"
+        };
+      }
+      if (aqi <= 100) {
+        return {
+          label: "🟡 Sedang",
+          advice: "Udara cukup baik; kelompok sensitif sebaiknya kurangi aktivitas berat di luar.",
+          color: "#fde047",
+          bg: "rgba(234,179,8,0.12)",
+          border: "rgba(234,179,8,0.35)"
+        };
+      }
+      if (aqi <= 150) {
+        return {
+          label: "🟠 Tidak Sehat bagi Kelompok Sensitif",
+          advice: "Disarankan memakai masker saat berkendara atau berada di jalan raya.",
+          color: "#fdba74",
+          bg: "rgba(249,115,22,0.14)",
+          border: "rgba(249,115,22,0.38)"
+        };
+      }
+      if (aqi <= 200) {
+        return {
+          label: "🔴 Tidak Sehat",
+          advice: "Polusi udara tinggi! Gunakan masker & batasi aktivitas di luar ruangan.",
+          color: "#fca5a5",
+          bg: "rgba(239,68,68,0.15)",
+          border: "rgba(239,68,68,0.4)"
+        };
+      }
+      return {
+        label: "🟣 Sangat Tidak Sehat / Berbahaya",
+        advice: "Peringatan kesehatan: hindari aktivitas di luar & tutup ventilasi ruangan.",
+        color: "#e879f9",
+        bg: "rgba(192,38,211,0.16)",
+        border: "rgba(192,38,211,0.42)"
+      };
+    }
+
     async function fetchLocationWeather(lat, lon, title, regionText) {
       const st = document.getElementById("cuacaStatus");
-      st.textContent = `⏳ Mengambil data cuaca terbaru untuk ${title}...`;
+      st.textContent = `⏳ Mengambil data cuaca & IKU terbaru untuk ${title}...`;
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=2`;
-        const data = await (await fetch(url)).json();
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=2`;
+        const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10&timezone=Asia%2FJakarta`;
+
+        const [data, airData] = await Promise.all([
+          fetch(weatherUrl).then((r) => r.json()),
+          fetch(airUrl).then((r) => r.json())
+        ]);
 
         const cur = data.current;
         const curInfo = decodeWeatherCode(cur.weather_code);
@@ -2755,6 +2821,24 @@ Ongkos Kirim | 20000</textarea></div>
         document.getElementById("wCurrentTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
         document.getElementById("wCurrentStatus").textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
 
+        // Update Kartu Indeks Kualitas Udara (IKU)
+        if (airData && airData.current) {
+          const aqiVal = Math.round(airData.current.us_aqi || 0);
+          const pm25 = airData.current.pm2_5 !== undefined ? airData.current.pm2_5.toFixed(1) : "-";
+          const pm10 = airData.current.pm10 !== undefined ? airData.current.pm10.toFixed(1) : "-";
+          const aqiMeta = decodeAqiStatus(aqiVal);
+
+          const aqiCard = document.getElementById("wAqiCard");
+          aqiCard.style.background = aqiMeta.bg;
+          aqiCard.style.borderColor = aqiMeta.border;
+          document.getElementById("wAqiStatus").textContent = aqiMeta.label;
+          document.getElementById("wAqiStatus").style.color = aqiMeta.color;
+          document.getElementById("wAqiAdvice").textContent = aqiMeta.advice;
+          document.getElementById("wAqiScore").textContent = `IKU ${aqiVal}`;
+          document.getElementById("wAqiParticles").textContent = `PM2.5: ${pm25} µg/m³ • PM10: ${pm10} µg/m³`;
+        }
+
+        // Jadwal Hujan Per Jam
         const nowIsoHour = cur.time.slice(0, 13);
         let startIdx = data.hourly.time.findIndex((t) => t.startsWith(nowIsoHour));
         if (startIdx < 0) startIdx = 0;
@@ -2786,6 +2870,7 @@ Ongkos Kirim | 20000</textarea></div>
         }
         document.getElementById("wRainForecastBanner").textContent = nextRainMsg;
 
+        // Render 8 jam ke depan
         const hourlyCards = [];
         for (let i = startIdx; i < Math.min(startIdx + 8, data.hourly.time.length); i++) {
           const jam = data.hourly.time[i].slice(11, 16);
@@ -2802,9 +2887,9 @@ Ongkos Kirim | 20000</textarea></div>
           `);
         }
         document.getElementById("wHourlyGrid").innerHTML = hourlyCards.join("");
-        st.textContent = `✅ Data cuaca & prediksi jam hujan untuk ${title} berhasil diperbarui.`;
+        st.textContent = `✅ Cuaca, prediksi hujan & IKU untuk ${title} berhasil diperbarui.`;
       } catch (err) {
-        st.textContent = "❌ Gagal mengambil data cuaca. Periksa koneksi internet Anda.";
+        st.textContent = "❌ Gagal mengambil data cuaca & udara. Periksa koneksi internet Anda.";
       }
     }
 
@@ -2814,41 +2899,56 @@ Ongkos Kirim | 20000</textarea></div>
       const st = document.getElementById("cuacaStatus");
       const choiceBox = document.getElementById("weatherLocationChoices");
       choiceBox.innerHTML = "";
-      st.textContent = `🔍 Mencari koordinat kecamatan/kabupaten "${q}"...`;
+      st.textContent = `🔍 Mencari kelurahan/kecamatan/kabupaten "${q}"...`;
 
       try {
-        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=id&format=json`;
-        const geoData = await (await fetch(geoUrl)).json();
+        const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&countrycodes=id&format=json&addressdetails=1&limit=8&accept-language=id`;
+        const results = await (await fetch(geoUrl)).json();
 
-        if (!geoData.results || !geoData.results.length) {
-          st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba ketik nama kabupaten/kota terdekat.`;
+        if (!results || !results.length) {
+          st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba tambahkan nama kabupaten (misal: Bojong Nangka Tangerang).`;
           return;
         }
 
-        const idResults = geoData.results.filter((r) => r.country_code === "ID");
-        const matches = idResults.length ? idResults : geoData.results;
+        const seen = new Set();
+        const matches = [];
+        for (const item of results) {
+          const addr = item.address || {};
+          const mainName = addr.village || addr.suburb || addr.city_district || addr.town || addr.city || addr.county || item.name;
+          const kabKota = addr.county || addr.city || addr.municipality || "";
+          const prov = addr.state || "";
+          const subArea = [addr.city_district, kabKota, prov].filter((v, i, a) => v && v !== mainName && a.indexOf(v) === i).join(", ");
+          const dedupKey = `${mainName}|${kabKota}`;
+          if (seen.has(dedupKey)) continue;
+          seen.add(dedupKey);
+
+          matches.push({
+            name: mainName,
+            subArea: subArea || prov || "Indonesia",
+            fullRegion: [subArea, "Indonesia"].filter(Boolean).join(", "),
+            lat: parseFloat(item.lat),
+            lon: parseFloat(item.lon)
+          });
+        }
 
         if (matches.length > 1) {
           choiceBox.innerHTML = matches.map((loc) => {
-            const subArea = [loc.admin2, loc.admin1].filter(Boolean).join(", ");
-            const fullRegion = [loc.admin2, loc.admin1, loc.country].filter(Boolean).join(", ");
             const safeName = loc.name.replace(/'/g, "\\'");
-            const safeRegion = fullRegion.replace(/'/g, "\\'");
+            const safeRegion = loc.fullRegion.replace(/'/g, "\\'");
             return `
-              <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.78rem; text-align:left;"
-                onclick="selectWeatherChoice(${loc.latitude}, ${loc.longitude}, '${safeName}', '${safeRegion}')">
-                📍 <strong>${loc.name}</strong> <span style="color:var(--muted);">(${subArea || loc.country})</span>
+              <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.78rem; text-align:left; color:#fff;"
+                onclick="selectWeatherChoice(${loc.lat}, ${loc.lon}, '${safeName}', '${safeRegion}')">
+                📍 <strong>${loc.name}</strong> <span style="color:#94a3b8;">(${loc.subArea})</span>
               </button>
             `;
           }).join("");
         }
 
         const first = matches[0];
-        const firstRegion = [first.admin2, first.admin1, first.country].filter(Boolean).join(", ");
-        await fetchLocationWeather(first.latitude, first.longitude, first.name, firstRegion);
+        await fetchLocationWeather(first.lat, first.lon, first.name, first.fullRegion);
 
         if (matches.length > 1) {
-          st.textContent = `✅ Ditemukan ${matches.length} wilayah bernama "${q}". Klik tombol wilayah di bawah jika bukan daerah yang dimaksud:`;
+          st.textContent = `✅ Ditemukan ${matches.length} lokasi untuk "${q}". Klik tombol wilayah di bawah jika ingin ganti daerah:`;
         }
       } catch (e) {
         st.textContent = "❌ Terjadi kesalahan saat mencari wilayah.";
@@ -2877,17 +2977,32 @@ Ongkos Kirim | 20000</textarea></div>
             <span class="card-badge" id="mcTemp_${idx}">--°C</span>
           </div>
           <div style="font-size:0.8rem; font-weight:700; color:#38bdf8; margin-bottom:4px;" id="mcNow_${idx}">Memuat...</div>
-          <p id="mcRain_${idx}">Mengecek jam hujan...</p>
+          <p id="mcRain_${idx}" style="margin-bottom:4px;">Mengecek jam hujan...</p>
+          <div style="font-size:0.74rem; font-weight:700; color:#6ee7b7;" id="mcAqi_${idx}">🍃 IKU: --</div>
         </div>
       `).join("");
 
       majorCitiesList.forEach(async (c, idx) => {
         try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&hourly=precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=1`;
-          const d = await (await fetch(url)).json();
+          const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&hourly=precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=1`;
+          const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lon}&current=us_aqi&timezone=Asia%2FJakarta`;
+
+          const [d, a] = await Promise.all([
+            fetch(wUrl).then((r) => r.json()),
+            fetch(aUrl).then((r) => r.json())
+          ]);
+
           const curInfo = decodeWeatherCode(d.current.weather_code);
           document.getElementById(`mcTemp_${idx}`).textContent = `${Math.round(d.current.temperature_2m)}°C`;
           document.getElementById(`mcNow_${idx}`).textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
+
+          if (a && a.current) {
+            const aqiScore = Math.round(a.current.us_aqi || 0);
+            const aqiInfo = decodeAqiStatus(aqiScore);
+            const aqiEl = document.getElementById(`mcAqi_${idx}`);
+            aqiEl.textContent = `🍃 IKU ${aqiScore} (${aqiInfo.label.replace(/^[^\s]+\s/, "")})`;
+            aqiEl.style.color = aqiInfo.color;
+          }
 
           const nowHour = d.current.time.slice(0, 13);
           let sIdx = d.hourly.time.findIndex((t) => t.startsWith(nowHour));
