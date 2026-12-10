@@ -1523,6 +1523,7 @@ Ongkos Kirim | 20000</textarea></div>
         </div>
 
         <div class="status-text" id="cuacaStatus">Menampilkan kondisi cuaca real-time & jam prediksi hujan hari ini.</div>
+        <div id="weatherLocationChoices" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
 
         <!-- KARTU HASIL PENCARIAN KECAMATAN / KABUPATEN -->
         <div id="weatherMainCard" style="background:var(--bg-input); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:14px;">
@@ -2811,20 +2812,51 @@ Ongkos Kirim | 20000</textarea></div>
       const q = document.getElementById("weatherSearchInput").value.trim();
       if (q.length < 2) return;
       const st = document.getElementById("cuacaStatus");
+      const choiceBox = document.getElementById("weatherLocationChoices");
+      choiceBox.innerHTML = "";
       st.textContent = `🔍 Mencari koordinat kecamatan/kabupaten "${q}"...`;
+
       try {
-        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=id&format=json`;
+        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=id&format=json`;
         const geoData = await (await fetch(geoUrl)).json();
+
         if (!geoData.results || !geoData.results.length) {
           st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba ketik nama kabupaten/kota terdekat.`;
           return;
         }
-        const loc = geoData.results.find((r) => r.country_code === "ID") || geoData.results[0];
-        const regionLabel = [loc.admin2, loc.admin1, loc.country].filter(Boolean).join(", ");
-        await fetchLocationWeather(loc.latitude, loc.longitude, loc.name, regionLabel);
+
+        const idResults = geoData.results.filter((r) => r.country_code === "ID");
+        const matches = idResults.length ? idResults : geoData.results;
+
+        if (matches.length > 1) {
+          choiceBox.innerHTML = matches.map((loc) => {
+            const subArea = [loc.admin2, loc.admin1].filter(Boolean).join(", ");
+            const fullRegion = [loc.admin2, loc.admin1, loc.country].filter(Boolean).join(", ");
+            const safeName = loc.name.replace(/'/g, "\\'");
+            const safeRegion = fullRegion.replace(/'/g, "\\'");
+            return `
+              <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.78rem; text-align:left;"
+                onclick="selectWeatherChoice(${loc.latitude}, ${loc.longitude}, '${safeName}', '${safeRegion}')">
+                📍 <strong>${loc.name}</strong> <span style="color:var(--muted);">(${subArea || loc.country})</span>
+              </button>
+            `;
+          }).join("");
+        }
+
+        const first = matches[0];
+        const firstRegion = [first.admin2, first.admin1, first.country].filter(Boolean).join(", ");
+        await fetchLocationWeather(first.latitude, first.longitude, first.name, firstRegion);
+
+        if (matches.length > 1) {
+          st.textContent = `✅ Ditemukan ${matches.length} wilayah bernama "${q}". Klik tombol wilayah di bawah jika bukan daerah yang dimaksud:`;
+        }
       } catch (e) {
         st.textContent = "❌ Terjadi kesalahan saat mencari wilayah.";
       }
+    }
+
+    function selectWeatherChoice(lat, lon, name, region) {
+      fetchLocationWeather(lat, lon, name, region);
     }
 
     function checkWeatherByGPS() {
