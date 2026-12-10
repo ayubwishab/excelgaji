@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>AR Super Tools — Portal 31 Utilitas Lengkap: CPNS, Guru, HR & UMKM | AR Developer</title>
+  <title>AR Super Tools — Portal 38 Utilitas Lengkap: Mahasiswa, CPNS, Guru, HR & UMKM | AR Developer</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,7 +108,7 @@
     .hero-meta { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
     .hero-meta strong { color: #fff; }
     .typewriter-box {
-      max-width: 540px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px;
+      max-width: 560px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px;
       background: rgba(7, 11, 20, 0.75); border: 1px solid var(--border);
       font-size: 0.82rem; font-weight: 600; color: var(--accent-blue); min-height: 36px;
     }
@@ -132,6 +132,8 @@
     }
     .cat-chip:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
     .cat-chip.active { background: rgba(245, 158, 11, 0.18); border-color: var(--accent-gold); color: var(--accent-gold-light); }
+    .cat-chip.mhs-highlight { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .cat-chip.mhs-highlight.active { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
     .cat-chip.cpns-highlight { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .cat-chip.cpns-highlight.active { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fff; }
 
@@ -216,7 +218,7 @@
     .form-control:disabled { opacity: 0.55; cursor: not-allowed; }
     textarea.form-control {
       font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.84rem;
-      resize: vertical; min-height: 200px; line-height: 1.6; white-space: pre-wrap;
+      resize: vertical; min-height: 180px; line-height: 1.6; white-space: pre-wrap;
     }
     .search-row { display: flex; gap: 10px; margin-top: 14px; }
 
@@ -247,6 +249,25 @@
     table.ar-table th { background: rgba(245, 158, 11, 0.15); color: var(--accent-gold-light); padding: 10px 12px; font-weight: 700; }
     table.ar-table td { padding: 9px 12px; border-top: 1px solid var(--border); color: #e2e8f0; }
     table.ar-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+    /* Flashcard Widget */
+    .flashcard-box {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 32px 22px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 14px 0;
+    }
+    .flashcard-box:hover { border-color: var(--accent-gold); transform: scale(1.01); }
+    .flashcard-box.flipped { background: linear-gradient(145deg, #064e3b, #0f172a); border-color: #10b981; }
 
     /* Specific Widgets */
     .card-wrapper { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 18px; }
@@ -295,7 +316,7 @@
     .cat-num-btn.answered { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
     .cat-num-btn.current { border-color: var(--accent-gold); color: var(--accent-gold-light); box-shadow: 0 0 0 2px rgba(245,158,11,0.3); }
 
-    /* Checklist CPNS */
+    /* Checklist */
     .chk-row {
       display: flex; align-items: center; gap: 10px; padding: 11px 14px;
       background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer;
@@ -334,7 +355,6 @@
       background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; background-color: #f8fafc;
     }
 
-    /* Exam Cards Grid */
     .exam-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     @media (max-width: 600px) { .exam-cards-grid { grid-template-columns: 1fr; } }
     .exam-card-box {
@@ -345,7 +365,7 @@
     .marquee-box { overflow: hidden; padding: 11px 16px; border-radius: 14px; margin-bottom: 16px; border: 1px solid rgba(245, 158, 11, 0.22); }
     .marquee-text {
       display: inline-block; white-space: nowrap; font-size: 0.78rem; font-weight: 600;
-      color: var(--accent-gold-light); animation: marqueeAnim 28s linear infinite;
+      color: var(--accent-gold-light); animation: marqueeAnim 30s linear infinite;
     }
     @keyframes marqueeAnim { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
     .quote-card { text-align: center; padding: 20px 18px; margin-bottom: 20px; }
@@ -361,12 +381,12 @@
     <div class="glass-panel modal-box">
       <p class="modal-tag">• AR DEVELOPER PORTAL •</p>
       <h2 class="modal-title">Selamat Datang</h2>
-      <p class="modal-sub">31 Utilitas Lengkap: CPNS SSCASN, Guru, HR, Pelajar & UMKM</p>
+      <p class="modal-sub">38 Utilitas Lengkap: Mahasiswa (Sem 1–8), CPNS, Guru, HR & UMKM</p>
       <div class="modal-quote">
-        “Satu portal ringan untuk membantu persiapan CPNS, administrasi Guru & HR, belajar siswa/mahasiswa, hingga UMKM — gratis dan aman di browser.”
+        “Satu portal lengkap dari semester 1 hingga wisuda skripsi, persiapan CPNS SSCASN, administrasi Guru & HR, hingga UMKM — 100% gratis dan aman di browser.”
         <span>— AR Developer</span>
       </div>
-      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 31 TOOLS</button>
+      <button class="btn" style="width: 100%;" onclick="closeWelcomeModal()">⚡ MULAI GUNAKAN 38 TOOLS</button>
     </div>
   </div>
 
@@ -394,7 +414,7 @@
   <div class="container">
     <!-- HERO HEADER -->
     <header class="glass-panel hero-header">
-      <div class="hero-badge">⚡ 31 Utilitas Lengkap • CPNS, Guru, HR & UMKM</div>
+      <div class="hero-badge">⚡ 38 Utilitas Lengkap • Mahasiswa (Sem 1–8), CPNS, Guru & HR</div>
       <h1>AR Super Tools</h1>
       <p class="hero-meta">Portal Utilitas Untuk Semua Kalangan (<span id="yr"></span>) • <strong>AR Developer</strong></p>
       <div class="typewriter-box"><span id="typewriterText"></span></div>
@@ -409,26 +429,208 @@
     <section class="filter-bar">
       <div class="filter-top">
         <div class="cat-chips">
-          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (31)</button>
+          <button type="button" class="cat-chip active" onclick="setCategory('all', this)">Semua (38)</button>
+          <button type="button" class="cat-chip mhs-highlight" onclick="setCategory('mahasiswa', this)">🎓 Mahasiswa Sem 1–8 (11)</button>
           <button type="button" class="cat-chip cpns-highlight" onclick="setCategory('cpns', this)">🏛️ CPNS & ASN (5)</button>
+          <button type="button" class="cat-chip" onclick="setCategory('guru', this)">👩‍🏫 Guru & Sekolah (4)</button>
           <button type="button" class="cat-chip" onclick="setCategory('kerja', this)">💼 HR & Pekerja (11)</button>
-          <button type="button" class="cat-chip" onclick="setCategory('edukasi', this)">🎓 Guru & Pelajar (8)</button>
-          <button type="button" class="cat-chip" onclick="setCategory('anak', this)">🧸 Anak & Keluarga (2)</button>
+          <button type="button" class="cat-chip" onclick="setCategory('anak', this)">🧸 Anak (2)</button>
           <button type="button" class="cat-chip" onclick="setCategory('umkm', this)">🏪 UMKM & Umum (5)</button>
           <button type="button" class="cat-chip" onclick="setCategory('fav', this)">★ Favorit (<span id="favCount">0</span>)</button>
         </div>
       </div>
       <div class="search-input-wrap">
         <span>🔍</span>
-        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 31 alat (Katrol Nilai, Acak Soal, PKWT/Paklaring, Absensi Excel, Slip Massal, CAT SKD, SSCASN)..." oninput="renderMenuCards()" />
+        <input type="text" id="toolSearchInput" class="hub-search-input" placeholder="Cari dari 38 alat (Sitasi APA/IEEE, IPS/IPK Cum Laude, Flashcard UTS, SPSS Statistik, Skripsi Bab 1-5, Timeline Wisuda)..." oninput="renderMenuCards()" />
       </div>
     </section>
 
-    <!-- GRID KARTU 31 MENU -->
+    <!-- GRID KARTU 38 MENU -->
     <nav class="tools-grid" id="toolsGrid"></nav>
 
-    <!-- ==================== 1. PRESET DOKUMEN SSCASN ==================== -->
-    <section id="tab-sscasn-doc" class="tab-pane active">
+    <!-- ==================== MAHASISWA 1: GENERATOR SITASI & DAFTAR PUSTAKA ==================== -->
+    <section id="tab-mhs-sitasi" class="tab-pane active">
+      <div class="panel">
+        <h2>📚 Generator Sitasi & Daftar Pustaka Otomatis (APA 7th, IEEE & Chicago)</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Gaya Sitasi</label>
+            <select id="citStyle" class="form-control" onchange="generateCitation()">
+              <option value="apa">APA 7th Edition (Umum / Kesehatan / Sosial)</option>
+              <option value="ieee">IEEE (Teknik / Komputer / Sistem Informasi)</option>
+              <option value="chicago">Chicago Manual of Style</option>
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Jenis Sumber Referensi</label>
+            <select id="citSourceType" class="form-control" onchange="generateCitation()">
+              <option value="jurnal">Jurnal Ilmiah / Artikel Penelitian</option>
+              <option value="buku">Buku Teks / Monograf</option>
+              <option value="web">Website / Portal Resmi / Kemenkes</option>
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Tahun Terbit</label><input type="text" id="citYear" class="form-control" value="2025" oninput="generateCitation()" /></div>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="input-group" style="margin-bottom:0;"><label>Nama Penulis (Nama Belakang, Depan)</label><input type="text" id="citAuthor" class="form-control" value="Rahmandani, Ayub" oninput="generateCitation()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Judul Buku / Artikel / Halaman</label><input type="text" id="citTitle" class="form-control" value="Sistem Informasi Administrasi Pelayanan Kesehatan Digital" oninput="generateCitation()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Nama Jurnal / Penerbit / Website</label><input type="text" id="citPub" class="form-control" value="Jurnal Manajemen Kesehatan Indonesia, Vol. 13(2)" oninput="generateCitation()" /></div>
+        </div>
+        <div class="input-group" style="margin-top:12px;"><label>URL / DOI (Opsional)</label><input type="text" id="citUrl" class="form-control" value="https://doi.org/10.14710/jmki.2025.13.2" oninput="generateCitation()" /></div>
+        <div class="spec-grid">
+          <div class="spec-box"><div class="spec-label">Kutipan Dalam Teks (In-Text Citation)</div><div class="spec-val" id="citInTextOut" style="color:#38bdf8;">(Rahmandani, 2025)</div></div>
+          <div class="spec-box"><div class="spec-label">Aksi Cepat</div><button type="button" class="btn btn-sm btn-green" style="margin-top:4px;" onclick="addCitationToBib()">➕ Tambahkan ke Daftar Pustaka</button></div>
+        </div>
+        <div class="input-group">
+          <label>Kumpulan Daftar Pustaka Siap Salin ke Makalah / Skripsi</label>
+          <textarea id="citBibList" class="form-control" style="min-height:130px;"></textarea>
+        </div>
+        <div class="action-grid">
+          <button type="button" class="btn" onclick="navigator.clipboard.writeText(document.getElementById('citBibList').value); document.getElementById('citStatus').textContent='✅ Daftar Pustaka berhasil disalin!';">📋 Salin Semua Daftar Pustaka</button>
+          <button type="button" class="btn btn-danger" onclick="document.getElementById('citBibList').value='';">🗑️ Bersihkan Daftar</button>
+        </div>
+        <div class="status-text" id="citStatus"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 2: KALKULATOR IPS, IPK & TARGET CUM LAUDE ==================== -->
+    <section id="tab-mhs-ipk" class="tab-pane">
+      <div class="panel">
+        <h2>🎓 Kalkulator IPS Semester, IPK Kumulatif & Simulasi Target Cum Laude</h2>
+        <div class="input-group">
+          <label>Daftar Mata Kuliah Semester Ini (Format: Nama Matkul | SKS | Nilai Huruf A/AB/B/BC/C/D/E)</label>
+          <textarea id="ipkCoursesInput" class="form-control" style="min-height:145px;" oninput="calcStudentGpa()">Pengantar Administrasi Kesehatan | 3 | A
+Dasar Ilmu Kesehatan Masyarakat | 3 | AB
+Bahasa Indonesia Akademik | 2 | A
+Pengantar Akuntansi | 3 | B
+Aplikasi Komputer & Sistem Informasi | 3 | A</textarea>
+        </div>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;"><label>Total SKS Lulus Sebelumnya</label><input type="number" id="prevSksInput" class="form-control" value="20" min="0" oninput="calcStudentGpa()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>IPK Sebelumnya</label><input type="number" id="prevIpkInput" class="form-control" value="3.55" step="0.01" max="4" min="0" oninput="calcStudentGpa()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Simulasi SKS + Target IP Depan</label><div style="display:flex; gap:6px;"><input type="number" id="simNextSks" class="form-control" value="22" placeholder="SKS" oninput="calcStudentGpa()" /><input type="number" id="simNextIp" class="form-control" value="3.85" step="0.05" max="4" placeholder="IP" oninput="calcStudentGpa()" /></div></div>
+        </div>
+        <div class="spec-grid" style="grid-template-columns: repeat(4, 1fr); margin-top:14px;">
+          <div class="spec-box"><div class="spec-label">SKS Semester Ini</div><div class="spec-val" id="resSemSks">0 SKS</div></div>
+          <div class="spec-box"><div class="spec-label">IPS Semester Ini</div><div class="spec-val" style="color:#38bdf8;" id="resSemIps">0.00</div></div>
+          <div class="spec-box"><div class="spec-label">IPK Kumulatif Sekarang</div><div class="spec-val" style="color:#34d399;" id="resTotalIpk">0.00</div></div>
+          <div class="spec-box"><div class="spec-label">Proyeksi IPK Semester Depan</div><div class="spec-val" style="color:#fcd34d;" id="resProjIpk">0.00</div></div>
+        </div>
+        <div class="status-text" id="ipkPredikatStatus"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 3: FLASHCARD HAFALAN & KUIS UTS/UAS ==================== -->
+    <section id="tab-mhs-flashcard" class="tab-pane">
+      <div class="panel">
+        <h2>🃏 Pembuat Kartu Flashcard Hafalan & Kuis Mandiri (Active Recall UTS/UAS)</h2>
+        <div class="input-group">
+          <label>Tempel Rangkuman Materi Kuliah (Format: Pertanyaan / Istilah | Jawaban per baris)</label>
+          <textarea id="flashRawInput" class="form-control" style="min-height:115px;" oninput="loadFlashcards()">Apa 4 fungsi utama manajemen menurut George R. Terry (POAC)? | Planning, Organizing, Actuating, Controlling
+Apa kepanjangan dari SKN dalam kebijakan kesehatan Indonesia? | Sistem Kesehatan Nasional
+Apa perbedaan efisiensi dan efektivitas dalam administrasi? | Efisiensi = tepat cara/hemat sumber daya; Efektivitas = tepat sasaran/tujuan tercapai
+Apa rumus dasar persamaan akuntansi? | Aset (Harta) = Liabilitas (Utang) + Ekuitas (Modal)</textarea>
+        </div>
+        <div id="flashcardDisplay" class="flashcard-box" onclick="flipFlashcard()">
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent-blue); margin-bottom:8px;" id="flashSideLabel">PERTANYAAN (Klik kartu untuk balik jawaban)</div>
+          <div style="font-size:1.12rem; font-weight:700; line-height:1.5; color:#fff;" id="flashMainText"></div>
+        </div>
+        <div class="grid-3">
+          <button type="button" class="btn btn-dark" onclick="navFlashcard(-1)">⬅️ Sebelumnya</button>
+          <button type="button" class="btn" onclick="shuffleFlashcards()">🔀 Acak Kartu</button>
+          <button type="button" class="btn btn-green" onclick="navFlashcard(1)">Berikutnya ➡️</button>
+        </div>
+        <div class="status-text" id="flashCounterText" style="text-align:center;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 4: STATISTIK DESKRIPTIF (PENGGANTI SPSS RINGAN) ==================== -->
+    <section id="tab-mhs-stat" class="tab-pane">
+      <div class="panel">
+        <h2>📊 Kalkulator Statistik Deskriptif Kuesioner & Praktikum (Pengganti SPSS)</h2>
+        <div class="input-group">
+          <label>Tempel Deretan Angka Data Penelitian / Kuesioner (Pisahkan dengan spasi, koma, atau baris baru)</label>
+          <textarea id="statDataInput" class="form-control" style="min-height:110px;" oninput="calcDescriptiveStats()">78, 82, 85, 90, 76, 88, 82, 95, 70, 84, 82, 79, 91, 86, 80</textarea>
+        </div>
+        <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="spec-box"><div class="spec-label">Jumlah Sampel (N)</div><div class="spec-val" id="stN">0</div></div>
+          <div class="spec-box"><div class="spec-label">Rata-rata (Mean)</div><div class="spec-val" style="color:#38bdf8;" id="stMean">0</div></div>
+          <div class="spec-box"><div class="spec-label">Nilai Tengah (Median)</div><div class="spec-val" id="stMedian">0</div></div>
+          <div class="spec-box"><div class="spec-label">Nilai Sering Muncul (Modus)</div><div class="spec-val" id="stModus">0</div></div>
+          <div class="spec-box"><div class="spec-label">Standar Deviasi (SD)</div><div class="spec-val" style="color:#fcd34d;" id="stSd">0</div></div>
+          <div class="spec-box"><div class="spec-label">Min / Max / Varians</div><div class="spec-val" id="stMinMax">0 / 0</div></div>
+        </div>
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="exportStatsExcel()">📥 Unduh Tabel Hasil Statistik (.XLSX)</button>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 5: CV ATS MAGANG & SURAT IZIN KULIAH ==================== -->
+    <section id="tab-mhs-magang" class="tab-pane">
+      <div class="panel">
+        <h2>📝 Generator CV ATS-Friendly Magang MBKM & Surat Izin Kuliah</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Pilih Jenis Dokumen Kampus</label>
+            <select id="mhsDocSelect" class="form-control" onchange="renderStudentDoc()">
+              <option value="cv">Ringkasan CV ATS-Friendly (Magang / Beasiswa)</option>
+              <option value="izin">Surat Izin Tidak Masuk Kuliah / Dispensasi Kerja</option>
+              <option value="magang">Surat Permohonan Magang / Observasi Kampus</option>
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Nama Mahasiswa & NIM</label><input type="text" id="mhsNameNim" class="form-control" placeholder="Ayub Rahmandani / NIM 20260101" oninput="renderStudentDoc()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Program Studi & Universitas</label><input type="text" id="mhsProdiUni" class="form-control" placeholder="S1 Administrasi Kesehatan - SIBERMU" oninput="renderStudentDoc()" /></div>
+        </div>
+        <div class="action-grid" style="margin-top:12px;">
+          <div class="input-group" style="margin-bottom:0;"><label>Tujuan (Dosen / Perusahaan Magang)</label><input type="text" id="mhsTarget" class="form-control" placeholder="Dosen Pengampu / HRD Rumah Sakit" oninput="renderStudentDoc()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Keterangan / Keahlian Utama</label><input type="text" id="mhsDetail" class="form-control" placeholder="Administrasi Kesehatan, Microsoft Excel, Otomasi Data" oninput="renderStudentDoc()" /></div>
+        </div>
+        <div class="input-group" style="margin-top:12px;"><textarea id="mhsDocOutput" class="form-control" style="min-height:210px;"></textarea></div>
+        <button type="button" class="btn" style="width:100%;" onclick="navigator.clipboard.writeText(document.getElementById('mhsDocOutput').value); document.getElementById('mhsDocStatus').textContent='✅ Draf dokumen mahasiswa disalin!';">📋 Salin Teks Dokumen</button>
+        <div class="status-text" id="mhsDocStatus"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 6: CHECKER SKRIPSI & KERANGKA BAB 1-5 ==================== -->
+    <section id="tab-mhs-skripsi" class="tab-pane">
+      <div class="panel">
+        <h2>📑 Generator Kerangka Skripsi Bab 1–5 & Checker Kata Tidak Baku</h2>
+        <div class="input-group">
+          <label>Masukkan Judul Rencana Skripsi / Karya Ilmiah</label>
+          <input type="text" id="skripsiTitleInput" class="form-control" value="Analisis Efektivitas Sistem Informasi Administrasi Digital terhadap Kecepatan Pelayanan Pasien Rawat Jalan" oninput="generateThesisOutline()" />
+        </div>
+        <div class="input-group">
+          <label>Kerangka Otomatis Bab 1 – Bab 5 (Siap Salin ke Word)</label>
+          <textarea id="skripsiOutlineOut" class="form-control" style="min-height:185px;"></textarea>
+        </div>
+        <div class="input-group">
+          <label>Cek Kata Tidak Baku & Typo Akademik (Tempel paragraf bab skripsi Anda di bawah)</label>
+          <textarea id="skripsiCheckInput" class="form-control" style="min-height:105px;" placeholder="Tempel paragraf di sini untuk mendeteksi kata tidak baku seperti: dimana, yg, dgn, di karenakan, analisa, praktek, resiko..." oninput="checkThesisGrammar()"></textarea>
+        </div>
+        <div class="status-text" id="skripsiGrammarResult">Tempel paragraf di atas untuk mengecek kesesuaian ejaan baku KBBI.</div>
+      </div>
+    </section>
+
+    <!-- ==================== MAHASISWA 7: TIMELINE MUNDUR SIDANG SKRIPSI ==================== -->
+    <section id="tab-mhs-timeline" class="tab-pane">
+      <div class="panel">
+        <h2>🗓️ Kalkulator Timeline Mundur Sidang Skripsi & Estimasi Biaya</h2>
+        <div class="grid-3">
+          <div class="input-group" style="margin-bottom:0;"><label>Target Tanggal Sidang / Wisuda</label><input type="date" id="targetSidangDate" class="form-control" onchange="calcThesisTimeline()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Estimasi Biaya Print, Jilid & Cetak</label><input type="number" id="costPrintInput" class="form-control" value="350000" oninput="calcThesisTimeline()" /></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Estimasi Biaya Wisuda & Administrasi</label><input type="number" id="costWisudaInput" class="form-control" value="1500000" oninput="calcThesisTimeline()" /></div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="ar-table">
+            <thead><tr><th>Tahapan Penyusunan Skripsi</th><th>Target Deadline Mundur</th><th>Fokus Target</th></tr></thead>
+            <tbody id="thesisTimelineTbody"></tbody>
+          </table>
+        </div>
+        <div class="status-text" id="thesisCostSummary"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CPNS 1: PRESET DOKUMEN SSCASN ==================== -->
+    <section id="tab-sscasn-doc" class="tab-pane">
       <div class="panel">
         <h2>🏛️ Preset Dokumen SSCASN Otomatis (1-Klik Sesuai Aturan BKN)</h2>
         <div class="input-group">
@@ -462,7 +664,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. SIMULATOR CAT SKD CPNS ==================== -->
+    <!-- ==================== CPNS 2: SIMULATOR CAT SKD ==================== -->
     <section id="tab-cat-skd" class="tab-pane">
       <div class="panel">
         <h2>🖥️ Simulator CAT SKD CPNS (TWK • TIU • TKP + Passing Grade BKN)</h2>
@@ -487,7 +689,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. TES KORAN / KRAEPELIN ==================== -->
+    <!-- ==================== CPNS 3: TES KORAN / KRAEPELIN ==================== -->
     <section id="tab-kraepelin" class="tab-pane">
       <div class="panel" style="text-align:center;">
         <h2>🔢 Tes Koran / Pauli / Kraepelin Digital (Psikotes SKB)</h2>
@@ -506,7 +708,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. SURAT LAMARAN & PERNYATAAN 5 POIN CPNS ==================== -->
+    <!-- ==================== CPNS 4: SURAT LAMARAN & PERNYATAAN 5 POIN ==================== -->
     <section id="tab-cpns-surat" class="tab-pane">
       <div class="panel">
         <h2>📜 Generator Surat Lamaran & Surat Pernyataan 5 Poin CPNS</h2>
@@ -532,7 +734,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. CHECKLIST SSCASN & SKOR SKD+SKB ==================== -->
+    <!-- ==================== CPNS 5: CHECKLIST SSCASN & SKOR SKD+SKB ==================== -->
     <section id="tab-cpns-skor" class="tab-pane">
       <div class="panel">
         <h2>⚖️ Kalkulator Nilai Akhir (SKD 40% + SKB 60%) & Checklist SSCASN</h2>
@@ -551,7 +753,7 @@
       </div>
     </section>
 
-    <!-- ==================== BARU GURU 1: ANALISIS NILAI & KATROL RAPOR ==================== -->
+    <!-- ==================== GURU 1: ANALISIS NILAI & KATROL RAPOR ==================== -->
     <section id="tab-guru-nilai" class="tab-pane">
       <div class="panel">
         <h2>📈 Analisis Nilai Ulangan & Katrol Nilai Rapor (Ekspor Excel)</h2>
@@ -584,7 +786,7 @@ Eko Prasetyo | 79</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU GURU 2: ACAK SOAL & KUNCI JAWABAN PAKET A & B ==================== -->
+    <!-- ==================== GURU 2: ACAK SOAL & KUNCI JAWABAN PAKET A & B ==================== -->
     <section id="tab-guru-soal" class="tab-pane">
       <div class="panel">
         <h2>🔀 Generator Soal & Kunci Jawaban Acak (Anti-Contek Paket A & B)</h2>
@@ -610,19 +812,13 @@ D. Kepala Banteng</textarea>
         </div>
         <button type="button" class="btn" style="width:100%;" onclick="generateShuffledExam()">🎲 Acak Soal & Pilihan Jadi Paket A & Paket B</button>
         <div class="action-grid">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Naskah Soal PAKET A + Kunci</label>
-            <textarea id="soalPaketAOut" class="form-control" style="min-height:200px;" readonly></textarea>
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Naskah Soal PAKET B + Kunci</label>
-            <textarea id="soalPaketBOut" class="form-control" style="min-height:200px;" readonly></textarea>
-          </div>
+          <div class="input-group" style="margin-bottom:0;"><label>Naskah Soal PAKET A + Kunci</label><textarea id="soalPaketAOut" class="form-control" style="min-height:200px;" readonly></textarea></div>
+          <div class="input-group" style="margin-bottom:0;"><label>Naskah Soal PAKET B + Kunci</label><textarea id="soalPaketBOut" class="form-control" style="min-height:200px;" readonly></textarea></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BARU GURU 3: RUBRIK & DESKRIPSI RAPOR / P5 ==================== -->
+    <!-- ==================== GURU 3: RUBRIK & DESKRIPSI RAPOR / P5 ==================== -->
     <section id="tab-guru-rapor" class="tab-pane">
       <div class="panel">
         <h2>📋 Generator Deskripsi Capaian Rapor & Proyek P5 Otomatis</h2>
@@ -646,7 +842,7 @@ D. Kepala Banteng</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU GURU 4: KARTU PESERTA UJIAN & DENAH KURSI ==================== -->
+    <!-- ==================== GURU 4: KARTU PESERTA UJIAN & DENAH KURSI ==================== -->
     <section id="tab-guru-kartu" class="tab-pane">
       <div class="panel">
         <h2>🪪 Pembuat Kartu Peserta Ujian & Denah Tempat Duduk Acak</h2>
@@ -669,7 +865,7 @@ Dewi Anggraini | 0081234504</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU HR 1: REKAP ABSENSI & KETERLAMBATAN EXCEL ==================== -->
+    <!-- ==================== HR 1: REKAP ABSENSI & KETERLAMBATAN EXCEL ==================== -->
     <section id="tab-hr-absen" class="tab-pane">
       <div class="panel">
         <h2>⏱️ Rekap Absensi & Keterlambatan Karyawan (Log Fingerprint / Excel)</h2>
@@ -694,7 +890,7 @@ Dewi Anggraini | 0081234504</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU HR 2: KALKULATOR PESANGON, PKWT & PRORATA GAJI ==================== -->
+    <!-- ==================== HR 2: KALKULATOR PESANGON, PKWT & PRORATA GAJI ==================== -->
     <section id="tab-hr-pesangon" class="tab-pane">
       <div class="panel">
         <h2>💼 Kalkulator Kompensasi PKWT, Pesangon UPMK & Prorata Gaji</h2>
@@ -717,7 +913,7 @@ Dewi Anggraini | 0081234504</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU HR 3: GENERATOR SURAT PKWT, SP & PAKLARING ==================== -->
+    <!-- ==================== HR 3: GENERATOR SURAT PKWT, SP & PAKLARING ==================== -->
     <section id="tab-hr-surat" class="tab-pane">
       <div class="panel">
         <h2>📄 Generator Surat Kontrak (PKWT), Surat Peringatan (SP) & Paklaring</h2>
@@ -743,7 +939,7 @@ Dewi Anggraini | 0081234504</textarea>
       </div>
     </section>
 
-    <!-- ==================== BARU HR 4: SLIP GAJI MASSAL PDF (BATCH) ==================== -->
+    <!-- ==================== HR 4: SLIP GAJI MASSAL PDF (BATCH) ==================== -->
     <section id="tab-hr-batch" class="tab-pane">
       <div class="panel">
         <h2>🗂️ Generator Slip Gaji Massal PDF (Cetak Semua Karyawan Sekaligus)</h2>
@@ -982,7 +1178,7 @@ Dewi Anggraini | 0081234504</textarea>
         <div class="action-grid" style="margin-top:0; align-items:start;">
           <div>
             <div class="input-group">
-              <label>Daftar Nama Peserta / Siswa (1 nama per baris)</label>
+              <label>Daftar Nama Peserta / Mahasiswa (1 nama per baris)</label>
               <textarea id="memberListInput" class="form-control" style="min-height: 170px;" oninput="drawSpinWheel()">Andi
 Budi
 Citra
@@ -1016,7 +1212,7 @@ Hendra</textarea>
           <div class="spec-box"><div class="spec-label">Karakter</div><div class="spec-val" id="statChars">0</div></div>
           <div class="spec-box"><div class="spec-label">Paragraf / Baris</div><div class="spec-val" id="statLines">0</div></div>
         </div>
-        <div class="input-group"><textarea id="textToolInput" class="form-control" style="min-height: 170px;" placeholder="Tempel teks hasil copy-paste dari PDF di sini..." oninput="updateTextStats()"></textarea></div>
+        <div class="input-group"><textarea id="textToolInput" class="form-control" style="min-height: 170px;" placeholder="Tempel teks hasil copy-paste dari PDF / jurnal di sini..." oninput="updateTextStats()"></textarea></div>
         <div class="grid-3">
           <button type="button" class="btn btn-dark" onclick="transformText('clean')">🧹 Rapikan Spasi PDF</button>
           <button type="button" class="btn btn-dark" onclick="transformText('upper')">🔠 UPPERCASE</button>
@@ -1258,7 +1454,7 @@ Ongkos Kirim | 20000</textarea></div>
     <!-- RUNNING TEXT -->
     <div class="glass-panel marquee-box">
       <div class="marquee-text">
-        ⚡ AR Super Tools (31 Utilitas Lengkap) • Paket CPNS SSCASN, Administrasi Guru (Katrol Nilai, Acak Soal, Rapor P5, Kartu Ujian) & Administrasi HR (Absensi Excel, PKWT/Pesangon, Paklaring/SP, Slip Massal PDF) • By AR Developer.
+        ⚡ AR Super Tools (38 Utilitas Lengkap) • Paket Mahasiswa Semester 1–8 (Sitasi APA/IEEE, Kalkulator IPS/IPK Cum Laude, Flashcard UTS, Statistik SPSS, CV Magang, Kerangka Skripsi Bab 1–5 & Timeline Sidang), CPNS SSCASN, Guru, HR & UMKM • By AR Developer.
       </div>
     </div>
 
@@ -1276,28 +1472,41 @@ Ongkos Kirim | 20000</textarea></div>
     document.getElementById("yr").textContent = currentYear;
     document.getElementById("yrFooter").textContent = currentYear;
 
-    // ==================== DATA 31 MENU LENGKAP ====================
+    // ==================== DATA 38 MENU LENGKAP ====================
     const menuItems = [
+      // 7 FITUR BARU MAHASISWA (SEMESTER 1 - 8)
+      { id: "mhs-sitasi", title: "Sitasi & Daftar Pustaka", icon: "📚", badge: "Sem 1–8 / Baru", cat: "mahasiswa", isNew: true, desc: "Generator kutipan & daftar pustaka otomatis gaya APA 7th, IEEE & Chicago." },
+      { id: "mhs-ipk", title: "Kalkulator IPS & IPK", icon: "🎓", badge: "Sem 1–8 / Baru", cat: "mahasiswa", isNew: true, desc: "Hitung IPS semester, IPK kumulatif & simulasi target predikat Cum Laude." },
+      { id: "mhs-flashcard", title: "Flashcard Hafalan UTS", icon: "🃏", badge: "Sem 1–6 / Baru", cat: "mahasiswa", isNew: true, desc: "Ubah rangkuman materi kuliah menjadi kartu bolak-balik (Active Recall)." },
+      { id: "mhs-stat", title: "Statistik Deskriptif", icon: "📊", badge: "Sem 4–8 / Baru", cat: "mahasiswa", isNew: true, desc: "Pengganti SPSS ringan: Mean, Median, Modus, SD, Varians & ekspor Excel." },
+      { id: "mhs-magang", title: "CV Magang & Izin Kuliah", icon: "📝", badge: "Sem 5–7 / Baru", cat: "mahasiswa", isNew: true, desc: "Generator CV ATS-Friendly Magang MBKM & surat izin/dispensasi kuliah." },
+      { id: "mhs-skripsi", title: "Kerangka & Checker Skripsi", icon: "📑", badge: "Sem Akhir / Baru", cat: "mahasiswa", isNew: true, desc: "Buat kerangka Bab 1–5 otomatis dari judul & deteksi kata tidak baku KBBI." },
+      { id: "mhs-timeline", title: "Timeline Sidang & Biaya", icon: "🗓️", badge: "Sem Akhir / Baru", cat: "mahasiswa", isNew: true, desc: "Hitung jadwal mundur dari target tanggal wisuda serta estimasi biaya cetak." },
+
+      // 4 FITUR PENDUKUNG MAHASISWA EKSISTING
+      { id: "ocr", title: "Foto ke Teks (OCR)", icon: "📷", badge: "Kuliah / Modul", cat: "mahasiswa", desc: "Ubah foto catatan papan tulis atau buku cetak menjadi teks yang bisa disalin." },
+      { id: "teks", title: "Hitung Kata & Spasi", icon: "🧹", badge: "Makalah / Jurnal", cat: "mahasiswa", desc: "Hitung jumlah kata/karakter, rapikan spasi copy-paste PDF & format huruf." },
+      { id: "kelompok", title: "Kelompok & Spin", icon: "🎡", badge: "Presentasi", cat: "mahasiswa", desc: "Pembagi kelompok tugas kuliah acak & pemutar roda nama (Spin Wheel)." },
+      { id: "pomodoro", title: "Timer Pomodoro", icon: "⏱️", badge: "Fokus Belajar", cat: "mahasiswa", desc: "Timer belajar 25 menit + suara hujan / white noise untuk konsentrasi penuh." },
+
       // 5 FITUR CPNS & ASN
-      { id: "sscasn-doc", title: "Preset Dokumen SSCASN", icon: "🏛️", badge: "CPNS / BKN", cat: "cpns", isCpns: true, desc: "1-klik ubah Swafoto, Pas Foto Merah 4x6, KTP & Ijazah sesuai batas KB portal SSCASN." },
-      { id: "cat-skd", title: "Simulator CAT SKD", icon: "🖥️", badge: "TWK•TIU•TKP", cat: "cpns", isCpns: true, desc: "Simulasi ujian CAT SKD CPNS berwaktu dengan skor Passing Grade BKN & pembahasan." },
+      { id: "sscasn-doc", title: "Preset Dokumen SSCASN", icon: "🏛️", badge: "CPNS / BKN", cat: "cpns", isCpns: true, desc: "1-klik ubah Swafoto, Pas Foto Merah 4x6, KTP & Ijazah sesuai batas KB SSCASN." },
+      { id: "cat-skd", title: "Simulator CAT SKD", icon: "🖥️", badge: "TWK•TIU•TKP", cat: "cpns", isCpns: true, desc: "Simulasi ujian CAT SKD CPNS berwaktu dengan skor Passing Grade BKN." },
       { id: "kraepelin", title: "Tes Koran / Kraepelin", icon: "🔢", badge: "Psikotes SKB", cat: "cpns", isCpns: true, desc: "Latihan tes kecepatan & ketelitian hitung angka berderet (Pauli/Kraepelin)." },
       { id: "cpns-surat", title: "Surat 5 Poin & Lamaran", icon: "📜", badge: "CPNS Resmi", cat: "cpns", isCpns: true, desc: "Generator Surat Pernyataan 5 Poin BKN & Surat Lamaran CPNS siap e-Meterai." },
       { id: "cpns-skor", title: "Skor SKD+SKB & Checklist", icon: "⚖️", badge: "SSCASN", cat: "cpns", isCpns: true, desc: "Hitung nilai akhir integrasi SKD 40% + SKB 60% & checklist berkas wajib CPNS." },
 
-      // 4 FITUR BARU ADMINISTRASI GURU
-      { id: "guru-nilai", title: "Katrol Nilai & Analisis KKM", icon: "📈", badge: "Guru / Baru", cat: "edukasi", isNew: true, desc: "Hitung rata-rata, ketuntasan KKM, konversi rentang nilai rapor & ekspor Excel." },
-      { id: "guru-soal", title: "Acak Soal Paket A & B", icon: "🔀", badge: "Guru / Baru", cat: "edukasi", isNew: true, desc: "Acak urutan soal & opsi A–E anti-contek menjadi Paket A & B beserta kunci jawaban." },
-      { id: "guru-rapor", title: "Narasi Rapor & Proyek P5", icon: "📋", badge: "Guru / Baru", cat: "edukasi", isNew: true, desc: "Ubah skor 1–4 menjadi deskripsi capaian e-Rapor / Dapodik & dimensi P5 otomatis." },
-      { id: "guru-kartu", title: "Kartu Ujian & Kursi Acak", icon: "🪪", badge: "Guru / Baru", cat: "edukasi", isNew: true, desc: "Cetak kartu peserta ujian ber-QR Code dengan pengacakan nomor kursi otomatis." },
+      // 4 FITUR GURU & SEKOLAH
+      { id: "guru-nilai", title: "Katrol Nilai & Analisis KKM", icon: "📈", badge: "Guru / Sekolah", cat: "guru", desc: "Hitung rata-rata, ketuntasan KKM, konversi rentang nilai rapor & ekspor Excel." },
+      { id: "guru-soal", title: "Acak Soal Paket A & B", icon: "🔀", badge: "Guru / Ujian", cat: "guru", desc: "Acak urutan soal & opsi A–E anti-contek menjadi Paket A & B beserta kunci." },
+      { id: "guru-rapor", title: "Narasi Rapor & Proyek P5", icon: "📋", badge: "e-Rapor", cat: "guru", desc: "Ubah skor 1–4 menjadi deskripsi capaian e-Rapor / Dapodik & dimensi P5." },
+      { id: "guru-kartu", title: "Kartu Ujian & Kursi Acak", icon: "🪪", badge: "Panitia Ujian", cat: "guru", desc: "Cetak kartu peserta ujian ber-QR Code dengan pengacakan nomor kursi otomatis." },
 
-      // 4 FITUR BARU ADMINISTRASI HR
-      { id: "hr-absen", title: "Rekap Absensi Fingerprint", icon: "⏱️", badge: "HR / Baru", cat: "kerja", isNew: true, desc: "Hitung hari hadir & akumulasi menit keterlambatan dari file Excel absensi." },
-      { id: "hr-pesangon", title: "Kompensasi PKWT & Pesangon", icon: "💼", badge: "HR / Baru", cat: "kerja", isNew: true, desc: "Kalkulator kompensasi habis kontrak PKWT, pesangon UPMK & gaji prorata." },
-      { id: "hr-surat", title: "Surat PKWT, SP & Paklaring", icon: "📄", badge: "HR / Baru", cat: "kerja", isNew: true, desc: "Generator draf resmi Kontrak PKWT, Surat Peringatan (SP-1) & Paklaring kerja." },
-      { id: "hr-batch", title: "Slip Gaji Massal PDF", icon: "🗂️", badge: "HR / Baru", cat: "kerja", isNew: true, desc: "Cetak seluruh baris karyawan dari Excel menjadi 1 PDF slip gaji massal." },
-
-      // PEKERJA, ADMIN & HR EKSISTING
+      // 11 FITUR HR & PEKERJA
+      { id: "hr-absen", title: "Rekap Absensi Fingerprint", icon: "⏱️", badge: "HR / Pabrik", cat: "kerja", desc: "Hitung hari hadir & akumulasi menit keterlambatan dari file Excel absensi." },
+      { id: "hr-pesangon", title: "Kompensasi PKWT & Pesangon", icon: "💼", badge: "HR / Karyawan", cat: "kerja", desc: "Kalkulator kompensasi habis kontrak PKWT, pesangon UPMK & gaji prorata." },
+      { id: "hr-surat", title: "Surat PKWT, SP & Paklaring", icon: "📄", badge: "HR / Admin", cat: "kerja", desc: "Generator draf resmi Kontrak PKWT, Surat Peringatan (SP-1) & Paklaring kerja." },
+      { id: "hr-batch", title: "Slip Gaji Massal PDF", icon: "🗂️", badge: "HR / Payroll", cat: "kerja", desc: "Cetak seluruh baris karyawan dari Excel menjadi 1 PDF slip gaji massal." },
       { id: "excel", title: "Slip Excel (Satuan)", icon: "📊", badge: "HR / Kerja", cat: "kerja", desc: "Cari rincian data karyawan & cetak kartu slip gaji PNG dari file Excel." },
       { id: "ttd", title: "TTD & Cap PNG", icon: "✍️", badge: "Admin / HR", cat: "kerja", desc: "Gambar TTD atau hapus background foto tanda tangan & stempel jadi transparan." },
       { id: "kompres", title: "Kompres Foto/PDF", icon: "🗜️", badge: "Admin", cat: "kerja", desc: "Perkecil ukuran foto & PDF sesuai target batas KB maksimal (200KB/500KB)." },
@@ -1306,17 +1515,11 @@ Ongkos Kirim | 20000</textarea></div>
       { id: "lamar", title: "Surat Lamaran Kerja", icon: "✉️", badge: "Karir", cat: "kerja", desc: "Generator email & surat lamaran kerja perusahaan dengan titik dua sejajar." },
       { id: "pdf", title: "Gabung PDF", icon: "📑", badge: "Dokumen", cat: "kerja", desc: "Gabungkan banyak foto JPG/PNG dan file PDF menjadi satu dokumen rapi." },
 
-      // SISWA, MAHASISWA & GURU EKSISTING
-      { id: "ocr", title: "Foto ke Teks (OCR)", icon: "📷", badge: "Siswa / Kuliah", cat: "edukasi", desc: "Ubah foto catatan papan tulis atau buku cetak menjadi teks yang bisa disalin." },
-      { id: "kelompok", title: "Kelompok & Spin", icon: "🎡", badge: "Guru / Kelas", cat: "edukasi", desc: "Pembagi kelompok acak & pemutar roda nama (Spin Wheel) interaktif." },
-      { id: "teks", title: "Hitung Kata & Spasi", icon: "📝", badge: "Mahasiswa", cat: "edukasi", desc: "Hitung jumlah kata/karakter, rapikan spasi PDF & ubah format huruf." },
-      { id: "pomodoro", title: "Timer Pomodoro", icon: "⏱️", badge: "Belajar", cat: "edukasi", desc: "Timer fokus 25 menit + suara hujan / white noise untuk konsentrasi belajar." },
-
-      // ANAK & KELUARGA
+      // 2 FITUR ANAK
       { id: "anak-gambar", title: "Papan Gambar Anak", icon: "🎨", badge: "Anak", cat: "anak", desc: "Kanvas mewarnai warna-warni dengan kuas & stempel stiker lucu untuk anak." },
       { id: "anak-kuis", title: "Kuis Hitung & Tebak", icon: "🧩", badge: "Anak SD", cat: "anak", desc: "Kuis berhitung (+ − × ÷) serta permainan tebak bendera & hewan berlevel." },
 
-      // UMKM & UMUM
+      // 5 FITUR UMKM & UMUM
       { id: "wa-link", title: "Link WA Otomatis", icon: "💬", badge: "UMKM", cat: "umkm", desc: "Buat tautan wa.me lengkap dengan template pesan pesanan otomatis." },
       { id: "nota", title: "Nota & Kuitansi", icon: "🧾", badge: "UMKM", cat: "umkm", desc: "Buat struk pembayaran / kuitansi instan format PNG siap kirim WhatsApp." },
       { id: "pasfoto", title: "Pas Foto Merah/Biru", icon: "🪪", badge: "Umum", cat: "umkm", desc: "Ubah latar belakang pas foto menjadi Merah/Biru ukuran 2x3, 3x4, atau 4x6." },
@@ -1324,9 +1527,9 @@ Ongkos Kirim | 20000</textarea></div>
       { id: "tiktok", title: "TikTok HD", icon: "🎬", badge: "Kreator", cat: "umkm", desc: "Injeksi metadata warna HDR BT.2020 / HLG ke MP4 agar upload tajam." }
     ];
 
-    let activeTabId = "sscasn-doc";
+    let activeTabId = "mhs-sitasi";
     let activeCategory = "all";
-    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v5") || '["sscasn-doc","guru-nilai","hr-absen"]');
+    let favorites = JSON.parse(localStorage.getItem("ar_tools_fav_v6") || '["mhs-sitasi","mhs-ipk","mhs-skripsi","sscasn-doc"]');
 
     function setCategory(cat, btnEl) {
       activeCategory = cat;
@@ -1373,7 +1576,7 @@ Ongkos Kirim | 20000</textarea></div>
     function toggleFav(event, id) {
       event.stopPropagation();
       favorites = favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
-      localStorage.setItem("ar_tools_fav_v5", JSON.stringify(favorites));
+      localStorage.setItem("ar_tools_fav_v6", JSON.stringify(favorites));
       renderMenuCards();
     }
 
@@ -1391,6 +1594,13 @@ Ongkos Kirim | 20000</textarea></div>
         if (!mapInitialized) { initRadarMap(); mapInitialized = true; }
         else if (radarMapObj) { setTimeout(() => radarMapObj.invalidateSize(), 180); }
       }
+      if (tabId === "mhs-sitasi") generateCitation();
+      if (tabId === "mhs-ipk") calcStudentGpa();
+      if (tabId === "mhs-flashcard") loadFlashcards();
+      if (tabId === "mhs-stat") calcDescriptiveStats();
+      if (tabId === "mhs-magang") renderStudentDoc();
+      if (tabId === "mhs-skripsi") generateThesisOutline();
+      if (tabId === "mhs-timeline") calcThesisTimeline();
       if (tabId === "nota") renderNotaCanvas();
       if (tabId === "kelompok") drawSpinWheel();
       if (tabId === "lembur") calculatePayroll();
@@ -1405,9 +1615,9 @@ Ongkos Kirim | 20000</textarea></div>
 
     // ==================== TYPEWRITER & MODALS (AUTO-POPUP QRIS) ====================
     const phrases = [
-      "31 Utilitas Lengkap: CPNS SSCASN, Guru, HR & UMKM 🏛️",
-      "Katrol Nilai Rapor, Acak Soal Paket A/B & Kartu Ujian QR 🎓",
-      "Rekap Absensi Fingerprint, PKWT/Pesangon & Slip Gaji Massal 💼"
+      "38 Utilitas Lengkap: Mahasiswa (Sem 1–8), CPNS, Guru & HR 🎓",
+      "Sitasi APA/IEEE, Kalkulator IPS/IPK Cum Laude & Flashcard UTS 📚",
+      "Statistik Deskriptif SPSS, Kerangka Skripsi Bab 1–5 & Timeline Sidang 📑"
     ];
     let pIdx = 0, cIdx = 0, deleting = false;
     function runTypewriter() {
@@ -1436,7 +1646,218 @@ Ongkos Kirim | 20000</textarea></div>
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
     }
 
-    // ==================== 1. PRESET DOKUMEN SSCASN ====================
+    // ==================== MAHASISWA 1: SITASI & DAFTAR PUSTAKA ====================
+    let currentFullCitation = "";
+    function generateCitation() {
+      const style = document.getElementById("citStyle").value;
+      const srcType = document.getElementById("citSourceType").value;
+      const year = document.getElementById("citYear").value.trim() || "2026";
+      const author = document.getElementById("citAuthor").value.trim() || "Penulis";
+      const title = document.getElementById("citTitle").value.trim() || "Judul Karya";
+      const pub = document.getElementById("citPub").value.trim() || "Penerbit";
+      const url = document.getElementById("citUrl").value.trim();
+      const lastName = author.split(",")[0].trim();
+
+      if (style === "apa") {
+        document.getElementById("citInTextOut").textContent = `(${lastName}, ${year})`;
+        currentFullCitation = `${author}. (${year}). ${title}. ${pub}.${url ? " " + url : ""}`;
+      } else if (style === "ieee") {
+        document.getElementById("citInTextOut").textContent = `[1]`;
+        currentFullCitation = `[1] ${author}, "${title}," ${pub}, ${year}.${url ? " [Online]. Available: " + url : ""}`;
+      } else {
+        document.getElementById("citInTextOut").textContent = `(${lastName} ${year})`;
+        currentFullCitation = `${author}. "${title}." ${pub} (${year}).${url ? " " + url : ""}`;
+      }
+      if (!document.getElementById("citBibList").value.trim()) {
+        document.getElementById("citBibList").value = currentFullCitation;
+      }
+    }
+    function addCitationToBib() {
+      const box = document.getElementById("citBibList");
+      box.value = (box.value.trim() ? box.value.trim() + "\n\n" : "") + currentFullCitation;
+      document.getElementById("citStatus").textContent = "✅ Referensi ditambahkan ke daftar pustaka!";
+    }
+    generateCitation();
+
+    // ==================== MAHASISWA 2: KALKULATOR IPS & IPK ====================
+    const gradeWeights = { "A": 4.0, "AB": 3.5, "A-": 3.7, "B+": 3.3, "B": 3.0, "BC": 2.5, "B-": 2.7, "C+": 2.3, "C": 2.0, "D": 1.0, "E": 0.0 };
+    function calcStudentGpa() {
+      const lines = document.getElementById("ipkCoursesInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
+      let semSks = 0, semPoints = 0;
+      lines.forEach((l) => {
+        const p = l.split("|");
+        const sks = parseFloat((p[1] || "0").replace(/[^0-9.]/g, "")) || 0;
+        const gr = (p[2] || "A").trim().toUpperCase();
+        const bobot = gradeWeights[gr] !== undefined ? gradeWeights[gr] : 0;
+        semSks += sks;
+        semPoints += sks * bobot;
+      });
+      const ips = semSks > 0 ? semPoints / semSks : 0;
+      const prevSks = parseFloat(document.getElementById("prevSksInput").value) || 0;
+      const prevIpk = parseFloat(document.getElementById("prevIpkInput").value) || 0;
+      const totSksNow = prevSks + semSks;
+      const ipkNow = totSksNow > 0 ? ((prevSks * prevIpk) + semPoints) / totSksNow : 0;
+
+      const nextSks = parseFloat(document.getElementById("simNextSks").value) || 0;
+      const nextIp = parseFloat(document.getElementById("simNextIp").value) || 0;
+      const projIpk = (totSksNow + nextSks) > 0 ? ((totSksNow * ipkNow) + (nextSks * nextIp)) / (totSksNow + nextSks) : ipkNow;
+
+      document.getElementById("resSemSks").textContent = `${semSks} SKS`;
+      document.getElementById("resSemIps").textContent = ips.toFixed(2);
+      document.getElementById("resTotalIpk").textContent = ipkNow.toFixed(2);
+      document.getElementById("resProjIpk").textContent = projIpk.toFixed(2);
+      document.getElementById("ipkPredikatStatus").textContent = ipkNow >= 3.51
+        ? "🏆 Status Saat Ini: Masuk Zona Predikat CUM LAUDE (Dengan Pujian ≥ 3,51)!"
+        : ipkNow >= 3.01 ? "✨ Status Saat Ini: Sangat Memuaskan (3,01 – 3,50)" : "📘 Status Saat Ini: Memuaskan";
+    }
+    calcStudentGpa();
+
+    // ==================== MAHASISWA 3: FLASHCARD HAFALAN UTS ====================
+    let flashCardsArr = [], flashIdx = 0, flashFlipped = false;
+    function loadFlashcards() {
+      flashCardsArr = document.getElementById("flashRawInput").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+        const p = l.split("|");
+        return { q: (p[0] || "Pertanyaan").trim(), a: (p[1] || "Jawaban").trim() };
+      });
+      flashIdx = 0; flashFlipped = false;
+      renderFlashcard();
+    }
+    function renderFlashcard() {
+      const box = document.getElementById("flashcardDisplay");
+      if (!flashCardsArr.length) return;
+      const card = flashCardsArr[flashIdx];
+      box.classList.toggle("flipped", flashFlipped);
+      document.getElementById("flashSideLabel").textContent = flashFlipped ? "✅ JAWABAN / DEFINISI (Klik untuk kembali)" : "❓ PERTANYAAN / ISTILAH (Klik kartu untuk balik jawaban)";
+      document.getElementById("flashMainText").textContent = flashFlipped ? card.a : card.q;
+      document.getElementById("flashCounterText").textContent = `Kartu ${flashIdx + 1} dari ${flashCardsArr.length}`;
+    }
+    function flipFlashcard() { flashFlipped = !flashFlipped; renderFlashcard(); }
+    function navFlashcard(d) {
+      if (!flashCardsArr.length) return;
+      flashIdx = (flashIdx + d + flashCardsArr.length) % flashCardsArr.length;
+      flashFlipped = false; renderFlashcard();
+    }
+    function shuffleFlashcards() {
+      flashCardsArr.sort(() => Math.random() - 0.5);
+      flashIdx = 0; flashFlipped = false; renderFlashcard();
+    }
+    loadFlashcards();
+
+    // ==================== MAHASISWA 4: STATISTIK DESKRIPTIF (SPSS RINGAN) ====================
+    let lastStatSummary = [];
+    function calcDescriptiveStats() {
+      const nums = document.getElementById("statDataInput").value.split(/[\s,;|\n]+/).map(Number).filter((n) => !isNaN(n));
+      if (!nums.length) return;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const n = nums.length;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const median = n % 2 === 1 ? sorted[Math.floor(n / 2)] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      const freq = {}; let maxF = 0, modes = [];
+      nums.forEach((v) => { freq[v] = (freq[v] || 0) + 1; if (freq[v] > maxF) maxF = freq[v]; });
+      for (const k in freq) { if (freq[k] === maxF) modes.push(k); }
+      const variance = nums.reduce((acc, v) => acc + (v - mean) ** 2, 0) / (n > 1 ? n - 1 : 1);
+      const sd = Math.sqrt(variance);
+      const minV = sorted[0], maxV = sorted[n - 1];
+
+      document.getElementById("stN").textContent = n;
+      document.getElementById("stMean").textContent = mean.toFixed(2);
+      document.getElementById("stMedian").textContent = median.toFixed(2);
+      document.getElementById("stModus").textContent = maxF > 1 ? modes.join(", ") : "Tidak ada";
+      document.getElementById("stSd").textContent = sd.toFixed(2);
+      document.getElementById("stMinMax").textContent = `${minV} / ${maxV} (Var: ${variance.toFixed(1)})`;
+
+      lastStatSummary = [
+        { Parameter: "Jumlah Sampel (N)", Nilai: n },
+        { Parameter: "Mean (Rata-rata)", Nilai: Number(mean.toFixed(3)) },
+        { Parameter: "Median (Nilai Tengah)", Nilai: Number(median.toFixed(3)) },
+        { Parameter: "Modus", Nilai: maxF > 1 ? modes.join(", ") : "-" },
+        { Parameter: "Standar Deviasi (SD)", Nilai: Number(sd.toFixed(3)) },
+        { Parameter: "Varians", Nilai: Number(variance.toFixed(3)) },
+        { Parameter: "Minimum", Nilai: minV },
+        { Parameter: "Maksimum", Nilai: maxV }
+      ];
+    }
+    function exportStatsExcel() {
+      if (!lastStatSummary.length) return;
+      const ws = XLSX.utils.json_to_sheet(lastStatSummary);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Statistik_Deskriptif");
+      XLSX.writeFile(wb, "Hasil_Statistik_Deskriptif.xlsx");
+    }
+    calcDescriptiveStats();
+
+    // ==================== MAHASISWA 5: CV ATS MAGANG & SURAT IZIN KULIAH ====================
+    function renderStudentDoc() {
+      const type = document.getElementById("mhsDocSelect").value;
+      const mhs = document.getElementById("mhsNameNim").value.trim() || "[Nama Mahasiswa / NIM]";
+      const prodi = document.getElementById("mhsProdiUni").value.trim() || "[Program Studi - Universitas]";
+      const target = document.getElementById("mhsTarget").value.trim() || "[Tujuan Dosen / Instansi]";
+      const detail = document.getElementById("mhsDetail").value.trim() || "[Keahlian / Alasan Izin]";
+
+      if (type === "cv") {
+        document.getElementById("mhsDocOutput").value = `CURRICULUM VITAE (ATS-FRIENDLY)\n========================================\nNAMA / NIM      : ${mhs}\nPENDIDIKAN      : ${prodi}\nPOSISI DILAMAR  : ${target}\n\nRINGKASAN PROFIL\nMahasiswa aktif ${prodi} yang disiplin, terbiasa bekerja dengan target waktu, serta memiliki kemampuan analisis data dan administrasi digital.\n\nKOMPETENSI UTAMA\n• ${detail}\n• Pengolahan Data Spreadsheet (Excel), Penyusunan Laporan & Komunikasi Tim`;
+      } else if (type === "izin") {
+        document.getElementById("mhsDocOutput").value = `Kepada Yth.\n${target}\n${prodi}\nDi Tempat\n\nAssalamu'alaikum Wr. Wb. / Salam sejahtera,\nSaya yang bertanda tangan di bawah ini:\nNama / NIM      : ${mhs}\nProgram Studi   : ${prodi}\n\nDengan ini memohon izin tidak dapat mengikuti perkuliahan/praktikum pada hari ini dikarenakan: ${detail}. Segala tugas perkuliahan yang diberikan akan tetap saya selesaikan tepat waktu.\n\nHormat saya,\n${mhs}`;
+      } else {
+        document.getElementById("mhsDocOutput").value = `SURAT PERMOHONAN MAGANG / OBSERVASI PENELITIAN\n\nKepada Yth. ${target}\nDi Tempat\n\nDengan hormat,\nSaya mahasiswa ${prodi}:\nNama / NIM      : ${mhs}\nBidang Fokus    : ${detail}\n\nBermaksud mengajukan permohonan izin pelaksanaan Magang / Observasi Akademik pada instansi yang Bapak/Ibu pimpin.\n\nHormat saya,\n${mhs}`;
+      }
+    }
+    renderStudentDoc();
+
+    // ==================== MAHASISWA 6: KERANGKA SKRIPSI & CHECKER KBBI ====================
+    function generateThesisOutline() {
+      const title = document.getElementById("skripsiTitleInput").value.trim() || "[Judul Skripsi]";
+      document.getElementById("skripsiOutlineOut").value = `JUDUL: ${title.toUpperCase()}\n\nBAB I PENDAHULUAN\n1.1 Latar Belakang Masalah (Fenomena lapangan & kesenjangan teori terkait ${title})\n1.2 Rumusan Masalah (Bagaimana pengaruh/efektivitas variabel utama pada penelitian ini?)\n1.3 Tujuan Penelitian & 1.4 Manfaat Penelitian (Teoritis & Praktis)\n\nBAB II TINJAUAN PUSTAKA\n2.1 Landasan Teori Variabel X & Variabel Y\n2.2 Penelitian Terdahulu yang Relevan (Minimal 5 jurnal 5 tahun terakhir)\n2.3 Kerangka Pemikiran & Hipotesis Penelitian\n\nBAB III METODE PENELITIAN\n3.1 Jenis & Desain Penelitian (Kuantitatif / Kualitatif)\n3.2 Populasi, Sampel & Teknik Pengambilan Sampel\n3.3 Definisi Operasional Variabel & Instrumen Kuesioner\n3.4 Teknik Analisis Data (Uji Validitas, Reliabilitas & Uji Hipotesis)\n\nBAB IV HASIL DAN PEMBAHASAN\nBAB V KESIMPULAN DAN SARAN`;
+    }
+    generateThesisOutline();
+
+    function checkThesisGrammar() {
+      const txt = document.getElementById("skripsiCheckInput").value;
+      const rules = [
+        { bad: /\bdimana\b/gi, fix: "di mana (dipisah jika kata tanya/tempat)" },
+        { bad: /\byg\b/gi, fix: "yang (hindari singkatan)" },
+        { bad: /\bdgn\b/gi, fix: "dengan" },
+        { bad: /\bdi karenakan\b/gi, fix: "dikarenakan (digabung)" },
+        { bad: /\banalisa\b/gi, fix: "analisis" },
+        { bad: /\bpraktek\b/gi, fix: "praktik" },
+        { bad: /\bresiko\b/gi, fix: "risiko" },
+        { bad: /\baktifitas\b/gi, fix: "aktivitas" }
+      ];
+      const found = [];
+      rules.forEach((r) => { if (r.bad.test(txt)) found.push(`⚠️ Ditemukan bentuk tidak baku → gunakan: <strong>${r.fix}</strong>`); });
+      document.getElementById("skripsiGrammarResult").innerHTML = found.length
+        ? found.join("<br>")
+        : (txt.trim() ? "✅ Tidak ditemukan kata tidak baku umum pada paragraf ini!" : "Tempel paragraf di atas untuk mengecek kesesuaian ejaan baku KBBI.");
+    }
+
+    // ==================== MAHASISWA 7: TIMELINE MUNDUR SIDANG SKRIPSI ====================
+    function calcThesisTimeline() {
+      const dateInput = document.getElementById("targetSidangDate");
+      if (!dateInput.value) {
+        const def = new Date(); def.setMonth(def.getMonth() + 4);
+        dateInput.value = def.toISOString().slice(0, 10);
+      }
+      const target = new Date(dateInput.value);
+      const stages = [
+        { name: "1. Acc Judul & Penyusunan Proposal Bab 1–3", minusDays: 105, note: "Konsultasi dosen pembimbing & cari 10 jurnal rujukan" },
+        { name: "2. Seminar Proposal (Sempro) & Revisi", minusDays: 75, note: "Presentasi Bab 1–3 & validasi instrumen kuesioner" },
+        { name: "3. Pengambilan Data Lapangan & Olah Data Bab 4", minusDays: 45, note: "Sebar kuesioner, rekap Excel & analisis statistik" },
+        { name: "4. Penyusunan Bab 5, Abstrak & Cek Plagiasi Turnitin", minusDays: 20, note: "Pastikan similarity Turnitin di bawah batas kampus" },
+        { name: "5. Pendaftaran & Pelaksanaan Sidang Akhir", minusDays: 0, note: "Siapkan PPT presentasi 10–12 slide & latihan tanya jawab" }
+      ];
+      document.getElementById("thesisTimelineTbody").innerHTML = stages.map((s) => {
+        const d = new Date(target); d.setDate(d.getDate() - s.minusDays);
+        const fDate = d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        return `<tr><td><strong>${s.name}</strong></td><td style="color:#fcd34d; font-weight:700;">${fDate}</td><td>${s.note}</td></tr>`;
+      }).join("");
+      const cPrint = parseFloat(document.getElementById("costPrintInput").value) || 0;
+      const cWisuda = parseFloat(document.getElementById("costWisudaInput").value) || 0;
+      document.getElementById("thesisCostSummary").textContent = `💰 Total Estimasi Dana Tugas Akhir & Wisuda: Rp ${(cPrint + cWisuda).toLocaleString("id-ID")}`;
+    }
+    calcThesisTimeline();
+
+    // ==================== CPNS 1: PRESET DOKUMEN SSCASN ====================
     const sscasnRules = {
       swafoto: { text: "Ketentuan BKN: Format <strong>.JPG / .JPEG</strong>, ukuran file dikunci otomatis di bawah <strong>200 KB</strong>.", maxKB: 195, type: "jpg", name: "Swafoto_SSCASN.jpg" },
       pasfoto: { text: "Ketentuan BKN: Pas foto formal latar <strong>Merah (#db1514)</strong>, rasio <strong>4×6</strong>, format <strong>.JPG</strong> di bawah <strong>200 KB</strong>.", maxKB: 195, type: "pasfoto", name: "PasFoto_Merah_4x6_SSCASN.jpg" },
@@ -1446,81 +1867,49 @@ Ongkos Kirim | 20000</textarea></div>
       surat: { text: "Ketentuan BKN: Surat Lamaran / Pernyataan format <strong>.PDF</strong> di bawah <strong>300 KB</strong>.", maxKB: 290, type: "pdf", name: "Surat_CPNS_SSCASN.pdf" }
     };
     let sscasnSelectedFiles = [], sscasnOutputBlob = null;
-
     function updateSscasnPresetInfo() {
       const key = document.getElementById("sscasnPresetSelect").value;
       document.getElementById("sscasnRuleBanner").innerHTML = sscasnRules[key].text;
       document.getElementById("pasFotoMerahOption").style.display = key === "pasfoto" ? "block" : "none";
       if (sscasnSelectedFiles.length) processSscasnFiles();
     }
-    document.getElementById("sscasnFileInput").addEventListener("change", (e) => {
-      sscasnSelectedFiles = Array.from(e.target.files);
-      if (sscasnSelectedFiles.length) processSscasnFiles();
-    });
-
+    document.getElementById("sscasnFileInput").addEventListener("change", (e) => { sscasnSelectedFiles = Array.from(e.target.files); if (sscasnSelectedFiles.length) processSscasnFiles(); });
     async function compressImageToTargetKB(imgEl, maxW, maxKB, redBg = false, tol = 45) {
       let w = imgEl.width, h = imgEl.height;
-      if (redBg) { w = 472; h = 709; }
-      else if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-      const canvas = document.createElement("canvas");
-      canvas.width = w; canvas.height = h;
+      if (redBg) { w = 472; h = 709; } else if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+      const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
       if (redBg) {
         ctx.fillStyle = "#db1514"; ctx.fillRect(0, 0, w, h);
         const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
-        const tctx = tmp.getContext("2d");
-        const scale = Math.max(w / imgEl.width, h / imgEl.height);
-        const dw = imgEl.width * scale, dh = imgEl.height * scale;
-        tctx.drawImage(imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
-        const imgData = tctx.getImageData(0, 0, w, h), d = imgData.data;
-        const r0 = d[0], g0 = d[1], b0 = d[2];
-        for (let i = 0; i < d.length; i += 4) {
-          if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0;
-        }
-        tctx.putImageData(imgData, 0, 0);
-        ctx.drawImage(tmp, 0, 0);
-      } else {
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(imgEl, 0, 0, w, h);
-      }
-      let q = 0.92;
-      let blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
-      while (blob.size / 1024 > maxKB && q > 0.15) {
-        q -= 0.08;
-        blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
-      }
+        const tctx = tmp.getContext("2d"), scale = Math.max(w / imgEl.width, h / imgEl.height);
+        tctx.drawImage(imgEl, (w - imgEl.width * scale) / 2, (h - imgEl.height * scale) / 2, imgEl.width * scale, imgEl.height * scale);
+        const imgData = tctx.getImageData(0, 0, w, h), d = imgData.data, r0 = d[0], g0 = d[1], b0 = d[2];
+        for (let i = 0; i < d.length; i += 4) { if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0; }
+        tctx.putImageData(imgData, 0, 0); ctx.drawImage(tmp, 0, 0);
+      } else { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(imgEl, 0, 0, w, h); }
+      let q = 0.92, blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q));
+      while (blob.size / 1024 > maxKB && q > 0.15) { q -= 0.08; blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", q)); }
       return blob;
     }
-
     async function processSscasnFiles() {
       if (!sscasnSelectedFiles.length) return;
-      const key = document.getElementById("sscasnPresetSelect").value;
-      const rule = sscasnRules[key];
-      const st = document.getElementById("sscasnStatus");
+      const key = document.getElementById("sscasnPresetSelect").value, rule = sscasnRules[key], st = document.getElementById("sscasnStatus");
       st.textContent = "⏳ Memproses berkas sesuai standar SSCASN BKN...";
       try {
         if (rule.type === "jpg" || rule.type === "pasfoto") {
-          const file = sscasnSelectedFiles[0];
-          const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+          const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(sscasnSelectedFiles[0]); });
           const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; });
-          const tol = parseInt(document.getElementById("sscasnPasTol").value, 10);
-          sscasnOutputBlob = await compressImageToTargetKB(img, 1280, rule.maxKB, rule.type === "pasfoto", tol);
+          sscasnOutputBlob = await compressImageToTargetKB(img, 1280, rule.maxKB, rule.type === "pasfoto", parseInt(document.getElementById("sscasnPasTol").value, 10));
         } else {
-          const { PDFDocument } = PDFLib;
-          const outPdf = await PDFDocument.create();
-          const perPageKB = Math.max(120, Math.floor(rule.maxKB / sscasnSelectedFiles.length));
+          const { PDFDocument } = PDFLib, outPdf = await PDFDocument.create(), perPageKB = Math.max(120, Math.floor(rule.maxKB / sscasnSelectedFiles.length));
           for (const f of sscasnSelectedFiles) {
-            if (f.type === "application/pdf") {
-              const src = await PDFDocument.load(await f.arrayBuffer());
-              (await outPdf.copyPages(src, src.getPageIndices())).forEach((p) => outPdf.addPage(p));
-            } else {
+            if (f.type === "application/pdf") { const src = await PDFDocument.load(await f.arrayBuffer()); (await outPdf.copyPages(src, src.getPageIndices())).forEach((p) => outPdf.addPage(p)); }
+            else {
               const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
               const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; });
-              const jpgBlob = await compressImageToTargetKB(img, 1400, perPageKB, false);
-              const jpgBuf = await jpgBlob.arrayBuffer();
-              const embedded = await outPdf.embedJpg(jpgBuf);
-              const page = outPdf.addPage([embedded.width, embedded.height]);
-              page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+              const embedded = await outPdf.embedJpg(await (await compressImageToTargetKB(img, 1400, perPageKB, false)).arrayBuffer());
+              outPdf.addPage([embedded.width, embedded.height]).drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
             }
           }
           sscasnOutputBlob = new Blob([await outPdf.save({ useObjectStreams: true })], { type: "application/pdf" });
@@ -1529,46 +1918,39 @@ Ongkos Kirim | 20000</textarea></div>
         document.getElementById("sscasnDownloadBox").style.display = "block";
       } catch (err) { st.textContent = `❌ Gagal: ${err.message}`; }
     }
-    document.getElementById("sscasnDownloadBtn").addEventListener("click", () => {
-      if (!sscasnOutputBlob) return;
-      const key = document.getElementById("sscasnPresetSelect").value;
-      const a = document.createElement("a"); a.href = URL.createObjectURL(sscasnOutputBlob); a.download = sscasnRules[key].name; a.click();
-    });
+    document.getElementById("sscasnDownloadBtn").addEventListener("click", () => { if (!sscasnOutputBlob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(sscasnOutputBlob); a.download = sscasnRules[document.getElementById("sscasnPresetSelect").value].name; a.click(); });
 
-    // ==================== 2. SIMULATOR CAT SKD CPNS ====================
+    // ==================== CPNS 2: SIMULATOR CAT SKD ====================
     const catQuestionsBank = [
-      { sub: "TWK", q: "Pancasila sebagai sumber dari segala sumber hukum negara Indonesia ditegaskan secara eksplisit dalam...", opts: ["Tap MPR No. XX/MPRS/1966", "UU No. 12 Tahun 2011 Pasal 2", "Pembukaan UUD 1945 Alinea ke-2", "UUD 1945 Pasal 1 Ayat (3)", "Tap MPR No. III/MPR/2000"], scores: [0, 5, 0, 0, 0], exp: "UU No. 12 Tahun 2011 Pasal 2 menyatakan bahwa Pancasila merupakan sumber segala sumber hukum negara." },
-      { sub: "TWK", q: "Bhinneka Tunggal Ika yang menjadi semboyan bangsa Indonesia pertama kali dikutip dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Sedah", "Mpu Panuluh", "Mpu Gandring"], scores: [0, 5, 0, 0, 0], exp: "Kitab Sutasoma ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit." },
-      { sub: "TWK", q: "Seorang ASN menolak pemberian parsel lebaran dari rekanan proyek pengadaan barang di instansinya. Sikap tersebut mencerminkan nilai integritas...", opts: ["Peduli", "Sederhana", "Mandiri", "Jujur & Antikorupsi", "Tanggung Jawab"], scores: [0, 0, 0, 5, 0], exp: "Menolak gratifikasi merupakan wujud nyata integritas jujur dan antikorupsi." },
-      { sub: "TWK", q: "Menurut UUD 1945 Pasal 23E, lembaga negara yang bebas dan mandiri untuk memeriksa pengelolaan dan tanggung jawab keuangan negara adalah...", opts: ["KPK", "BPKP", "BPK", "OJK", "Kementerian Keuangan"], scores: [0, 0, 5, 0, 0], exp: "Pasal 23E UUD 1945 menetapkan Badan Pemeriksa Keuangan (BPK) sebagai pemeriksa keuangan negara." },
-      { sub: "TWK", q: "Peristiwa Rengasdengklok pada 16 Agustus 1945 bertujuan untuk...", opts: ["Menyusun teks Proklamasi bersama Jepang", "Mengamankan Soekarno-Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan", "Membentuk PPKI dan BPUPKI", "Merumuskan Piagam Jakarta", "Menyerahkan kekuasaan militer kepada sekutu"], scores: [0, 5, 0, 0, 0], exp: "Golongan muda membawa Soekarno-Hatta ke Rengasdengklok agar terhindar dari intervensi Jepang." },
-      { sub: "TIU", q: "EPILOG : DRAMA = ... : ...", opts: ["Prolog : Babak", "Koda : Lagu", "Kata Pengantar : Buku", "Bait : Puisi", "Bab : Novel"], scores: [0, 5, 0, 0, 0], exp: "Epilog adalah bagian penutup dari drama, sebagaimana koda adalah bagian penutup dari sebuah lagu." },
-      { sub: "TIU", q: "Deret angka: 3, 6, 12, 24, 48, ...", opts: ["72", "84", "96", "108", "64"], scores: [0, 0, 5, 0, 0], exp: "Pola dikalikan 2 pada setiap suku berikutnya: 48 × 2 = 96." },
-      { sub: "TIU", q: "Semua ASN wajib berintegritas. Sebagian peserta ujian adalah ASN. Kesimpulan yang paling tepat adalah...", opts: ["Semua peserta ujian wajib berintegritas", "Sebagian peserta ujian wajib berintegritas", "Semua yang berintegritas adalah peserta ujian", "Tidak ada peserta ujian yang merupakan ASN", "Sebagian ASN tidak berintegritas"], scores: [0, 5, 0, 0, 0], exp: "Silogisme kategorik: sebagian peserta ujian merupakan ASN, sehingga sebagian peserta ujian wajib berintegritas." },
-      { sub: "TIU", q: "Sebuah proyek selesai dalam 20 hari oleh 12 pekerja. Jika pekerjaan harus selesai dalam 15 hari, berapa tambahan pekerja yang dibutuhkan?", opts: ["3 orang", "4 orang", "5 orang", "6 orang", "16 orang"], scores: [0, 5, 0, 0, 0], exp: "Perbandingan berbalik nilai: (20 × 12) / 15 = 16 pekerja total. Tambahan = 16 − 12 = 4 orang." },
-      { sub: "TIU", q: "Jika 2x + 5 = 19, maka nilai dari 3x − 4 adalah...", opts: ["15", "17", "19", "21", "14"], scores: [0, 5, 0, 0, 0], exp: "2x = 14 → x = 7. Maka 3(7) − 4 = 21 − 4 = 17." },
-      { sub: "TKP", q: "Saat Anda sedang melayani antrean masyarakat di loket pelayanan, sistem komputer tiba-tiba mengalami gangguan jaringan sehingga proses terhambat dan warga mulai mengeluh. Sikap Anda adalah...", opts: ["Meminta warga pulang dan kembali besok pagi", "Diam saja menunggu tim IT memperbaiki jaringan", "Menjelaskan kondisi dengan tenang, meminta maaf, dan mencatat data manual sementara koordinasi dengan tim IT", "Menyalahkan bagian IT di depan masyarakat", "Menutup loket pelayanan sementara tanpa pemberitahuan"], scores: [2, 1, 5, 3, 1], exp: "Skor 5: Menunjukkan pelayanan publik yang responsif, komunikatif, dan solutif saat kendala teknis." },
-      { sub: "TKP", q: "Atasan memberikan tugas mendadak menggunakan aplikasi digital baru yang belum pernah Anda pakai sebelumnya. Langkah pertama Anda adalah...", opts: ["Menolak karena bukan keahlian Anda", "Mempelajari panduan aplikasi tersebut secara mandiri dan bertanya jika ada kendala", "Menyerahkan pekerjaan tersebut kepada rekan kerja", "Menunda pekerjaan hingga mendapat pelatihan resmi", "Mengerjakan seadanya tanpa mempelajari fiturnya"], scores: [1, 5, 2, 3, 2], exp: "Skor 5: Menunjukkan adaptabilitas tinggi terhadap teknologi informasi (TIK) dan kemauan belajar." },
-      { sub: "TKP", q: "Dalam sebuah tim kerja lintas divisi, terjadi perbedaan pendapat tajam yang menghambat penyelesaian laporan. Sebagai anggota tim, Anda akan...", opts: ["Memihak rekan yang paling akrab", "Mengajak diskusi terbuka untuk mencari titik temu berdasarkan tujuan bersama", "Mengundurkan diri dari tim", "Membiarkan ketua tim memutuskannya sendiri", "Memaksakan pendapat Anda karena merasa paling benar"], scores: [2, 5, 1, 3, 1], exp: "Skor 5: Mengutamakan jejaring kerja, kolaborasi, dan musyawarah untuk kepentingan organisasi." },
-      { sub: "TKP", q: "Anda menemukan kesalahan input data anggaran kecil pada laporan rekan kerja yang sudah siap dikirim. Tindakan Anda adalah...", opts: ["Membiarkannya karena nilainya kecil", "Melaporkannya langsung ke pimpinan untuk menjatuhkan rekan", "Memberitahu rekan kerja secara baik-baik agar segera diperbaiki sebelum dikirim", "Memperbaikinya diam-diam tanpa memberi tahu", "Menertawakan ketidaktelitian rekan tersebut"], scores: [1, 2, 5, 3, 1], exp: "Skor 5: Menjaga profesionalisme, ketelitian, serta komunikasi kerja yang konstruktif." },
-      { sub: "TKP", q: "Anda ditempatkan di unit kerja daerah yang memiliki adat istiadat dan bahasa daerah yang sangat berbeda dengan daerah asal Anda. Sikap Anda...", opts: ["Tetap bergaul hanya dengan sesama perantau", "Menghormati budaya lokal, belajar beradaptasi, dan menjalin komunikasi hangat dengan warga sekitar", "Meminta mutasi kembali ke daerah asal", "Menganggap budaya daerah asal lebih unggul", "Bekerja seperlunya tanpa berinteraksi sosial"], scores: [2, 5, 1, 1, 3], exp: "Skor 5: Mencerminkan nilai sosial budaya ASN yang inklusif, toleran, dan mudah beradaptasi." }
+      { sub: "TWK", q: "Pancasila sebagai sumber dari segala sumber hukum negara Indonesia ditegaskan secara eksplisit dalam...", opts: ["Tap MPR No. XX/MPRS/1966", "UU No. 12 Tahun 2011 Pasal 2", "Pembukaan UUD 1945 Alinea ke-2", "UUD 1945 Pasal 1 Ayat (3)", "Tap MPR No. III/MPR/2000"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TWK", q: "Bhinneka Tunggal Ika yang menjadi semboyan bangsa Indonesia pertama kali dikutip dari kitab Sutasoma karya...", opts: ["Mpu Prapanca", "Mpu Tantular", "Mpu Sedah", "Mpu Panuluh", "Mpu Gandring"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TWK", q: "Seorang ASN menolak pemberian parsel lebaran dari rekanan proyek pengadaan barang di instansinya. Sikap tersebut mencerminkan nilai integritas...", opts: ["Peduli", "Sederhana", "Mandiri", "Jujur & Antikorupsi", "Tanggung Jawab"], scores: [0, 0, 0, 5, 0] },
+      { sub: "TWK", q: "Menurut UUD 1945 Pasal 23E, lembaga negara yang bebas dan mandiri untuk memeriksa pengelolaan dan tanggung jawab keuangan negara adalah...", opts: ["KPK", "BPKP", "BPK", "OJK", "Kementerian Keuangan"], scores: [0, 0, 5, 0, 0] },
+      { sub: "TWK", q: "Peristiwa Rengasdengklok pada 16 Agustus 1945 bertujuan untuk...", opts: ["Menyusun teks Proklamasi bersama Jepang", "Mengamankan Soekarno-Hatta dari pengaruh Jepang agar segera memproklamasikan kemerdekaan", "Membentuk PPKI dan BPUPKI", "Merumuskan Piagam Jakarta", "Menyerahkan kekuasaan militer kepada sekutu"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TIU", q: "EPILOG : DRAMA = ... : ...", opts: ["Prolog : Babak", "Koda : Lagu", "Kata Pengantar : Buku", "Bait : Puisi", "Bab : Novel"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TIU", q: "Deret angka: 3, 6, 12, 24, 48, ...", opts: ["72", "84", "96", "108", "64"], scores: [0, 0, 5, 0, 0] },
+      { sub: "TIU", q: "Semua ASN wajib berintegritas. Sebagian peserta ujian adalah ASN. Kesimpulan yang paling tepat adalah...", opts: ["Semua peserta ujian wajib berintegritas", "Sebagian peserta ujian wajib berintegritas", "Semua yang berintegritas adalah peserta ujian", "Tidak ada peserta ujian yang merupakan ASN", "Sebagian ASN tidak berintegritas"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TIU", q: "Sebuah proyek selesai dalam 20 hari oleh 12 pekerja. Jika pekerjaan harus selesai dalam 15 hari, berapa tambahan pekerja yang dibutuhkan?", opts: ["3 orang", "4 orang", "5 orang", "6 orang", "16 orang"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TIU", q: "Jika 2x + 5 = 19, maka nilai dari 3x − 4 adalah...", opts: ["15", "17", "19", "21", "14"], scores: [0, 5, 0, 0, 0] },
+      { sub: "TKP", q: "Saat Anda melayani antrean masyarakat, sistem komputer mengalami gangguan jaringan. Sikap Anda adalah...", opts: ["Meminta warga pulang", "Diam menunggu IT", "Menjelaskan kondisi dengan tenang, meminta maaf, dan mencatat manual sementara koordinasi IT", "Menyalahkan IT", "Menutup loket"], scores: [2, 1, 5, 3, 1] },
+      { sub: "TKP", q: "Atasan memberikan tugas menggunakan aplikasi digital baru yang belum pernah Anda pakai. Langkah Anda...", opts: ["Menolak", "Mempelajari panduan aplikasi secara mandiri dan bertanya jika ada kendala", "Menyerahkan ke rekan", "Menunda pekerjaan", "Mengerjakan seadanya"], scores: [1, 5, 2, 3, 2] },
+      { sub: "TKP", q: "Dalam tim lintas divisi terjadi perbedaan pendapat tajam. Sebagai anggota tim, Anda akan...", opts: ["Memihak rekan akrab", "Mengajak diskusi terbuka mencari titik temu untuk tujuan bersama", "Mengundurkan diri", "Membiarkan ketua sendiri", "Memaksakan pendapat"], scores: [2, 5, 1, 3, 1] },
+      { sub: "TKP", q: "Anda menemukan kesalahan input data kecil pada laporan rekan kerja sebelum dikirim. Tindakan Anda...", opts: ["Membiarkannya", "Melaporkan ke pimpinan untuk menjatuhkan", "Memberitahu rekan secara baik-baik agar segera diperbaiki", "Memperbaiki diam-diam", "Menertawakan"], scores: [1, 2, 5, 3, 1] },
+      { sub: "TKP", q: "Anda ditempatkan di daerah dengan adat dan bahasa berbeda dari daerah asal. Sikap Anda...", opts: ["Hanya bergaul dengan sesama perantau", "Menghormati budaya lokal, beradaptasi, dan menjalin komunikasi hangat", "Meminta mutasi", "Menganggap budaya asal lebih unggul", "Bekerja tanpa berinteraksi"], scores: [2, 5, 1, 1, 3] }
     ];
     let catCurrentIdx = 0, catUserAnswers = new Array(catQuestionsBank.length).fill(null), catSecondsLeft = 15 * 60, catTimerInterval = null;
     function startCatTimer() {
       if (catTimerInterval) clearInterval(catTimerInterval);
       catTimerInterval = setInterval(() => {
-        if (catSecondsLeft > 0) {
-          catSecondsLeft--;
-          document.getElementById("catTimerDisplay").textContent = `${String(Math.floor(catSecondsLeft / 60)).padStart(2, "0")}:${String(catSecondsLeft % 60).padStart(2, "0")}`;
-        } else { clearInterval(catTimerInterval); finishCatExam(); }
+        if (catSecondsLeft > 0) { catSecondsLeft--; document.getElementById("catTimerDisplay").textContent = `${String(Math.floor(catSecondsLeft / 60)).padStart(2, "0")}:${String(catSecondsLeft % 60).padStart(2, "0")}`; }
+        else { clearInterval(catTimerInterval); finishCatExam(); }
       }, 1000);
     }
     function renderCatQuestion() {
-      const qObj = catQuestionsBank[catCurrentIdx];
+      const qObj = catQuestionsBank[catCurrentIdx], letters = ["A", "B", "C", "D", "E"];
       document.getElementById("catSubtestBadge").textContent = qObj.sub;
       document.getElementById("catQNumber").textContent = `Soal ${catCurrentIdx + 1} dari ${catQuestionsBank.length} (${qObj.sub})`;
       document.getElementById("catQText").textContent = qObj.q;
-      const letters = ["A", "B", "C", "D", "E"];
       document.getElementById("catOptionsBox").innerHTML = qObj.opts.map((opt, idx) => `<button type="button" class="cat-option ${catUserAnswers[catCurrentIdx] === idx ? "selected" : ""}" onclick="selectCatOption(${idx})"><strong>${letters[idx]}.</strong> <span>${opt}</span></button>`).join("");
       document.getElementById("catNumNav").innerHTML = catQuestionsBank.map((_, i) => `<button type="button" class="cat-num-btn ${catUserAnswers[i] !== null ? "answered" : ""} ${i === catCurrentIdx ? "current" : ""}" onclick="jumpCatQuestion(${i})">${i + 1}</button>`).join("");
     }
@@ -1578,26 +1960,23 @@ Ongkos Kirim | 20000</textarea></div>
     function finishCatExam() {
       clearInterval(catTimerInterval);
       let sTwk = 0, sTiu = 0, sTkp = 0;
-      catQuestionsBank.forEach((q, i) => { const ans = catUserAnswers[i]; const pts = ans !== null ? q.scores[ans] : 0; if (q.sub === "TWK") sTwk += pts; else if (q.sub === "TIU") sTiu += pts; else sTkp += pts; });
-      const normTwk = sTwk * 6, normTiu = sTiu * 7, normTkp = sTkp * 9, totalSkd = normTwk + normTiu + normTkp;
-      const pass = normTwk >= 65 && normTiu >= 80 && normTkp >= 166;
+      catQuestionsBank.forEach((q, i) => { const ans = catUserAnswers[i], pts = ans !== null ? q.scores[ans] : 0; if (q.sub === "TWK") sTwk += pts; else if (q.sub === "TIU") sTiu += pts; else sTkp += pts; });
+      const normTwk = sTwk * 6, normTiu = sTiu * 7, normTkp = sTkp * 9, totalSkd = normTwk + normTiu + normTkp, pass = normTwk >= 65 && normTiu >= 80 && normTkp >= 166;
       document.getElementById("catExamArea").style.display = "none";
-      const resArea = document.getElementById("catResultArea");
-      resArea.style.display = "block";
-      resArea.innerHTML = `<div style="background:var(--bg-input); border:1px solid ${pass ? "#10b981" : "#ef4444"}; border-radius:16px; padding:18px; text-align:center; margin-bottom:16px;">
+      const resArea = document.getElementById("catResultArea"); resArea.style.display = "block";
+      resArea.innerHTML = `<div style="background:var(--bg-input); border:1px solid ${pass ? "#10b981" : "#ef4444"}; border-radius:16px; padding:18px; text-align:center;">
         <div style="font-size:2rem; font-weight:800; color:#fcd34d;">Total Skor: ${totalSkd} / 550</div>
         <div style="font-weight:700; color:${pass ? "#34d399" : "#fb7185"}; margin:6px 0;">${pass ? "✅ LULUS PASSING GRADE BKN" : "⚠️ BELUM MEMENUHI PASSING GRADE"}</div>
         <div class="spec-grid" style="grid-template-columns:repeat(3,1fr);">
           <div class="spec-box"><div class="spec-label">TWK (PG 65)</div><div class="spec-val">${normTwk}</div></div>
           <div class="spec-box"><div class="spec-label">TIU (PG 80)</div><div class="spec-val">${normTiu}</div></div>
           <div class="spec-box"><div class="spec-label">TKP (PG 166)</div><div class="spec-val">${normTkp}</div></div>
-        </div>
-        <button type="button" class="btn" onclick="resetCatExam()">🔄 Ulangi Simulasi</button></div>`;
+        </div><button type="button" class="btn" onclick="resetCatExam()">🔄 Ulangi Simulasi</button></div>`;
     }
     function resetCatExam() { catCurrentIdx = 0; catUserAnswers = new Array(catQuestionsBank.length).fill(null); catSecondsLeft = 15 * 60; document.getElementById("catResultArea").style.display = "none"; document.getElementById("catExamArea").style.display = "block"; renderCatQuestion(); startCatTimer(); }
     renderCatQuestion(); startCatTimer();
 
-    // ==================== 3. TES KORAN / KRAEPELIN ====================
+    // ==================== CPNS 3, 4, 5 ====================
     let kraeA = 7, kraeB = 8, kraeCorrect = 0, kraeWrong = 0, kraeTimeLeft = 30, kraeTimer = null;
     function nextKraepelinPair() { kraeA = Math.floor(Math.random() * 9) + 1; kraeB = Math.floor(Math.random() * 9) + 1; document.getElementById("kraeNumbers").innerHTML = `${kraeA}<br>+<br>${kraeB}`; document.getElementById("kraeInput").value = ""; }
     function startKraepelinTest() {
@@ -1615,30 +1994,17 @@ Ongkos Kirim | 20000</textarea></div>
       else { kraeWrong++; document.getElementById("kraeWrong").textContent = kraeWrong; }
       nextKraepelinPair();
     }
-
-    // ==================== 4. SURAT CPNS 5 POIN & LAMARAN ====================
     function renderCpnsLetter() {
-      const type = document.getElementById("cpnsDocType").value;
-      const nama = document.getElementById("cpnsNama").value.trim() || "[Nama Lengkap]";
-      const ttl = document.getElementById("cpnsTtl").value.trim() || "[Tempat, Tanggal Lahir]";
-      const pend = document.getElementById("cpnsPend").value.trim() || "[Pendidikan]";
-      const jab = document.getElementById("cpnsJabatan").value.trim() || "[Formasi Jabatan]";
-      const inst = document.getElementById("cpnsInstansi").value.trim() || "[Nama Instansi]";
+      const type = document.getElementById("cpnsDocType").value, nama = document.getElementById("cpnsNama").value.trim() || "[Nama Lengkap]", ttl = document.getElementById("cpnsTtl").value.trim() || "[Tempat, Tanggal Lahir]", pend = document.getElementById("cpnsPend").value.trim() || "[Pendidikan]", jab = document.getElementById("cpnsJabatan").value.trim() || "[Formasi Jabatan]", inst = document.getElementById("cpnsInstansi").value.trim() || "[Nama Instansi]";
       document.getElementById("cpnsLetterBody").value = type === "5poin"
         ? `SURAT PERNYATAAN\n\nYang bertanda tangan di bawah ini:\nNama                      : ${nama}\nTempat, Tanggal Lahir     : ${ttl}\nPendidikan                : ${pend}\nJabatan yang Dilamar      : ${jab}\n\nMenyatakan dengan sesungguhnya bahwa saya:\n1. Tidak pernah dipidana dengan pidana penjara 2 (dua) tahun atau lebih;\n2. Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai PNS, PPPK, TNI, Polri, atau pegawai swasta;\n3. Tidak berkedudukan sebagai calon PNS, PNS, prajurit TNI, atau anggota Polri;\n4. Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis;\n5. Bersedia ditempatkan di seluruh wilayah NKRI atau negara lain yang ditentukan oleh Instansi Pemerintah.\n\nYang membuat pernyataan,\n[Tempel e-Meterai Rp 10.000]\n${nama}`
         : `Kepada Yth.\nKetua Panitia Seleksi CPNS ${inst}\nDi Tempat\n\nDengan hormat,\nSaya yang bertanda tangan di bawah ini:\nNama                      : ${nama}\nTempat, Tanggal Lahir     : ${ttl}\nPendidikan                : ${pend}\nJabatan yang Dilamar      : ${jab}\n\nMengajukan lamaran untuk mengikuti Seleksi Pengadaan CPNS di lingkungan ${inst}.\n\nHormat saya,\n[Tempel e-Meterai Rp 10.000]\n${nama}`;
     }
     renderCpnsLetter();
-
-    // ==================== 5. SKOR SKD+SKB & CHECKLIST ====================
     function calcCpnsFinalScore() {
-      const skd = parseFloat(document.getElementById("skorSkdInput").value) || 0;
-      const skb = parseFloat(document.getElementById("skorSkbInput").value) || 0;
-      const maxSkd = Math.max(1, parseFloat(document.getElementById("skorSkdMaxInput").value) || 550);
+      const skd = parseFloat(document.getElementById("skorSkdInput").value) || 0, skb = parseFloat(document.getElementById("skorSkbInput").value) || 0, maxSkd = Math.max(1, parseFloat(document.getElementById("skorSkdMaxInput").value) || 550);
       const bSkd = (skd / maxSkd) * 40, bSkb = (skb / 100) * 60;
-      document.getElementById("resBobotSkd").textContent = bSkd.toFixed(2);
-      document.getElementById("resBobotSkb").textContent = bSkb.toFixed(2);
-      document.getElementById("resTotalIntegrasi").textContent = (bSkd + bSkb).toFixed(2);
+      document.getElementById("resBobotSkd").textContent = bSkd.toFixed(2); document.getElementById("resBobotSkb").textContent = bSkb.toFixed(2); document.getElementById("resTotalIntegrasi").textContent = (bSkd + bSkb).toFixed(2);
     }
     calcCpnsFinalScore();
     const defaultChecklist = ["KTP Asli (JPG Maks 200 KB)", "Swafoto SSCASN (JPG Maks 200 KB)", "Pas Foto Latar Merah (JPG Maks 200 KB)", "Ijazah Asli + Akreditasi (PDF Maks 800 KB)", "Transkrip Nilai Asli (PDF Maks 1000 KB)", "Surat Lamaran e-Meterai (PDF)", "Surat Pernyataan 5 Poin e-Meterai (PDF)"];
@@ -1649,92 +2015,43 @@ Ongkos Kirim | 20000</textarea></div>
     }
     renderSscasnChecklist();
 
-    // ==================== GURU 1: ANALISIS NILAI & KATROL RAPOR ====================
+    // ==================== GURU 1 - 4 ====================
     let lastKatrolRows = [];
     function processGuruGrades() {
-      const kkm = parseFloat(document.getElementById("guruKkm").value) || 75;
-      const minNew = parseFloat(document.getElementById("guruMinNew").value) || 76;
-      const maxNew = parseFloat(document.getElementById("guruMaxNew").value) || 95;
+      const kkm = parseFloat(document.getElementById("guruKkm").value) || 75, minNew = parseFloat(document.getElementById("guruMinNew").value) || 76, maxNew = parseFloat(document.getElementById("guruMaxNew").value) || 95;
       const lines = document.getElementById("guruGradesInput").value.split("\n").map((l) => l.trim()).filter(Boolean);
-      const parsed = lines.map((l) => {
-        const parts = l.split(/\||\t|,/);
-        const name = (parts[0] || "Siswa").trim();
-        const score = parseFloat((parts[1] || "0").replace(/[^0-9.]/g, "")) || 0;
-        return { name, score };
-      });
+      const parsed = lines.map((l) => { const p = l.split(/\||\t|,/); return { name: (p[0] || "Siswa").trim(), score: parseFloat((p[1] || "0").replace(/[^0-9.]/g, "")) || 0 }; });
       if (!parsed.length) return;
-      const scores = parsed.map((p) => p.score);
-      const minOld = Math.min(...scores), maxOld = Math.max(...scores);
-      const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
-      const passCount = scores.filter((s) => s >= kkm).length;
-
-      document.getElementById("gStatAvg").textContent = avg;
-      document.getElementById("gStatMinMax").textContent = `${maxOld} / ${minOld}`;
-      document.getElementById("gStatPass").textContent = `${passCount} Siswa`;
-      document.getElementById("gStatRem").textContent = `${parsed.length - passCount} Siswa`;
-
-      lastKatrolRows = parsed.map((p, idx) => {
-        const katrol = maxOld === minOld ? maxNew : Math.round(minNew + ((p.score - minOld) / (maxOld - minOld)) * (maxNew - minNew));
-        return { No: idx + 1, Nama: p.name, Nilai_Asli: p.score, Status_KKM: p.score >= kkm ? "Tuntas" : "Remedial", Nilai_Katrol: katrol };
-      });
-
-      document.getElementById("guruGradesTbody").innerHTML = lastKatrolRows.map((r) => `
-        <tr>
-          <td>${r.No}</td><td>${r.Nama}</td><td>${r.Nilai_Asli}</td>
-          <td style="color:${r.Status_KKM === "Tuntas" ? "#34d399" : "#fb7185"}; font-weight:700;">${r.Status_KKM}</td>
-          <td style="color:#fcd34d; font-weight:800;">${r.Nilai_Katrol}</td>
-        </tr>`).join("");
+      const scores = parsed.map((p) => p.score), minOld = Math.min(...scores), maxOld = Math.max(...scores), avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1), passCount = scores.filter((s) => s >= kkm).length;
+      document.getElementById("gStatAvg").textContent = avg; document.getElementById("gStatMinMax").textContent = `${maxOld} / ${minOld}`; document.getElementById("gStatPass").textContent = `${passCount} Siswa`; document.getElementById("gStatRem").textContent = `${parsed.length - passCount} Siswa`;
+      lastKatrolRows = parsed.map((p, idx) => ({ No: idx + 1, Nama: p.name, Nilai_Asli: p.score, Status_KKM: p.score >= kkm ? "Tuntas" : "Remedial", Nilai_Katrol: maxOld === minOld ? maxNew : Math.round(minNew + ((p.score - minOld) / (maxOld - minOld)) * (maxNew - minNew)) }));
+      document.getElementById("guruGradesTbody").innerHTML = lastKatrolRows.map((r) => `<tr><td>${r.No}</td><td>${r.Nama}</td><td>${r.Nilai_Asli}</td><td style="color:${r.Status_KKM === "Tuntas" ? "#34d399" : "#fb7185"}; font-weight:700;">${r.Status_KKM}</td><td style="color:#fcd34d; font-weight:800;">${r.Nilai_Katrol}</td></tr>`).join("");
     }
-    function exportGuruGradesExcel() {
-      if (!lastKatrolRows.length) return;
-      const ws = XLSX.utils.json_to_sheet(lastKatrolRows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Hasil_Katrol_Rapor");
-      XLSX.writeFile(wb, "Hasil_Katrol_Nilai_Rapor.xlsx");
-    }
+    function exportGuruGradesExcel() { if (!lastKatrolRows.length) return; const ws = XLSX.utils.json_to_sheet(lastKatrolRows), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Hasil_Katrol_Rapor"); XLSX.writeFile(wb, "Hasil_Katrol_Nilai_Rapor.xlsx"); }
     processGuruGrades();
 
-    // ==================== GURU 2: ACAK SOAL PAKET A & B ====================
     function generateShuffledExam() {
       const rawBlocks = document.getElementById("guruSoalInput").value.trim().split(/\n\s*\n/);
       const parsed = rawBlocks.map((blk) => {
         const lines = blk.split("\n").map((l) => l.trim()).filter(Boolean);
-        const qText = lines[0].replace(/^\d+[\.\)]\s*/, "");
-        const opts = lines.slice(1).map((o) => {
-          const isCorrect = o.startsWith("*");
-          const clean = o.replace(/^\*?[A-Ea-e][\.\)]\s*/, "");
-          return { text: clean, isCorrect };
-        });
-        return { qText, opts };
+        return { qText: lines[0].replace(/^\d+[\.\)]\s*/, ""), opts: lines.slice(1).map((o) => ({ text: o.replace(/^\*?[A-Ea-e][\.\)]\s*/, ""), isCorrect: o.startsWith("*") })) };
       }).filter((item) => item.opts.length >= 2);
-
       function buildPacket(label) {
-        const shuffledQ = [...parsed].sort(() => Math.random() - 0.5);
-        const letters = ["A", "B", "C", "D", "E"];
-        let textOut = `=== NASKAH SOAL ${label} ===\n\n`;
-        let keyOut = `\n=== KUNCI JAWABAN ${label} ===\n`;
+        const shuffledQ = [...parsed].sort(() => Math.random() - 0.5), letters = ["A", "B", "C", "D", "E"];
+        let textOut = `=== NASKAH SOAL ${label} ===\n\n`, keyOut = `\n=== KUNCI JAWABAN ${label} ===\n`;
         shuffledQ.forEach((item, idx) => {
-          const shOpts = [...item.opts].sort(() => Math.random() - 0.5);
-          textOut += `${idx + 1}. ${item.qText}\n`;
-          shOpts.forEach((op, oi) => {
-            textOut += `   ${letters[oi]}. ${op.text}\n`;
-            if (op.isCorrect) keyOut += `${idx + 1}. ${letters[oi]}  `;
-          });
+          const shOpts = [...item.opts].sort(() => Math.random() - 0.5); textOut += `${idx + 1}. ${item.qText}\n`;
+          shOpts.forEach((op, oi) => { textOut += `   ${letters[oi]}. ${op.text}\n`; if (op.isCorrect) keyOut += `${idx + 1}. ${letters[oi]}  `; });
           textOut += "\n";
         });
         return textOut + keyOut;
       }
-      document.getElementById("soalPaketAOut").value = buildPacket("PAKET A");
-      document.getElementById("soalPaketBOut").value = buildPacket("PAKET B");
+      document.getElementById("soalPaketAOut").value = buildPacket("PAKET A"); document.getElementById("soalPaketBOut").value = buildPacket("PAKET B");
     }
     generateShuffledExam();
 
-    // ==================== GURU 3: DESKRIPSI RAPOR & P5 ====================
     function generateRaporDesc() {
-      const siswa = document.getElementById("raporSiswa").value.trim() || "Ananda [Nama Siswa]";
-      const pred = document.getElementById("raporPredikat").value;
-      const mapel = document.getElementById("raporMapel").value.trim() || "[Mata Pelajaran / Dimensi P5]";
-      const materi = document.getElementById("raporMateri").value.trim() || "[materi kompetensi yang dipelajari]";
+      const siswa = document.getElementById("raporSiswa").value.trim() || "Ananda [Nama Siswa]", pred = document.getElementById("raporPredikat").value, mapel = document.getElementById("raporMapel").value.trim() || "[Mata Pelajaran / Dimensi P5]", materi = document.getElementById("raporMateri").value.trim() || "[materi kompetensi]";
       const templates = {
         "4": `${siswa} menunjukkan penguasaan yang sangat baik dan sangat berkembang dalam ${mapel}, khususnya pada kompetensi ${materi} secara mandiri dan konsisten.`,
         "3": `${siswa} menunjukkan penguasaan yang baik dan berkembang sesuai harapan dalam ${mapel}, terutama dalam memahami dan menerapkan ${materi}.`,
@@ -1745,245 +2062,107 @@ Ongkos Kirim | 20000</textarea></div>
     }
     generateRaporDesc();
 
-    // ==================== GURU 4: KARTU UJIAN & KURSI ACAK ====================
     function generateExamCards(shuffleSeat = false) {
-      const judul = document.getElementById("ujianJudul").value.trim() || "KARTU PESERTA UJIAN";
-      const ruang = document.getElementById("ujianRuang").value.trim() || "RUANG 01";
-      let rows = document.getElementById("ujianPesertaInput").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l, i) => {
-        const p = l.split("|");
-        return { name: (p[0] || "Peserta").trim(), nisn: (p[1] || `000${i + 1}`).trim(), seat: i + 1 };
-      });
-      if (shuffleSeat) {
-        const seats = rows.map((_, i) => i + 1).sort(() => Math.random() - 0.5);
-        rows = rows.map((r, i) => ({ ...r, seat: seats[i] }));
-      }
-      const box = document.getElementById("examCardsPreview");
-      box.innerHTML = rows.map((r, i) => `
-        <div class="exam-card-box">
-          <div>
-            <div style="font-size:0.65rem; font-weight:800; color:#1e3a8a;">${judul}</div>
-            <div style="font-size:0.95rem; font-weight:800; margin:3px 0;">${r.name}</div>
-            <div style="font-size:0.75rem; color:#475569;">NISN/ID: ${r.nisn}</div>
-            <div style="font-size:0.75rem; font-weight:700; color:#b45309; margin-top:4px;">${ruang} • KURSI #${String(r.seat).padStart(2, "0")}</div>
-          </div>
-          <div id="examQr_${i}"></div>
-        </div>`).join("");
-      rows.forEach((r, i) => {
-        new QRCode(document.getElementById(`examQr_${i}`), { text: `${r.nisn}|${r.name}|Kursi-${r.seat}`, width: 64, height: 64 });
-      });
+      const judul = document.getElementById("ujianJudul").value.trim() || "KARTU PESERTA UJIAN", ruang = document.getElementById("ujianRuang").value.trim() || "RUANG 01";
+      let rows = document.getElementById("ujianPesertaInput").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l, i) => { const p = l.split("|"); return { name: (p[0] || "Peserta").trim(), nisn: (p[1] || `000${i + 1}`).trim(), seat: i + 1 }; });
+      if (shuffleSeat) { const seats = rows.map((_, i) => i + 1).sort(() => Math.random() - 0.5); rows = rows.map((r, i) => ({ ...r, seat: seats[i] })); }
+      document.getElementById("examCardsPreview").innerHTML = rows.map((r, i) => `<div class="exam-card-box"><div><div style="font-size:0.65rem; font-weight:800; color:#1e3a8a;">${judul}</div><div style="font-size:0.95rem; font-weight:800; margin:3px 0;">${r.name}</div><div style="font-size:0.75rem; color:#475569;">NISN/ID: ${r.nisn}</div><div style="font-size:0.75rem; font-weight:700; color:#b45309; margin-top:4px;">${ruang} • KURSI #${String(r.seat).padStart(2, "0")}</div></div><div id="examQr_${i}"></div></div>`).join("");
+      rows.forEach((r, i) => new QRCode(document.getElementById(`examQr_${i}`), { text: `${r.nisn}|${r.name}|Kursi-${r.seat}`, width: 64, height: 64 }));
     }
     function downloadExamCardsPng() {
-      const rows = document.getElementById("ujianPesertaInput").value.split("\n").filter(Boolean);
-      const canvas = document.createElement("canvas");
+      const rows = document.getElementById("ujianPesertaInput").value.split("\n").filter(Boolean), canvas = document.createElement("canvas");
       canvas.width = 900; canvas.height = Math.max(220, Math.ceil(rows.length / 2) * 145 + 40);
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const judul = document.getElementById("ujianJudul").value.trim();
-      const ruang = document.getElementById("ujianRuang").value.trim();
-      rows.forEach((l, i) => {
-        const p = l.split("|");
-        const col = i % 2, row = Math.floor(i / 2);
-        const x = 30 + col * 430, y = 25 + row * 140;
-        drawRoundedRect(ctx, x, y, 410, 125, 10, "#ffffff", "#0f172a", 2);
-        ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 12px Arial"; ctx.fillText(judul, x + 16, y + 26);
-        ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Arial"; ctx.fillText((p[0] || "").trim(), x + 16, y + 54);
-        ctx.fillStyle = "#475569"; ctx.font = "14px Arial"; ctx.fillText(`ID: ${(p[1] || "").trim()}  |  ${ruang} - Kursi #${i + 1}`, x + 16, y + 84);
-      });
+      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const judul = document.getElementById("ujianJudul").value.trim(), ruang = document.getElementById("ujianRuang").value.trim();
+      rows.forEach((l, i) => { const p = l.split("|"), col = i % 2, row = Math.floor(i / 2), x = 30 + col * 430, y = 25 + row * 140; drawRoundedRect(ctx, x, y, 410, 125, 10, "#ffffff", "#0f172a", 2); ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 12px Arial"; ctx.fillText(judul, x + 16, y + 26); ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Arial"; ctx.fillText((p[0] || "").trim(), x + 16, y + 54); ctx.fillStyle = "#475569"; ctx.font = "14px Arial"; ctx.fillText(`ID: ${(p[1] || "").trim()}  |  ${ruang} - Kursi #${i + 1}`, x + 16, y + 84); });
       const a = document.createElement("a"); a.download = "Kartu_Peserta_Ujian.png"; a.href = canvas.toDataURL("image/png"); a.click();
     }
     generateExamCards();
 
-    // ==================== HR 1: REKAP ABSENSI EXCEL ====================
+    // ==================== HR 1 - 4 & SLIP EXCEL ====================
     let hrAbsenSummary = [];
     document.getElementById("hrAbsenFile").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-        const [stdH, stdM] = document.getElementById("hrJamMasuk").value.split(":").map(Number);
-        const tol = parseInt(document.getElementById("hrTolTelat").value, 10) || 0;
-        const limitMins = stdH * 60 + stdM + tol;
-
-        const map = {};
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" }), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+        const [stdH, stdM] = document.getElementById("hrJamMasuk").value.split(":").map(Number), tol = parseInt(document.getElementById("hrTolTelat").value, 10) || 0, limitMins = stdH * 60 + stdM + tol, map = {};
         rows.forEach((r) => {
-          const keys = Object.keys(r);
-          const empKey = keys.find((k) => /nama|nik|karyawan|id/i.test(k)) || keys[0];
-          const timeKey = keys.find((k) => /jam|masuk|scan|in|waktu/i.test(k)) || keys[keys.length - 1];
-          const emp = String(r[empKey] || "").trim();
-          const timeStr = String(r[timeKey] || "").trim();
+          const keys = Object.keys(r), empKey = keys.find((k) => /nama|nik|karyawan|id/i.test(k)) || keys[0], timeKey = keys.find((k) => /jam|masuk|scan|in|waktu/i.test(k)) || keys[keys.length - 1], emp = String(r[empKey] || "").trim(), timeStr = String(r[timeKey] || "").trim();
           if (!emp) return;
           if (!map[emp]) map[emp] = { Karyawan: emp, Total_Hadir: 0, Hari_Terlambat: 0, Total_Menit_Telat: 0 };
           map[emp].Total_Hadir++;
           const mMatch = timeStr.match(/(\d{1,2})[:.](\d{2})/);
-          if (mMatch) {
-            const scanMins = parseInt(mMatch[1], 10) * 60 + parseInt(mMatch[2], 10);
-            if (scanMins > limitMins) {
-              map[emp].Hari_Terlambat++;
-              map[emp].Total_Menit_Telat += (scanMins - (stdH * 60 + stdM));
-            }
-          }
+          if (mMatch) { const scanMins = parseInt(mMatch[1], 10) * 60 + parseInt(mMatch[2], 10); if (scanMins > limitMins) { map[emp].Hari_Terlambat++; map[emp].Total_Menit_Telat += (scanMins - (stdH * 60 + stdM)); } }
         });
         hrAbsenSummary = Object.values(map);
         document.getElementById("hrAbsenStatus").textContent = `✅ Berhasil merekap ${hrAbsenSummary.length} karyawan dari ${rows.length} baris log.`;
         document.getElementById("hrAbsenTbody").innerHTML = hrAbsenSummary.map((x) => `<tr><td><strong>${x.Karyawan}</strong></td><td>${x.Total_Hadir} hari</td><td>${x.Hari_Terlambat} hari</td><td style="color:#fb7185; font-weight:700;">${x.Total_Menit_Telat} menit</td></tr>`).join("");
-        document.getElementById("hrAbsenTableWrap").style.display = "block";
-        document.getElementById("hrExportAbsenBtn").style.display = "block";
+        document.getElementById("hrAbsenTableWrap").style.display = document.getElementById("hrExportAbsenBtn").style.display = "block";
       };
       reader.readAsArrayBuffer(f);
     });
-    function exportHrAbsenExcel() {
-      if (!hrAbsenSummary.length) return;
-      const ws = XLSX.utils.json_to_sheet(hrAbsenSummary);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Rekap_Absensi");
-      XLSX.writeFile(wb, "Rekap_Absensi_Karyawan.xlsx");
-    }
+    function exportHrAbsenExcel() { if (!hrAbsenSummary.length) return; const ws = XLSX.utils.json_to_sheet(hrAbsenSummary), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Rekap_Absensi"); XLSX.writeFile(wb, "Rekap_Absensi_Karyawan.xlsx"); }
 
-    // ==================== HR 2: KALKULATOR PKWT, PESANGON & PRORATA ====================
     function calcHrCompensation() {
-      const type = document.getElementById("hrCalcType").value;
-      const upah = parseFloat(document.getElementById("hrUpahBulan").value) || 0;
-      const masa = parseFloat(document.getElementById("hrMasaBulan").value) || 1;
+      const type = document.getElementById("hrCalcType").value, upah = parseFloat(document.getElementById("hrUpahBulan").value) || 0, masa = parseFloat(document.getElementById("hrMasaBulan").value) || 1;
       let total = 0, rumus = "";
-      if (type === "pkwt") {
-        total = (masa / 12) * upah;
-        rumus = `${masa} bln / 12 × 1 Bulan Upah`;
-      } else if (type === "phk") {
-        const tahun = Math.floor(masa / 12);
-        const multPesangon = Math.min(9, tahun + 1);
-        const multUpmk = tahun >= 3 ? Math.min(10, Math.floor(tahun / 3) + 1) : 0;
-        total = (multPesangon + multUpmk) * upah;
-        rumus = `${multPesangon}× Pesangon + ${multUpmk}× UPMK`;
-      } else {
-        total = (masa / 25) * upah;
-        rumus = `${masa} hari kerja / 25 × Upah`;
-      }
-      document.getElementById("hrRumusLabel").textContent = rumus;
-      document.getElementById("hrHasilKompensasi").textContent = `Rp ${Math.round(total).toLocaleString("id-ID")}`;
+      if (type === "pkwt") { total = (masa / 12) * upah; rumus = `${masa} bln / 12 × 1 Bulan Upah`; }
+      else if (type === "phk") { const tahun = Math.floor(masa / 12), multPesangon = Math.min(9, tahun + 1), multUpmk = tahun >= 3 ? Math.min(10, Math.floor(tahun / 3) + 1) : 0; total = (multPesangon + multUpmk) * upah; rumus = `${multPesangon}× Pesangon + ${multUpmk}× UPMK`; }
+      else { total = (masa / 25) * upah; rumus = `${masa} hari kerja / 25 × Upah`; }
+      document.getElementById("hrRumusLabel").textContent = rumus; document.getElementById("hrHasilKompensasi").textContent = `Rp ${Math.round(total).toLocaleString("id-ID")}`;
     }
     calcHrCompensation();
 
-    // ==================== HR 3: SURAT PKWT, SP & PAKLARING ====================
     function renderHrLetter() {
-      const jenis = document.getElementById("hrSuratJenis").value;
-      const pt = document.getElementById("hrPtName").value.trim() || "[Nama Perusahaan]";
-      const emp = document.getElementById("hrEmpName").value.trim() || "[Nama Karyawan / NIK]";
-      const role = document.getElementById("hrEmpRole").value.trim() || "[Jabatan]";
-      const note = document.getElementById("hrEmpNote").value.trim() || "[Periode / Keterangan]";
-      if (jenis === "paklaring") {
-        document.getElementById("hrSuratBody").value = `SURAT KETERANGAN KERJA (PAKLARING)\n\nYang bertanda tangan di bawah ini, Manajemen ${pt}, menerangkan dengan sesungguhnya bahwa:\n\nNama / NIK          : ${emp}\nJabatan Terakhir    : ${role}\nMasa Kerja          : ${note}\n\nAdalah benar pernah bekerja di ${pt} dengan dedikasi dan kinerja yang baik hingga berakhirnya masa hubungan kerja.\n\nHormat kami,\nHRD ${pt}`;
-      } else if (jenis === "sp1") {
-        document.getElementById("hrSuratBody").value = `SURAT PERINGATAN PERTAMA (SP-1)\n\nDiberikan kepada:\nNama / NIK          : ${emp}\nJabatan             : ${role}\n\nSehubungan dengan pelanggaran tata tertib perusahaan berupa: ${note}, maka perusahaan memberikan Surat Peringatan Pertama (SP-1) yang berlaku selama 6 (enam) bulan ke depan.\n\nHRD ${pt}`;
-      } else {
-        document.getElementById("hrSuratBody").value = `PERJANJIAN KERJA WAKTU TERTENTU (PKWT)\n\nAntara ${pt} (Pihak Pertama) dengan:\nNama / NIK          : ${emp}\nJabatan             : ${role}\nJangka Waktu        : ${note}\n\nKedua belah pihak sepakat mengikatkan diri dalam hubungan kerja waktu tertentu sesuai peraturan ketenagakerjaan yang berlaku.`;
-      }
+      const jenis = document.getElementById("hrSuratJenis").value, pt = document.getElementById("hrPtName").value.trim() || "[Nama Perusahaan]", emp = document.getElementById("hrEmpName").value.trim() || "[Nama Karyawan / NIK]", role = document.getElementById("hrEmpRole").value.trim() || "[Jabatan]", note = document.getElementById("hrEmpNote").value.trim() || "[Periode / Keterangan]";
+      if (jenis === "paklaring") document.getElementById("hrSuratBody").value = `SURAT KETERANGAN KERJA (PAKLARING)\n\nYang bertanda tangan di bawah ini, Manajemen ${pt}, menerangkan dengan sesungguhnya bahwa:\n\nNama / NIK          : ${emp}\nJabatan Terakhir    : ${role}\nMasa Kerja          : ${note}\n\nAdalah benar pernah bekerja di ${pt} dengan dedikasi dan kinerja yang baik hingga berakhirnya masa hubungan kerja.\n\nHormat kami,\nHRD ${pt}`;
+      else if (jenis === "sp1") document.getElementById("hrSuratBody").value = `SURAT PERINGATAN PERTAMA (SP-1)\n\nDiberikan kepada:\nNama / NIK          : ${emp}\nJabatan             : ${role}\n\nSehubungan dengan pelanggaran tata tertib perusahaan berupa: ${note}, maka perusahaan memberikan Surat Peringatan Pertama (SP-1) yang berlaku selama 6 (enam) bulan ke depan.\n\nHRD ${pt}`;
+      else document.getElementById("hrSuratBody").value = `PERJANJIAN KERJA WAKTU TERTENTU (PKWT)\n\nAntara ${pt} (Pihak Pertama) dengan:\nNama / NIK          : ${emp}\nJabatan             : ${role}\nJangka Waktu        : ${note}\n\nKedua belah pihak sepakat mengikatkan diri dalam hubungan kerja waktu tertentu sesuai peraturan ketenagakerjaan yang berlaku.`;
     }
     renderHrLetter();
 
-    // ==================== HR 4: SLIP GAJI MASSAL PDF ====================
     let batchWorkbook = null;
     document.getElementById("batchSlipExcelInput").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        batchWorkbook = XLSX.read(new Uint8Array(ev.target.result), { type: "array", cellDates: true });
-        document.getElementById("batchSlipStatus").textContent = `✅ File siap diproses massal: ${f.name}`;
-        document.getElementById("downloadBatchPdfBtn").style.display = "block";
-      };
-      r.readAsArrayBuffer(f);
+      const r = new FileReader(); r.onload = (ev) => { batchWorkbook = XLSX.read(new Uint8Array(ev.target.result), { type: "array", cellDates: true }); document.getElementById("batchSlipStatus").textContent = `✅ File siap diproses massal: ${f.name}`; document.getElementById("downloadBatchPdfBtn").style.display = "block"; }; r.readAsArrayBuffer(f);
     });
     async function generateBatchSlipPdf() {
       if (!batchWorkbook) return;
-      const st = document.getElementById("batchSlipStatus");
-      st.textContent = "⏳ Merender semua kartu slip gaji menjadi PDF...";
-      const { PDFDocument } = PDFLib;
-      const pdfDoc = await PDFDocument.create();
-      const sheet = batchWorkbook.Sheets[batchWorkbook.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null });
-      let headerIdx = 0;
-      for (let i = 0; i < Math.min(rows.length, 15); i++) {
-        if ((rows[i] || []).filter((c) => typeof c === "string" && c.trim()).length >= 3) { headerIdx = i; break; }
-      }
-      const headers = rows[headerIdx] || [];
-      let count = 0;
+      const st = document.getElementById("batchSlipStatus"); st.textContent = "⏳ Merender semua kartu slip gaji menjadi PDF...";
+      const { PDFDocument } = PDFLib, pdfDoc = await PDFDocument.create(), sheet = batchWorkbook.Sheets[batchWorkbook.SheetNames[0]], rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null });
+      let headerIdx = 0; for (let i = 0; i < Math.min(rows.length, 15); i++) { if ((rows[i] || []).filter((c) => typeof c === "string" && c.trim()).length >= 3) { headerIdx = i; break; } }
+      const headers = rows[headerIdx] || []; let count = 0;
       for (let r = headerIdx + 1; r < rows.length; r++) {
-        const row = rows[r] || [];
-        if (row.filter((c) => c != null && String(c).trim() !== "").length < 2) continue;
-        let nik = "-", nama = `Karyawan #${r}`, totalItem = null;
-        const items = [];
-        row.forEach((val, ci) => {
-          if (val == null || String(val).trim() === "") return;
-          const title = formatHeaderLabel(headers[ci] || `Kolom ${ci + 1}`);
-          const low = title.toLowerCase();
-          if (low.includes("nik")) nik = String(val).trim();
-          else if (low.includes("nama")) nama = formatCellValue(val);
-          else if (low.includes("total") || low.includes("bersih")) totalItem = [title, formatCellValue(val)];
-          else items.push([title, formatCellValue(val)]);
-        });
-        const canvas = renderSlipCardCanvas({ sheet: batchWorkbook.SheetNames[0], rowNum: r + 1, nik, nama, items, totalItem });
-        const jpgBuf = await fetch(canvas.toDataURL("image/jpeg", 0.85)).then((res) => res.arrayBuffer());
-        const jpgImg = await pdfDoc.embedJpg(jpgBuf);
-        const page = pdfDoc.addPage([jpgImg.width, jpgImg.height]);
-        page.drawImage(jpgImg, { x: 0, y: 0, width: jpgImg.width, height: jpgImg.height });
-        count++;
+        const row = rows[r] || []; if (row.filter((c) => c != null && String(c).trim() !== "").length < 2) continue;
+        let nik = "-", nama = `Karyawan #${r}`, totalItem = null; const items = [];
+        row.forEach((val, ci) => { if (val == null || String(val).trim() === "") return; const title = formatHeaderLabel(headers[ci] || `Kolom ${ci + 1}`), low = title.toLowerCase(); if (low.includes("nik")) nik = String(val).trim(); else if (low.includes("nama")) nama = formatCellValue(val); else if (low.includes("total") || low.includes("bersih")) totalItem = [title, formatCellValue(val)]; else items.push([title, formatCellValue(val)]); });
+        const canvas = renderSlipCardCanvas({ sheet: batchWorkbook.SheetNames[0], rowNum: r + 1, nik, nama, items, totalItem }), jpgImg = await pdfDoc.embedJpg(await fetch(canvas.toDataURL("image/jpeg", 0.85)).then((res) => res.arrayBuffer()));
+        pdfDoc.addPage([jpgImg.width, jpgImg.height]).drawImage(jpgImg, { x: 0, y: 0, width: jpgImg.width, height: jpgImg.height }); count++;
       }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([await pdfDoc.save()], { type: "application/pdf" }));
-      a.download = `Slip_Gaji_Massal_${count}_Karyawan.pdf`;
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await pdfDoc.save()], { type: "application/pdf" })); a.download = `Slip_Gaji_Massal_${count}_Karyawan.pdf`; a.click();
       st.textContent = `✅ Selesai! ${count} slip gaji berhasil digabung dalam 1 PDF.`;
     }
 
-    // ==================== SLIP EXCEL (SATUAN) ====================
     let loadedWorkbook = null;
     const excelInput = document.getElementById("excelInput"), keywordInput = document.getElementById("keywordInput"), searchBtn = document.getElementById("searchBtn"), excelResults = document.getElementById("excelResults");
-    excelInput.addEventListener("change", (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        loadedWorkbook = XLSX.read(new Uint8Array(evt.target.result), { type: "array", cellDates: true });
-        document.getElementById("excelStatus").textContent = `✅ Siap: ${file.name} (${loadedWorkbook.SheetNames.length} sheet)`;
-        keywordInput.disabled = searchBtn.disabled = false; keywordInput.focus();
-      };
-      reader.readAsArrayBuffer(file);
-    });
-    searchBtn.addEventListener("click", runExcelSearch);
-    keywordInput.addEventListener("keyup", (e) => { if (e.key === "Enter") runExcelSearch(); });
-
+    excelInput.addEventListener("change", (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (evt) => { loadedWorkbook = XLSX.read(new Uint8Array(evt.target.result), { type: "array", cellDates: true }); document.getElementById("excelStatus").textContent = `✅ Siap: ${file.name} (${loadedWorkbook.SheetNames.length} sheet)`; keywordInput.disabled = searchBtn.disabled = false; keywordInput.focus(); }; reader.readAsArrayBuffer(file); });
+    searchBtn.addEventListener("click", runExcelSearch); keywordInput.addEventListener("keyup", (e) => { if (e.key === "Enter") runExcelSearch(); });
     function formatDateDDMMYYYY(d) { return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; }
-    function formatHeaderLabel(val) {
-      if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val);
-      const s = String(val ?? "").trim().replace(/\n/g, " ");
-      if (s.length >= 10 && s[4] === "-" && s[7] === "-" && s.includes("00:00:00")) { const p = s.slice(0, 10).split("-"); return `${p[2]}-${p[1]}-${p[0]}`; }
-      return s;
-    }
-    function formatCellValue(val) {
-      if (val === null || val === undefined) return "-";
-      if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val);
-      if (typeof val === "number") return Number.isInteger(val) ? (Math.abs(val) >= 1000 ? val.toLocaleString("id-ID") : String(val)) : val.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return String(val).trim().replace(/\n/g, " ");
-    }
+    function formatHeaderLabel(val) { if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val); const s = String(val ?? "").trim().replace(/\n/g, " "); if (s.length >= 10 && s[4] === "-" && s[7] === "-" && s.includes("00:00:00")) { const p = s.slice(0, 10).split("-"); return `${p[2]}-${p[1]}-${p[0]}`; } return s; }
+    function formatCellValue(val) { if (val === null || val === undefined) return "-"; if (val instanceof Date && !isNaN(val)) return formatDateDDMMYYYY(val); if (typeof val === "number") return Number.isInteger(val) ? (Math.abs(val) >= 1000 ? val.toLocaleString("id-ID") : String(val)) : val.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return String(val).trim().replace(/\n/g, " "); }
     function searchRecordsInWorkbook(wb, keyword) {
       const kwLower = keyword.trim().toLowerCase(), records = [];
       for (const sheetName of wb.SheetNames) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null });
-        if (!rows || !rows.length) continue;
-        let headerIdx = 0;
-        for (let idx = 0; idx < Math.min(rows.length, 15); idx++) {
-          if ((rows[idx] || []).filter((c) => typeof c === "string" && c.trim().length > 0).length >= 3) { headerIdx = idx; break; }
-        }
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null }); if (!rows || !rows.length) continue;
+        let headerIdx = 0; for (let idx = 0; idx < Math.min(rows.length, 15); idx++) { if ((rows[idx] || []).filter((c) => typeof c === "string" && c.trim().length > 0).length >= 3) { headerIdx = idx; break; } }
         const headers = rows[headerIdx] || [];
         for (let rIdx = headerIdx + 1; rIdx < rows.length; rIdx++) {
-          const row = rows[rIdx] || [];
-          if (!row.filter((c) => c != null).map((c) => String(c).toLowerCase()).join(" ").includes(kwLower)) continue;
-          let nikVal = "-", namaVal = keyword.toUpperCase(), totalItem = null;
-          const items = [];
+          const row = rows[rIdx] || []; if (!row.filter((c) => c != null).map((c) => String(c).toLowerCase()).join(" ").includes(kwLower)) continue;
+          let nikVal = "-", namaVal = keyword.toUpperCase(), totalItem = null; const items = [];
           for (let colI = 0; colI < row.length; colI++) {
-            const cellVal = row[colI];
-            if (cellVal === null || cellVal === undefined || String(cellVal).trim() === "") continue;
-            const colTitle = formatHeaderLabel(colI < headers.length && headers[colI] != null ? headers[colI] : `Kolom ${colI + 1}`);
-            const titleLow = colTitle.toLowerCase();
+            const cellVal = row[colI]; if (cellVal === null || cellVal === undefined || String(cellVal).trim() === "") continue;
+            const colTitle = formatHeaderLabel(colI < headers.length && headers[colI] != null ? headers[colI] : `Kolom ${colI + 1}`), titleLow = colTitle.toLowerCase();
             if (titleLow.includes("nik") || titleLow === "id") nikVal = String(cellVal).trim();
             else if (titleLow.includes("nama")) namaVal = formatCellValue(cellVal);
             else if (titleLow.includes("total") || titleLow.includes("jumlah") || titleLow.includes("bersih")) totalItem = [colTitle, formatCellValue(cellVal)];
@@ -1995,129 +2174,59 @@ Ongkos Kirim | 20000</textarea></div>
       return records;
     }
     function renderSlipCardCanvas(record) {
-      const width = 1080, pad = 44, headerH = 155, infoH = 135, rowH = 46;
-      const items = record.items, totalItem = record.totalItem;
-      const half = Math.ceil(items.length / 2);
-      const leftItems = items.slice(0, half), rightItems = items.slice(half);
-      const tableRows = Math.max(leftItems.length, rightItems.length, 1);
-      const tableH = 54 + tableRows * rowH + 20;
-      const height = headerH + infoH + tableH + (totalItem ? 115 : 55) + 30;
-      const canvas = document.createElement("canvas");
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#f4f7fb"; ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "#163a6c"; ctx.fillRect(0, 0, width, headerH);
-      ctx.textBaseline = "top"; ctx.textAlign = "left";
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Segoe UI', Arial"; ctx.fillText("RINCIAN DATA KARYAWAN / SLIP GAJI", pad, 34);
+      const width = 1080, pad = 44, headerH = 155, infoH = 135, rowH = 46, items = record.items, totalItem = record.totalItem, half = Math.ceil(items.length / 2), leftItems = items.slice(0, half), rightItems = items.slice(half), tableRows = Math.max(leftItems.length, rightItems.length, 1), tableH = 54 + tableRows * rowH + 20, height = headerH + infoH + tableH + (totalItem ? 115 : 55) + 30;
+      const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height; const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f4f7fb"; ctx.fillRect(0, 0, width, height); ctx.fillStyle = "#163a6c"; ctx.fillRect(0, 0, width, headerH);
+      ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Segoe UI', Arial"; ctx.fillText("RINCIAN DATA KARYAWAN / SLIP GAJI", pad, 34);
       ctx.fillStyle = "#c3daf8"; ctx.font = "20px 'Segoe UI', Arial"; ctx.fillText(`Sheet: ${record.sheet}  •  Baris Excel #${record.rowNum}`, pad, 82);
-      const yInfo = headerH + 20;
-      drawRoundedRect(ctx, pad, yInfo, width - pad * 2, infoH - 15, 14, "#ffffff", "#d7e0ec", 2);
+      const yInfo = headerH + 20; drawRoundedRect(ctx, pad, yInfo, width - pad * 2, infoH - 15, 14, "#ffffff", "#d7e0ec", 2);
       ctx.fillStyle = "#5a697d"; ctx.font = "20px 'Segoe UI', Arial"; ctx.fillText(`NIK : ${record.nik}`, pad + 24, yInfo + 18);
       ctx.fillStyle = "#12233e"; ctx.font = "bold 28px 'Segoe UI', Arial"; ctx.fillText(record.nama, pad + 24, yInfo + 54);
-      const yTbl = yInfo + infoH + 5;
-      drawRoundedRect(ctx, pad, yTbl, width - pad * 2, tableH, 14, "#ffffff", "#d7e0ec", 2);
-      ctx.fillStyle = "#e8f0fc"; ctx.fillRect(pad + 2, yTbl + 2, width - pad * 2 - 4, 46);
-      ctx.fillStyle = "#163a6c"; ctx.font = "bold 21px 'Segoe UI', Arial"; ctx.fillText("Rincian Kolom & Nominal", pad + 22, yTbl + 12);
-      const midX = Math.floor(width / 2);
-      ctx.beginPath(); ctx.moveTo(midX, yTbl + 52); ctx.lineTo(midX, yTbl + tableH - 12); ctx.strokeStyle = "#e1e8f2"; ctx.lineWidth = 2; ctx.stroke();
+      const yTbl = yInfo + infoH + 5; drawRoundedRect(ctx, pad, yTbl, width - pad * 2, tableH, 14, "#ffffff", "#d7e0ec", 2);
+      ctx.fillStyle = "#e8f0fc"; ctx.fillRect(pad + 2, yTbl + 2, width - pad * 2 - 4, 46); ctx.fillStyle = "#163a6c"; ctx.font = "bold 21px 'Segoe UI', Arial"; ctx.fillText("Rincian Kolom & Nominal", pad + 22, yTbl + 12);
+      const midX = Math.floor(width / 2); ctx.beginPath(); ctx.moveTo(midX, yTbl + 52); ctx.lineTo(midX, yTbl + tableH - 12); ctx.strokeStyle = "#e1e8f2"; ctx.lineWidth = 2; ctx.stroke();
       for (let idx = 0; idx < tableRows; idx++) {
         const ry = yTbl + 54 + idx * rowH;
         if (idx % 2 === 1) { ctx.fillStyle = "#f9fbfe"; ctx.fillRect(pad + 6, ry, midX - pad - 10, rowH - 2); ctx.fillRect(midX + 4, ry, width - pad - midX - 10, rowH - 2); }
-        if (idx < leftItems.length) {
-          const [k, v] = leftItems[idx];
-          ctx.textAlign = "left"; ctx.fillStyle = "#4b586c"; ctx.font = "19px 'Segoe UI', Arial"; ctx.fillText(k.slice(0, 24), pad + 20, ry + 11);
-          ctx.textAlign = "right"; ctx.fillStyle = "#142034"; ctx.font = "bold 19px 'Segoe UI', Arial"; ctx.fillText(v, midX - 20, ry + 11);
-        }
-        if (idx < rightItems.length) {
-          const [k, v] = rightItems[idx];
-          ctx.textAlign = "left"; ctx.fillStyle = "#4b586c"; ctx.font = "19px 'Segoe UI', Arial"; ctx.fillText(k.slice(0, 24), midX + 20, ry + 11);
-          ctx.textAlign = "right"; ctx.fillStyle = "#142034"; ctx.font = "bold 19px 'Segoe UI', Arial"; ctx.fillText(v, width - pad - 20, ry + 11);
-        }
+        if (idx < leftItems.length) { const [k, v] = leftItems[idx]; ctx.textAlign = "left"; ctx.fillStyle = "#4b586c"; ctx.font = "19px 'Segoe UI', Arial"; ctx.fillText(k.slice(0, 24), pad + 20, ry + 11); ctx.textAlign = "right"; ctx.fillStyle = "#142034"; ctx.font = "bold 19px 'Segoe UI', Arial"; ctx.fillText(v, midX - 20, ry + 11); }
+        if (idx < rightItems.length) { const [k, v] = rightItems[idx]; ctx.textAlign = "left"; ctx.fillStyle = "#4b586c"; ctx.font = "19px 'Segoe UI', Arial"; ctx.fillText(k.slice(0, 24), midX + 20, ry + 11); ctx.textAlign = "right"; ctx.fillStyle = "#142034"; ctx.font = "bold 19px 'Segoe UI', Arial"; ctx.fillText(v, width - pad - 20, ry + 11); }
       }
-      if (totalItem) {
-        const yTot = yTbl + tableH + 18;
-        drawRoundedRect(ctx, pad, yTot, width - pad * 2, 76, 14, "#e6f6ec", "#8ccda5", 2);
-        ctx.textAlign = "left"; ctx.fillStyle = "#125f30"; ctx.font = "bold 24px 'Segoe UI', Arial"; ctx.fillText(totalItem[0].toUpperCase(), pad + 24, yTot + 23);
-        ctx.textAlign = "right"; ctx.fillStyle = "#0e5228"; ctx.font = "bold 28px 'Segoe UI', Arial"; ctx.fillText(totalItem[1], width - pad - 24, yTot + 20);
-      }
+      if (totalItem) { const yTot = yTbl + tableH + 18; drawRoundedRect(ctx, pad, yTot, width - pad * 2, 76, 14, "#e6f6ec", "#8ccda5", 2); ctx.textAlign = "left"; ctx.fillStyle = "#125f30"; ctx.font = "bold 24px 'Segoe UI', Arial"; ctx.fillText(totalItem[0].toUpperCase(), pad + 24, yTot + 23); ctx.textAlign = "right"; ctx.fillStyle = "#0e5228"; ctx.font = "bold 28px 'Segoe UI', Arial"; ctx.fillText(totalItem[1], width - pad - 24, yTot + 20); }
       return canvas;
     }
     function runExcelSearch() {
-      if (!loadedWorkbook) return;
-      const kw = keywordInput.value.trim();
-      if (kw.length < 2) { excelResults.innerHTML = `<div class="panel info-msg">⚠️ Ketik minimal <strong>2 huruf</strong> nama atau NIK.</div>`; return; }
-      const records = searchRecordsInWorkbook(loadedWorkbook, kw);
-      if (!records.length) { excelResults.innerHTML = `<div class="panel info-msg">❌ Kata kunci <strong>"${kw}"</strong> tidak ditemukan.</div>`; return; }
+      if (!loadedWorkbook) return; const kw = keywordInput.value.trim(); if (kw.length < 2) { excelResults.innerHTML = `<div class="panel info-msg">⚠️ Ketik minimal <strong>2 huruf</strong> nama atau NIK.</div>`; return; }
+      const records = searchRecordsInWorkbook(loadedWorkbook, kw); if (!records.length) { excelResults.innerHTML = `<div class="panel info-msg">❌ Kata kunci <strong>"${kw}"</strong> tidak ditemukan.</div>`; return; }
       excelResults.innerHTML = "";
       records.forEach((rec) => {
-        const wrapper = document.createElement("div"); wrapper.className = "card-wrapper";
-        const canvas = renderSlipCardCanvas(rec); wrapper.appendChild(canvas);
+        const wrapper = document.createElement("div"); wrapper.className = "card-wrapper"; const canvas = renderSlipCardCanvas(rec); wrapper.appendChild(canvas);
         const grid = document.createElement("div"); grid.className = "action-grid";
-        const dlBtn = document.createElement("button"); dlBtn.className = "btn btn-green"; dlBtn.textContent = "⬇️ Simpan PNG";
-        dlBtn.onclick = () => { const a = document.createElement("a"); a.download = `Slip_${rec.nama.replace(/[^a-z0-9_-]/gi, "_")}.png`; a.href = canvas.toDataURL("image/png"); a.click(); };
-        const waBtn = document.createElement("button"); waBtn.className = "btn btn-wa"; waBtn.textContent = "📲 Share WhatsApp";
-        waBtn.onclick = async () => {
-          const lines = [`*RINCIAN SLIP GAJI*`, `Nama: *${rec.nama}*`, `NIK: ${rec.nik}`];
-          rec.items.forEach(([k, v]) => lines.push(`• ${k}: *${v}*`));
-          if (rec.totalItem) lines.push(`*${rec.totalItem[0].toUpperCase()}: ${rec.totalItem[1]}*`);
-          const txt = lines.join("\n");
-          try {
-            const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-            const file = new File([blob], `Slip_${rec.nama}.png`, { type: "image/png" });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: txt }); return; }
-          } catch (e) {}
-          window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
-        };
+        const dlBtn = document.createElement("button"); dlBtn.className = "btn btn-green"; dlBtn.textContent = "⬇️ Simpan PNG"; dlBtn.onclick = () => { const a = document.createElement("a"); a.download = `Slip_${rec.nama.replace(/[^a-z0-9_-]/gi, "_")}.png`; a.href = canvas.toDataURL("image/png"); a.click(); };
+        const waBtn = document.createElement("button"); waBtn.className = "btn btn-wa"; waBtn.textContent = "📲 Share WhatsApp"; waBtn.onclick = async () => { const lines = [`*RINCIAN SLIP GAJI*`, `Nama: *${rec.nama}*`, `NIK: ${rec.nik}`]; rec.items.forEach(([k, v]) => lines.push(`• ${k}: *${v}*`)); if (rec.totalItem) lines.push(`*${rec.totalItem[0].toUpperCase()}: ${rec.totalItem[1]}*`); window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank"); };
         grid.appendChild(dlBtn); grid.appendChild(waBtn); wrapper.appendChild(grid); excelResults.appendChild(wrapper);
       });
     }
 
-    // ==================== GABUNG PDF ====================
+    // ==================== GABUNG PDF, LAMARAN, TTD, KOMPRES, QR, LEMBUR, DLL ====================
     let pdfQueue = [];
     document.getElementById("pdfFilesInput").addEventListener("change", (e) => { pdfQueue.push(...Array.from(e.target.files)); e.target.value = ""; renderPdfQueue(); });
-    function renderPdfQueue() {
-      document.getElementById("pdfFileList").innerHTML = pdfQueue.map((f, idx) => `
-        <li class="file-item"><span class="file-item-name">${idx + 1}. ${f.name}</span>
-          <div class="file-item-actions">
-            <button class="btn btn-sm" onclick="movePdfItem(${idx},-1)" ${idx===0?"disabled":""}>⬆️</button>
-            <button class="btn btn-sm" onclick="movePdfItem(${idx},1)" ${idx===pdfQueue.length-1?"disabled":""}>⬇️</button>
-            <button class="btn btn-sm btn-danger" onclick="removePdfItem(${idx})">✕</button>
-          </div></li>`).join("");
-      document.getElementById("mergePdfBtn").disabled = document.getElementById("clearPdfBtn").disabled = !pdfQueue.length;
-    }
+    function renderPdfQueue() { document.getElementById("pdfFileList").innerHTML = pdfQueue.map((f, idx) => `<li class="file-item"><span class="file-item-name">${idx + 1}. ${f.name}</span><div class="file-item-actions"><button class="btn btn-sm" onclick="movePdfItem(${idx},-1)" ${idx===0?"disabled":""}>⬆️</button><button class="btn btn-sm" onclick="movePdfItem(${idx},1)" ${idx===pdfQueue.length-1?"disabled":""}>⬇️</button><button class="btn btn-sm btn-danger" onclick="removePdfItem(${idx})">✕</button></div></li>`).join(""); document.getElementById("mergePdfBtn").disabled = document.getElementById("clearPdfBtn").disabled = !pdfQueue.length; }
     function movePdfItem(i, d) { const t = i + d; if (t < 0 || t >= pdfQueue.length) return; [pdfQueue[i], pdfQueue[t]] = [pdfQueue[t], pdfQueue[i]]; renderPdfQueue(); }
     function removePdfItem(i) { pdfQueue.splice(i, 1); renderPdfQueue(); }
     document.getElementById("clearPdfBtn").addEventListener("click", () => { pdfQueue = []; renderPdfQueue(); });
     document.getElementById("mergePdfBtn").addEventListener("click", async () => {
-      if (!pdfQueue.length) return;
-      const { PDFDocument } = PDFLib; const mergedPdf = await PDFDocument.create();
+      if (!pdfQueue.length) return; const { PDFDocument } = PDFLib, mergedPdf = await PDFDocument.create();
       for (const file of pdfQueue) {
         const buf = await file.arrayBuffer();
-        if (file.type === "application/pdf") {
-          const src = await PDFDocument.load(buf);
-          (await mergedPdf.copyPages(src, src.getPageIndices())).forEach((p) => mergedPdf.addPage(p));
-        } else {
-          const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
-          const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; });
-          const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0);
-          const jpg = await fetch(c.toDataURL("image/jpeg", 0.85)).then((r) => r.arrayBuffer());
-          const page = mergedPdf.addPage([img.width, img.height]);
-          page.drawImage(await mergedPdf.embedJpg(jpg), { x: 0, y: 0, width: img.width, height: img.height });
-        }
+        if (file.type === "application/pdf") { const src = await PDFDocument.load(buf); (await mergedPdf.copyPages(src, src.getPageIndices())).forEach((p) => mergedPdf.addPage(p)); }
+        else { const url = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); }); const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = url; }); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0); const jpg = await fetch(c.toDataURL("image/jpeg", 0.85)).then((r) => r.arrayBuffer()); mergedPdf.addPage([img.width, img.height]).drawImage(await mergedPdf.embedJpg(jpg), { x: 0, y: 0, width: img.width, height: img.height }); }
       }
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await mergedPdf.save()], { type: "application/pdf" }));
-      a.download = (document.getElementById("mergedFileName").value.trim() || "Berkas_Gabungan") + ".pdf"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await mergedPdf.save()], { type: "application/pdf" })); a.download = (document.getElementById("mergedFileName").value.trim() || "Berkas_Gabungan") + ".pdf"; a.click();
       document.getElementById("pdfStatus").textContent = "✅ File PDF gabungan berhasil diunduh!";
     });
 
-    // ==================== SURAT LAMARAN UMUM ====================
     function updateLamaranPreview() {
-      const nama = document.getElementById("lamarNama").value.trim() || "[Nama Lengkap]";
-      const ttl = document.getElementById("lamarTtl").value.trim() || "[Tempat, Tanggal Lahir]";
-      const pend = document.getElementById("lamarPendidikan").value.trim() || "[Pendidikan]";
-      const dom = document.getElementById("lamarDomisili").value.trim() || "[Domisili]";
-      const pt = document.getElementById("lamarPt").value.trim() || "[Nama Perusahaan]";
-      const pos = document.getElementById("lamarPosisi").value.trim() || "[Posisi]";
+      const nama = document.getElementById("lamarNama").value.trim() || "[Nama Lengkap]", ttl = document.getElementById("lamarTtl").value.trim() || "[Tempat, Tanggal Lahir]", pend = document.getElementById("lamarPendidikan").value.trim() || "[Pendidikan]", dom = document.getElementById("lamarDomisili").value.trim() || "[Domisili]", pt = document.getElementById("lamarPt").value.trim() || "[Nama Perusahaan]", pos = document.getElementById("lamarPosisi").value.trim() || "[Posisi]";
       document.getElementById("lamarSubjek").value = `Lamaran Kerja - ${pos} - ${nama}`;
       document.getElementById("lamarBody").value = `Yth. Bapak/Ibu HRD ${pt}\nDi Tempat\n\nDengan hormat,\nSaya yang bertanda tangan di bawah ini:\nNama                : ${nama}\nTempat, Tgl Lahir   : ${ttl}\nPendidikan          : ${pend}\nDomisili            : ${dom}\n\nBermaksud mengajukan lamaran pekerjaan untuk posisi ${pos} di ${pt}.\n\nHormat saya,\n${nama}`;
     }
@@ -2125,12 +2234,10 @@ Ongkos Kirim | 20000</textarea></div>
     function copyLamaranText() { navigator.clipboard.writeText(document.getElementById("lamarBody").value); document.getElementById("lamarStatus").textContent = "✅ Teks surat lamaran disalin!"; }
     function openMailClient() { window.location.href = `mailto:${encodeURIComponent(document.getElementById("lamarEmail").value.trim())}?subject=${encodeURIComponent(document.getElementById("lamarSubjek").value.trim())}&body=${encodeURIComponent(document.getElementById("lamarBody").value)}`; }
 
-    // ==================== TTD & CAP STEMPEL ====================
     const signCanvas = document.getElementById("signCanvas"), signCtx = signCanvas.getContext("2d");
-    let isSigning = false, signColor = "#0f172a";
-    signCtx.lineWidth = 4; signCtx.lineCap = "round"; signCtx.lineJoin = "round";
+    let isSigning = false, signColor = "#0f172a"; signCtx.lineWidth = 4; signCtx.lineCap = "round"; signCtx.lineJoin = "round";
     function switchSignMode(m) { document.getElementById("signDrawMode").style.display = m === "draw" ? "block" : "none"; document.getElementById("signUploadMode").style.display = m === "upload" ? "block" : "none"; }
-    function getCanvasPos(canvas, e) { const rect = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) }; }
+    function getCanvasPos(canvas, e) { const rect = canvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) }; }
     function setSignColor(color, el) { signColor = color; el.parentElement.querySelectorAll(".color-swatch").forEach((s) => s.classList.remove("active")); el.classList.add("active"); }
     signCanvas.addEventListener("mousedown", (e) => { isSigning = true; const p = getCanvasPos(signCanvas, e); signCtx.beginPath(); signCtx.moveTo(p.x, p.y); });
     signCanvas.addEventListener("mousemove", (e) => { if (!isSigning) return; const p = getCanvasPos(signCanvas, e); signCtx.strokeStyle = signColor; signCtx.lineTo(p.x, p.y); signCtx.stroke(); });
@@ -2140,51 +2247,22 @@ Ongkos Kirim | 20000</textarea></div>
     signCanvas.addEventListener("touchend", () => { isSigning = false; });
     function clearSignCanvas() { signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height); }
     function downloadSignPng(id) { const a = document.createElement("a"); a.download = "TTD_Stempel_Transparan.png"; a.href = document.getElementById(id).toDataURL("image/png"); a.click(); }
-
     let rawStampImg = null;
-    document.getElementById("stampPhotoInput").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { rawStampImg = im; processStampPhoto(); }; im.src = ev.target.result; }; r.readAsDataURL(f);
-    });
-    function processStampPhoto() {
-      if (!rawStampImg) return;
-      const c = document.getElementById("stampCanvas"), ctx = c.getContext("2d");
-      c.width = Math.min(800, rawStampImg.width); c.height = Math.round(rawStampImg.height * (c.width / rawStampImg.width));
-      ctx.drawImage(rawStampImg, 0, 0, c.width, c.height);
-      const imgData = ctx.getImageData(0, 0, c.width, c.height), d = imgData.data, thresh = parseInt(document.getElementById("stampThreshold").value, 10);
-      for (let i = 0; i < d.length; i += 4) { if (d[i] > thresh && d[i + 1] > thresh && d[i + 2] > thresh) d[i + 3] = 0; }
-      ctx.putImageData(imgData, 0, 0);
-    }
+    document.getElementById("stampPhotoInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { rawStampImg = im; processStampPhoto(); }; im.src = ev.target.result; }; r.readAsDataURL(f); });
+    function processStampPhoto() { if (!rawStampImg) return; const c = document.getElementById("stampCanvas"), ctx = c.getContext("2d"); c.width = Math.min(800, rawStampImg.width); c.height = Math.round(rawStampImg.height * (c.width / rawStampImg.width)); ctx.drawImage(rawStampImg, 0, 0, c.width, c.height); const imgData = ctx.getImageData(0, 0, c.width, c.height), d = imgData.data, thresh = parseInt(document.getElementById("stampThreshold").value, 10); for (let i = 0; i < d.length; i += 4) { if (d[i] > thresh && d[i + 1] > thresh && d[i + 2] > thresh) d[i + 3] = 0; } ctx.putImageData(imgData, 0, 0); }
 
-    // ==================== KOMPRES FOTO & PDF ====================
     let compSourceFile = null, compResultBlob = null, compResultName = "";
     document.getElementById("compressFileInput").addEventListener("change", (e) => { compSourceFile = e.target.files[0]; if (compSourceFile) runSmartCompress(); });
     async function runSmartCompress() {
-      if (!compSourceFile) return;
-      const targetKB = parseInt(document.getElementById("targetKbSelect").value, 10), maxW = parseInt(document.getElementById("compMaxWidth").value, 10);
-      if (compSourceFile.type === "application/pdf") {
-        const { PDFDocument } = PDFLib; const srcDoc = await PDFDocument.load(await compSourceFile.arrayBuffer());
-        compResultBlob = new Blob([await srcDoc.save({ useObjectStreams: true })], { type: "application/pdf" });
-        compResultName = `Kompres_${compSourceFile.name}`;
-        document.getElementById("compressStatus").textContent = `✅ PDF: ${(compResultBlob.size / 1024).toFixed(1)} KB`;
-        document.getElementById("compressActionArea").style.display = "block"; return;
-      }
-      const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(compSourceFile); });
-      const img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = dataUrl; });
-      compResultBlob = await compressImageToTargetKB(img, maxW, targetKB, false);
-      compResultName = `Kompres_${compSourceFile.name.replace(/\.[^/.]+$/, "")}.jpg`;
-      document.getElementById("compressStatus").textContent = `✅ Hasil: ${(compResultBlob.size / 1024).toFixed(1)} KB`;
-      document.getElementById("compressActionArea").style.display = "block";
+      if (!compSourceFile) return; const targetKB = parseInt(document.getElementById("targetKbSelect").value, 10), maxW = parseInt(document.getElementById("compMaxWidth").value, 10);
+      if (compSourceFile.type === "application/pdf") { const { PDFDocument } = PDFLib; const srcDoc = await PDFDocument.load(await compSourceFile.arrayBuffer()); compResultBlob = new Blob([await srcDoc.save({ useObjectStreams: true })], { type: "application/pdf" }); compResultName = `Kompres_${compSourceFile.name}`; document.getElementById("compressStatus").textContent = `✅ PDF: ${(compResultBlob.size / 1024).toFixed(1)} KB`; document.getElementById("compressActionArea").style.display = "block"; return; }
+      const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(compSourceFile); }), img = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = dataUrl; });
+      compResultBlob = await compressImageToTargetKB(img, maxW, targetKB, false); compResultName = `Kompres_${compSourceFile.name.replace(/\.[^/.]+$/, "")}.jpg`;
+      document.getElementById("compressStatus").textContent = `✅ Hasil: ${(compResultBlob.size / 1024).toFixed(1)} KB`; document.getElementById("compressActionArea").style.display = "block";
     }
     document.getElementById("downloadCompBtn").addEventListener("click", () => { if (!compResultBlob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(compResultBlob); a.download = compResultName; a.click(); });
 
-    // ==================== QR, WIFI & BARCODE ====================
-    function toggleQrModeInputs() {
-      const m = document.getElementById("qrModeSelect").value;
-      document.getElementById("qrWifiBox").style.display = m === "wifi" ? "block" : "none";
-      document.getElementById("qrStandardBox").style.display = m === "wifi" ? "none" : "block";
-      renderQrAndBarcode();
-    }
+    function toggleQrModeInputs() { const m = document.getElementById("qrModeSelect").value; document.getElementById("qrWifiBox").style.display = m === "wifi" ? "block" : "none"; document.getElementById("qrStandardBox").style.display = m === "wifi" ? "none" : "block"; renderQrAndBarcode(); }
     function getQrPayload() { return document.getElementById("qrModeSelect").value === "wifi" ? `WIFI:T:WPA;S:${document.getElementById("wifiSsid").value.trim() || "WiFi"};P:${document.getElementById("wifiPass").value.trim()};;` : (document.getElementById("qrTextInput").value.trim() || "AR-TOOLS"); }
     function renderQrAndBarcode() {
       const m = document.getElementById("qrModeSelect").value, payload = getQrPayload(), qrBox = document.getElementById("qrcodeContainer"), bcSvg = document.getElementById("barcodeSvg");
@@ -2192,101 +2270,43 @@ Ongkos Kirim | 20000</textarea></div>
       else { bcSvg.style.display = "none"; qrBox.style.display = "block"; qrBox.innerHTML = ""; new QRCode(qrBox, { text: payload, width: 185, height: 185, colorDark: "#0f172a", colorLight: "#ffffff" }); }
     }
     function copyQrText() { navigator.clipboard.writeText(getQrPayload()); document.getElementById("qrStatus").textContent = "✅ Disalin!"; }
-    function downloadQrOrBarcode() {
-      if (document.getElementById("qrModeSelect").value === "barcode") {
-        const a = document.createElement("a"); a.download = "Barcode.svg"; a.href = "data:image/svg+xml;base64," + btoa(new XMLSerializer().serializeToString(document.getElementById("barcodeSvg"))); a.click();
-      } else {
-        const img = document.querySelector("#qrcodeContainer img") || document.querySelector("#qrcodeContainer canvas"); if (!img) return;
-        const a = document.createElement("a"); a.download = "QR_Code.png"; a.href = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src; a.click();
-      }
-    }
+    function downloadQrOrBarcode() { if (document.getElementById("qrModeSelect").value === "barcode") { const a = document.createElement("a"); a.download = "Barcode.svg"; a.href = "data:image/svg+xml;base64," + btoa(new XMLSerializer().serializeToString(document.getElementById("barcodeSvg"))); a.click(); } else { const img = document.querySelector("#qrcodeContainer img") || document.querySelector("#qrcodeContainer canvas"); if (!img) return; const a = document.createElement("a"); a.download = "QR_Code.png"; a.href = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src; a.click(); } }
     renderQrAndBarcode();
 
-    // ==================== KALKULATOR LEMBUR & BPJS ====================
     function calculatePayroll() {
       const gp = parseFloat(document.getElementById("calcGajiPokok").value) || 0, jb = parseFloat(document.getElementById("calcJamBiasa").value) || 0, jl = parseFloat(document.getElementById("calcJamLibur").value) || 0;
-      const u = gp / 173, lembur = Math.round((jb <= 0 ? 0 : jb === 1 ? 1.5 * u : (1.5 + (jb - 1) * 2) * u) + jl * 2 * u);
-      const bpjs = Math.round(Math.min(gp, 12000000) * 0.01 + gp * 0.02 + Math.min(gp, 10042300) * 0.01);
-      document.getElementById("resUpahSejam").textContent = `Rp ${Math.round(u).toLocaleString("id-ID")}`;
-      document.getElementById("resTotalLembur").textContent = `Rp ${lembur.toLocaleString("id-ID")}`;
-      document.getElementById("resPotonganBpjs").textContent = `- Rp ${bpjs.toLocaleString("id-ID")}`;
-      document.getElementById("resThp").textContent = `Rp ${Math.max(0, Math.round(gp + lembur - bpjs)).toLocaleString("id-ID")}`;
+      const u = gp / 173, lembur = Math.round((jb <= 0 ? 0 : jb === 1 ? 1.5 * u : (1.5 + (jb - 1) * 2) * u) + jl * 2 * u), bpjs = Math.round(Math.min(gp, 12000000) * 0.01 + gp * 0.02 + Math.min(gp, 10042300) * 0.01);
+      document.getElementById("resUpahSejam").textContent = `Rp ${Math.round(u).toLocaleString("id-ID")}`; document.getElementById("resTotalLembur").textContent = `Rp ${lembur.toLocaleString("id-ID")}`; document.getElementById("resPotonganBpjs").textContent = `- Rp ${bpjs.toLocaleString("id-ID")}`; document.getElementById("resThp").textContent = `Rp ${Math.max(0, Math.round(gp + lembur - bpjs)).toLocaleString("id-ID")}`;
     }
     calculatePayroll();
 
-    // ==================== OCR, KELOMPOK, TEKS, POMODORO, ANAK, WA, NOTA, PASFOTO, CUACA, TIKTOK ====================
-    document.getElementById("ocrImageInput").addEventListener("change", async (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const st = document.getElementById("ocrStatus"); st.textContent = "⏳ Membaca teks...";
-      const res = await Tesseract.recognize(f, "ind+eng");
-      document.getElementById("ocrResultText").value = res.data.text.trim(); st.textContent = "✅ Selesai!";
-    });
+    document.getElementById("ocrImageInput").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; const st = document.getElementById("ocrStatus"); st.textContent = "⏳ Membaca teks..."; const res = await Tesseract.recognize(f, "ind+eng"); document.getElementById("ocrResultText").value = res.data.text.trim(); st.textContent = "✅ Selesai!"; });
 
     function getMemberNames() { return document.getElementById("memberListInput").value.split("\n").map((s) => s.trim()).filter(Boolean); }
     let wheelAngle = 0, isSpinning = false;
     function drawSpinWheel() {
-      const canvas = document.getElementById("wheelCanvas"); if (!canvas) return;
-      const ctx = canvas.getContext("2d"), names = getMemberNames(), cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 14;
+      const canvas = document.getElementById("wheelCanvas"); if (!canvas) return; const ctx = canvas.getContext("2d"), names = getMemberNames(), cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 14;
       ctx.clearRect(0, 0, canvas.width, canvas.height); if (!names.length) return;
       const slice = (2 * Math.PI) / names.length, colors = ["#f59e0b", "#3b82f6", "#10b981", "#8b5cf6", "#ec4899", "#06b6d4"];
-      names.forEach((name, i) => {
-        const start = wheelAngle + i * slice;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + slice);
-        ctx.fillStyle = colors[i % colors.length]; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "right"; ctx.fillText(name.slice(0, 14), r - 14, 5); ctx.restore();
-      });
+      names.forEach((name, i) => { const start = wheelAngle + i * slice; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + slice); ctx.fillStyle = colors[i % colors.length]; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke(); ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "right"; ctx.fillText(name.slice(0, 14), r - 14, 5); ctx.restore(); });
     }
     function spinTheWheel() {
       const names = getMemberNames(); if (!names.length || isSpinning) return; isSpinning = true; let speed = 0.4;
-      function anim() {
-        wheelAngle += speed; speed *= 0.975; drawSpinWheel();
-        if (speed > 0.003) requestAnimationFrame(anim);
-        else { isSpinning = false; const slice = (2 * Math.PI) / names.length, norm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI); document.getElementById("winnerResult").innerHTML = `🎉 Pemenang: <strong style="color:#fcd34d;">${names[Math.floor(norm / slice) % names.length]}</strong>`; }
-      }
+      function anim() { wheelAngle += speed; speed *= 0.975; drawSpinWheel(); if (speed > 0.003) requestAnimationFrame(anim); else { isSpinning = false; const slice = (2 * Math.PI) / names.length, norm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI); document.getElementById("winnerResult").innerHTML = `🎉 Pemenang: <strong style="color:#fcd34d;">${names[Math.floor(norm / slice) % names.length]}</strong>`; } }
       anim();
     }
-    function generateRandomGroups() {
-      const names = getMemberNames(), count = Math.max(2, parseInt(document.getElementById("groupCountInput").value, 10) || 2);
-      const shuffled = [...names].sort(() => Math.random() - 0.5), groups = Array.from({ length: count }, () => []);
-      shuffled.forEach((n, i) => groups[i % count].push(n));
-      document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, i) => `<div class="group-card"><h4>Kelompok ${i + 1}</h4><ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul></div>`).join("");
-    }
+    function generateRandomGroups() { const names = getMemberNames(), count = Math.max(2, parseInt(document.getElementById("groupCountInput").value, 10) || 2), shuffled = [...names].sort(() => Math.random() - 0.5), groups = Array.from({ length: count }, () => []); shuffled.forEach((n, i) => groups[i % count].push(n)); document.getElementById("groupsOutputGrid").innerHTML = groups.map((g, i) => `<div class="group-card"><h4>Kelompok ${i + 1}</h4><ul>${g.map((m) => `<li>${m}</li>`).join("")}</ul></div>`).join(""); }
     drawSpinWheel();
 
-    function updateTextStats() {
-      const val = document.getElementById("textToolInput").value, tr = val.trim();
-      document.getElementById("statWords").textContent = tr ? tr.split(/\s+/).length : 0;
-      document.getElementById("statChars").textContent = val.length;
-      document.getElementById("statLines").textContent = val ? val.split(/\n/).length : 0;
-    }
-    function transformText(mode) {
-      const el = document.getElementById("textToolInput"); let txt = el.value;
-      if (mode === "clean") txt = txt.replace(/\r?\n|\r/g, " ").replace(/\s+/g, " ").trim();
-      else if (mode === "upper") txt = txt.toUpperCase();
-      else if (mode === "title") txt = txt.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-      else if (mode === "sentence") txt = txt.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
-      el.value = txt; updateTextStats();
-    }
+    function updateTextStats() { const val = document.getElementById("textToolInput").value, tr = val.trim(); document.getElementById("statWords").textContent = tr ? tr.split(/\s+/).length : 0; document.getElementById("statChars").textContent = val.length; document.getElementById("statLines").textContent = val ? val.split(/\n/).length : 0; }
+    function transformText(mode) { const el = document.getElementById("textToolInput"); let txt = el.value; if (mode === "clean") txt = txt.replace(/\r?\n|\r/g, " ").replace(/\s+/g, " ").trim(); else if (mode === "upper") txt = txt.toUpperCase(); else if (mode === "title") txt = txt.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); else if (mode === "sentence") txt = txt.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase()); el.value = txt; updateTextStats(); }
 
     let pomoSeconds = 25 * 60, pomoBaseSeconds = 25 * 60, pomoInterval = null, audioCtx = null, noiseNode = null;
     function renderPomoDisplay() { document.getElementById("pomoDisplay").textContent = `${String(Math.floor(pomoSeconds / 60)).padStart(2, "0")}:${String(pomoSeconds % 60).padStart(2, "0")}`; }
     function setPomodoroMode(mins, label) { clearInterval(pomoInterval); pomoInterval = null; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; pomoBaseSeconds = pomoSeconds = mins * 60; document.getElementById("pomoLabel").textContent = label; renderPomoDisplay(); }
-    function togglePomodoro() {
-      const btn = document.getElementById("pomoStartBtn");
-      if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; btn.textContent = "▶️ Lanjutkan"; }
-      else { btn.textContent = "⏸️ Jeda"; pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; renderPomoDisplay(); } else { clearInterval(pomoInterval); pomoInterval = null; alert("⏰ Waktu selesai!"); } }, 1000); }
-    }
+    function togglePomodoro() { const btn = document.getElementById("pomoStartBtn"); if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; btn.textContent = "▶️ Lanjutkan"; } else { btn.textContent = "⏸️ Jeda"; pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; renderPomoDisplay(); } else { clearInterval(pomoInterval); pomoInterval = null; alert("⏰ Waktu selesai!"); } }, 1000); } }
     function resetPomodoro() { clearInterval(pomoInterval); pomoInterval = null; pomoSeconds = pomoBaseSeconds; document.getElementById("pomoStartBtn").textContent = "▶️ Mulai Timer"; renderPomoDisplay(); }
-    function toggleFocusNoise() {
-      const btn = document.getElementById("noiseToggleBtn");
-      if (noiseNode) { noiseNode.disconnect(); noiseNode = null; btn.textContent = "🌧️ Nyalakan Suara Hujan / White Noise Fokus"; return; }
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const bufferSize = 2 * audioCtx.sampleRate, noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate), output = noiseBuffer.getChannelData(0);
-      let lastOut = 0.0;
-      for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; output[i] = (lastOut + (0.02 * white)) / 1.02; lastOut = output[i]; output[i] *= 1.8; }
-      noiseNode = audioCtx.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true; noiseNode.connect(audioCtx.destination); noiseNode.start(0);
-      btn.textContent = "🔇 Matikan Suara Fokus";
-    }
+    function toggleFocusNoise() { const btn = document.getElementById("noiseToggleBtn"); if (noiseNode) { noiseNode.disconnect(); noiseNode = null; btn.textContent = "🌧️ Nyalakan Suara Hujan / White Noise Fokus"; return; } audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); const bufferSize = 2 * audioCtx.sampleRate, noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate), output = noiseBuffer.getChannelData(0); let lastOut = 0.0; for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; output[i] = (lastOut + (0.02 * white)) / 1.02; lastOut = output[i]; output[i] *= 1.8; } noiseNode = audioCtx.createBufferSource(); noiseNode.buffer = noiseBuffer; noiseNode.loop = true; noiseNode.connect(audioCtx.destination); noiseNode.start(0); btn.textContent = "🔇 Matikan Suara Fokus"; }
 
     const kidsCanvas = document.getElementById("kidsCanvas"), kidsCtx = kidsCanvas.getContext("2d");
     let isKidsDrawing = false, kidsToolMode = "brush", kidsVal = "#ef4444";
@@ -2301,38 +2321,20 @@ Ongkos Kirim | 20000</textarea></div>
 
     let kidsScore = 0, mathCorrectAns = 12;
     function switchKidsQuiz(m) { document.getElementById("kidsMathBox").style.display = m === "math" ? "block" : "none"; document.getElementById("kidsGuessBox").style.display = m === "guess" ? "block" : "none"; if (m === "guess") nextGuessQuestion(); }
-    function nextMathQuestion() {
-      const a = Math.floor(Math.random() * 12) + 2, b = Math.floor(Math.random() * 10) + 1; mathCorrectAns = a + b;
-      document.getElementById("mathQuestion").textContent = `${a} + ${b} = ?`; document.getElementById("mathAnswerInput").value = "";
-    }
-    function checkMathAnswer() {
-      if (parseInt(document.getElementById("mathAnswerInput").value, 10) === mathCorrectAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; document.getElementById("mathFeedback").textContent = "🎉 Benar! (+10)"; nextMathQuestion(); }
-      else document.getElementById("mathFeedback").textContent = "❌ Coba lagi!";
-    }
+    function nextMathQuestion() { const a = Math.floor(Math.random() * 12) + 2, b = Math.floor(Math.random() * 10) + 1; mathCorrectAns = a + b; document.getElementById("mathQuestion").textContent = `${a} + ${b} = ?`; document.getElementById("mathAnswerInput").value = ""; }
+    function checkMathAnswer() { if (parseInt(document.getElementById("mathAnswerInput").value, 10) === mathCorrectAns) { kidsScore += 10; document.getElementById("kidsTotalScore").textContent = kidsScore; document.getElementById("mathFeedback").textContent = "🎉 Benar! (+10)"; nextMathQuestion(); } else document.getElementById("mathFeedback").textContent = "❌ Coba lagi!"; }
     const guessBank = [{ emoji: "🇮🇩", q: "Bendera negara ini?", ans: "Indonesia", opts: ["Indonesia", "Singapura", "Jepang", "Polandia"] }, { emoji: "🐘", q: "Hewan berbelalai panjang?", ans: "Gajah", opts: ["Badak", "Gajah", "Kuda Nil", "Jerapah"] }];
-    function nextGuessQuestion() {
-      const item = guessBank[Math.floor(Math.random() * guessBank.length)];
-      document.getElementById("guessEmoji").textContent = item.emoji; document.getElementById("guessPrompt").textContent = item.q;
-      document.getElementById("guessOptions").innerHTML = item.opts.map((opt) => `<button type="button" class="btn btn-dark" onclick="if('${opt}'==='${item.ans}'){kidsScore+=10;document.getElementById('kidsTotalScore').textContent=kidsScore;nextGuessQuestion();}">${opt}</button>`).join("");
-    }
+    function nextGuessQuestion() { const item = guessBank[Math.floor(Math.random() * guessBank.length)]; document.getElementById("guessEmoji").textContent = item.emoji; document.getElementById("guessPrompt").textContent = item.q; document.getElementById("guessOptions").innerHTML = item.opts.map((opt) => `<button type="button" class="btn btn-dark" onclick="if('${opt}'==='${item.ans}'){kidsScore+=10;document.getElementById('kidsTotalScore').textContent=kidsScore;nextGuessQuestion();}">${opt}</button>`).join(""); }
 
     function applyWaTemplate() { const tpl = document.getElementById("waTemplateSelect").value; if (tpl) { document.getElementById("waGenMsg").value = tpl; updateWaGenLink(); } }
-    function updateWaGenLink() {
-      let phone = document.getElementById("waGenPhone").value.replace(/[^0-9]/g, ""); if (phone.startsWith("0")) phone = "62" + phone.slice(1);
-      const msg = document.getElementById("waGenMsg").value.trim(), url = `https://wa.me/${phone}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
-      document.getElementById("waGenOutput").value = url; document.getElementById("waTestBtn").href = url;
-    }
+    function updateWaGenLink() { let phone = document.getElementById("waGenPhone").value.replace(/[^0-9]/g, ""); if (phone.startsWith("0")) phone = "62" + phone.slice(1); const msg = document.getElementById("waGenMsg").value.trim(), url = `https://wa.me/${phone}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`; document.getElementById("waGenOutput").value = url; document.getElementById("waTestBtn").href = url; }
     updateWaGenLink();
 
     function renderNotaCanvas() {
-      const canvas = document.getElementById("notaCanvas"), ctx = canvas.getContext("2d");
-      const toko = document.getElementById("notaToko").value.trim() || "NAMA TOKO", pembeli = document.getElementById("notaPembeli").value.trim() || "Pelanggan";
-      const rows = document.getElementById("notaItems").value.split("\n").filter(Boolean).map((l) => { const p = l.split("|"); return { name: (p[0] || "").trim(), price: parseInt((p[1] || "0").replace(/[^0-9]/g, ""), 10) || 0 }; });
-      const total = rows.reduce((s, r) => s + r.price, 0);
-      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, canvas.width, 100);
-      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 28px Arial"; ctx.fillText(toko.toUpperCase(), 40, 58);
-      ctx.fillStyle = "#1e293b"; ctx.font = "bold 20px Arial"; ctx.fillText(`Kepada: ${pembeli}`, 40, 145);
+      const canvas = document.getElementById("notaCanvas"), ctx = canvas.getContext("2d"), toko = document.getElementById("notaToko").value.trim() || "NAMA TOKO", pembeli = document.getElementById("notaPembeli").value.trim() || "Pelanggan";
+      const rows = document.getElementById("notaItems").value.split("\n").filter(Boolean).map((l) => { const p = l.split("|"); return { name: (p[0] || "").trim(), price: parseInt((p[1] || "0").replace(/[^0-9]/g, ""), 10) || 0 }; }), total = rows.reduce((s, r) => s + r.price, 0);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, canvas.width, 100);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 28px Arial"; ctx.fillText(toko.toUpperCase(), 40, 58); ctx.fillStyle = "#1e293b"; ctx.font = "bold 20px Arial"; ctx.fillText(`Kepada: ${pembeli}`, 40, 145);
       let y = 195; rows.forEach((r) => { ctx.fillText(`• ${r.name} : Rp ${r.price.toLocaleString("id-ID")}`, 40, y); y += 38; });
       ctx.fillStyle = "#059669"; ctx.font = "bold 24px Arial"; ctx.fillText(`TOTAL: Rp ${total.toLocaleString("id-ID")}`, 40, y + 30);
     }
@@ -2342,12 +2344,9 @@ Ongkos Kirim | 20000</textarea></div>
     let rawPasImg = null;
     document.getElementById("pasFotoInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { rawPasImg = im; renderPasFoto(); }; im.src = ev.target.result; }; r.readAsDataURL(f); });
     function renderPasFoto() {
-      const c = document.getElementById("pasFotoCanvas"), ctx = c.getContext("2d"), sizeMap = { "2x3": [236, 354], "3x4": [354, 472], "4x6": [472, 709] };
-      const [tw, th] = sizeMap[document.getElementById("pasSizeSelect").value]; c.width = tw; c.height = th;
-      ctx.fillStyle = document.getElementById("pasBgColor").value; ctx.fillRect(0, 0, tw, th);
-      if (!rawPasImg) return;
-      const tmp = document.createElement("canvas"); tmp.width = tw; tmp.height = th;
-      const tctx = tmp.getContext("2d"), scale = Math.max(tw / rawPasImg.width, th / rawPasImg.height);
+      const c = document.getElementById("pasFotoCanvas"), ctx = c.getContext("2d"), sizeMap = { "2x3": [236, 354], "3x4": [354, 472], "4x6": [472, 709] }, [tw, th] = sizeMap[document.getElementById("pasSizeSelect").value];
+      c.width = tw; c.height = th; ctx.fillStyle = document.getElementById("pasBgColor").value; ctx.fillRect(0, 0, tw, th); if (!rawPasImg) return;
+      const tmp = document.createElement("canvas"); tmp.width = tw; tmp.height = th; const tctx = tmp.getContext("2d"), scale = Math.max(tw / rawPasImg.width, th / rawPasImg.height);
       tctx.drawImage(rawPasImg, (tw - rawPasImg.width * scale) / 2, (th - rawPasImg.height * scale) / 2, rawPasImg.width * scale, rawPasImg.height * scale);
       const imgData = tctx.getImageData(0, 0, tw, th), d = imgData.data, r0 = d[0], g0 = d[1], b0 = d[2], tol = parseInt(document.getElementById("pasTolerance").value, 10);
       for (let i = 0; i < d.length; i += 4) { if (Math.sqrt((d[i] - r0) ** 2 + (d[i + 1] - g0) ** 2 + (d[i + 2] - b0) ** 2) < tol) d[i + 3] = 0; }
@@ -2357,25 +2356,13 @@ Ongkos Kirim | 20000</textarea></div>
     function downloadPasFoto() { const a = document.createElement("a"); a.download = "PasFoto.jpg"; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
 
     let radarMapObj = null, radarMarker = null;
-    async function initRadarMap() {
-      radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 8);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(radarMapObj);
-      radarMarker = L.marker([-6.2088, 106.8456]).addTo(radarMapObj).bindPopup("Jakarta").openPopup();
-    }
+    async function initRadarMap() { radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 8); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(radarMapObj); radarMarker = L.marker([-6.2088, 106.8456]).addTo(radarMapObj).bindPopup("Jakarta").openPopup(); }
     function focusRadar(lat, lon, label) { if (!radarMapObj) return; radarMapObj.setView([lat, lon], 9); if (radarMarker) radarMarker.setLatLng([lat, lon]).setPopupContent(label).openPopup(); }
     function useMyGPS() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition((pos) => focusRadar(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS")); }
 
     let selectedVideoFile = null;
-    document.getElementById("videoInput").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return; selectedVideoFile = f;
-      document.getElementById("videoSpecPanel").style.display = "block"; document.getElementById("videoStatus").textContent = `✅ Video: ${f.name}`;
-    });
-    document.getElementById("patchVideoBtn").addEventListener("click", async () => {
-      if (!selectedVideoFile) return;
-      const bytes = new Uint8Array(await selectedVideoFile.arrayBuffer()), colr = new Uint8Array(19), cv = new DataView(colr.buffer);
-      cv.setUint32(0, 19); colr.set([0x63,0x6f,0x6c,0x72,0x6e,0x63,0x6c,0x78], 4); cv.setUint16(12, 9); cv.setUint16(14, 18); cv.setUint16(16, 9); cv.setUint8(18, 0x80);
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes, colr], { type: "video/mp4" })); a.download = "Video_TikTok_HD.mp4"; a.click();
-    });
+    document.getElementById("videoInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; selectedVideoFile = f; document.getElementById("videoSpecPanel").style.display = "block"; document.getElementById("videoStatus").textContent = `✅ Video: ${f.name}`; });
+    document.getElementById("patchVideoBtn").addEventListener("click", async () => { if (!selectedVideoFile) return; const bytes = new Uint8Array(await selectedVideoFile.arrayBuffer()), colr = new Uint8Array(19), cv = new DataView(colr.buffer); cv.setUint32(0, 19); colr.set([0x63,0x6f,0x6c,0x72,0x6e,0x63,0x6c,0x78], 4); cv.setUint16(12, 9); cv.setUint16(14, 18); cv.setUint16(16, 9); cv.setUint8(18, 0x80); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes, colr], { type: "video/mp4" })); a.download = "Video_TikTok_HD.mp4"; a.click(); });
   </script>
 </body>
 </html>
