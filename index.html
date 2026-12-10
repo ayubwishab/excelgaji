@@ -2906,31 +2906,102 @@ Ongkos Kirim | 20000</textarea></div>
 
     // ==================== DIREKTORI CCTV KABUPATEN ====================
     const cctvPortals = [
+      // Jawa Tengah & DIY
+      // Provinsi & Wilayah Jawa Tengah
+      { area: "Provinsi Jawa Tengah (Peta GIS Dishub)", prov: "Jawa Tengah", url: "https://gis.perhubungan.jatengprov.go.id/cctv" },
+      { area: "Kabupaten Karanganyar", prov: "Jawa Tengah", url: "https://cctv.karanganyarkab.go.id" },
+      { area: "Kabupaten Sragen", prov: "Jawa Tengah", url: "https://diskominfo.sragenkab.go.id" },
+      { area: "Kota Surakarta / Solo", prov: "Jawa Tengah", url: "https://ccroom.surakarta.go.id" },
+      { area: "Kabupaten Sukoharjo", prov: "Jawa Tengah", url: "https://dishub.sukoharjokab.go.id" },
+      { area: "Kabupaten Boyolali", prov: "Jawa Tengah", url: "https://diskominfo.boyolali.go.id" },
+      { area: "Kabupaten Klaten", prov: "Jawa Tengah", url: "https://cctv.klaten.go.id" },
+      { area: "Kabupaten Wonogiri", prov: "Jawa Tengah", url: "https://diskominfo.wonogirikab.go.id" },
+      { area: "Kota Semarang (ATCS)", prov: "Jawa Tengah", url: "https://pantausemar.semarangkota.go.id" },
+      { area: "Kabupaten Semarang", prov: "Jawa Tengah", url: "https://cctv.semarangkab.go.id" },
+      { area: "Kota Salatiga", prov: "Jawa Tengah", url: "https://cctv.salatiga.go.id" },
+      { area: "Kabupaten Demak", prov: "Jawa Tengah", url: "https://cctv.demakkab.go.id" },
+      { area: "Kabupaten Grobogan / Purwodadi", prov: "Jawa Tengah", url: "https://cctv.grobogan.go.id" },
+      { area: "Kabupaten Kendal", prov: "Jawa Tengah", url: "https://cctv.kendalkab.go.id" },
+      { area: "Kabupaten Kudus", prov: "Jawa Tengah", url: "https://cctv.kuduskab.go.id" },
+      { area: "Kabupaten Pati", prov: "Jawa Tengah", url: "https://cctv.patikab.go.id" },
+      { area: "Kabupaten Jepara", prov: "Jawa Tengah", url: "https://cctv.jepara.go.id" },
+      { area: "Kabupaten Rembang", prov: "Jawa Tengah", url: "https://cctv.rembangkab.go.id" },
+      { area: "Kabupaten Blora", prov: "Jawa Tengah", url: "https://cctv.blorakab.go.id" },
+      { area: "Kabupaten Temanggung", prov: "Jawa Tengah", url: "https://cctv.temanggungkab.go.id" },
+      { area: "Kabupaten Wonosobo", prov: "Jawa Tengah", url: "https://cctv.wonosobokab.go.id" },
+      { area: "Kabupaten Purworejo", prov: "Jawa Tengah", url: "https://cctv.purworejokab.go.id" },
+      { area: "Kabupaten Banyumas / Purwokerto", prov: "Jawa Tengah", url: "https://cctv.banyumaskab.go.id" },
+      { area: "Kabupaten Cilacap", prov: "Jawa Tengah", url: "https://cctv.cilacapkab.go.id" },
+      { area: "Kabupaten Kebumen", prov: "Jawa Tengah", url: "https://cctv.kebumenkab.go.id" },
+      { area: "Kota Magelang", prov: "Jawa Tengah", url: "https://cctv.magelangkota.go.id" },
+      { area: "Kota Pekalongan", prov: "Jawa Tengah", url: "https://cctv.pekalongankota.go.id" },
+      { area: "Kota Tegal", prov: "Jawa Tengah", url: "https://cctv.tegalkota.go.id" },
+
+      // Banten & Jabodetabek
       { area: "Kabupaten Tangerang", prov: "Banten", url: "https://cctv.tangerangkab.go.id" },
       { area: "Kota Tangerang", prov: "Banten", url: "https://tangerangkota.go.id" },
-      { area: "Kabupaten Sragen", prov: "Jawa Tengah", url: "https://diskominfo.sragenkab.go.id" },
+      { area: "Kota Tangerang Selatan", prov: "Banten", url: "https://cctv.tangerangselatankota.go.id" },
+      { area: "Kota Serang", prov: "Banten", url: "https://cctv.serangkota.go.id" },
+      { area: "Kota Cilegon", prov: "Banten", url: "https://cctv.cilegon.go.id" },
       { area: "DKI Jakarta (ATCS / Dishub)", prov: "DKI Jakarta", url: "https://smartcity.jakarta.go.id" },
+      { area: "Kota Bekasi", prov: "Jawa Barat", url: "https://cctv.bekasikota.go.id" },
+      { area: "Kabupaten Bekasi", prov: "Jawa Barat", url: "https://cctv.bekasikab.go.id" },
+      { area: "Kota Depok", prov: "Jawa Barat", url: "https://cctv.depok.go.id" },
+      { area: "Kota Bogor", prov: "Jawa Barat", url: "https://cctv.kotabogor.go.id" },
+      { area: "Kabupaten Bogor", prov: "Jawa Barat", url: "https://cctv.bogorkab.go.id" },
+
+      // Jawa Barat, Jawa Timur & Kota Besar Lainnya
       { area: "Kota Bandung (ATCS)", prov: "Jawa Barat", url: "https://atcs-dishub.bandung.go.id" },
+      { area: "Kota Cimahi", prov: "Jawa Barat", url: "https://cctv.cimahikota.go.id" },
+      { area: "Kota Cirebon", prov: "Jawa Barat", url: "https://cctv.cirebonkota.go.id" },
+      { area: "Kota Tasikmalaya", prov: "Jawa Barat", url: "https://cctv.tasikmalayakota.go.id" },
       { area: "Kota Surabaya (SITS)", prov: "Jawa Timur", url: "https://sits.surabaya.go.id" },
-      { area: "Kota Semarang (ATCS)", prov: "Jawa Tengah", url: "https://pantausemar.semarangkota.go.id" },
-      { area: "Kota Surakarta / Solo", prov: "Jawa Tengah", url: "https://ccroom.surakarta.go.id" },
-      { area: "DI Yogyakarta (ATCS)", prov: "DI Yogyakarta", url: "https://cctv.jogjakota.go.id" }
+      { area: "Kota Malang", prov: "Jawa Timur", url: "https://cctv.malangkota.go.id" },
+      { area: "Kota Batu", prov: "Jawa Timur", url: "https://cctv.batukota.go.id" },
+      { area: "Kabupaten Sidoarjo", prov: "Jawa Timur", url: "https://cctv.sidoarjokab.go.id" },
+      { area: "Kabupaten Banyuwangi", prov: "Jawa Timur", url: "https://cctv.banyuwangikab.go.id" },
+      { area: "Kota Madiun", prov: "Jawa Timur", url: "https://cctv.madiunkota.go.id" },
+      { area: "Kota Kediri", prov: "Jawa Timur", url: "https://cctv.kedirikota.go.id" },
+      { area: "Kota Denpasar (ATCS)", prov: "Bali", url: "https://atcs.denpasarkota.go.id" },
+      { area: "Kota Medan", prov: "Sumatera Utara", url: "https://atcs.pemkomedan.go.id" },
+      { area: "Kota Palembang", prov: "Sumatera Selatan", url: "https://cctv.palembang.go.id" },
+      { area: "Kota Bandar Lampung", prov: "Lampung", url: "https://cctv.bandarlampungkota.go.id" },
+      { area: "Kota Makassar", prov: "Sulawesi Selatan", url: "https://cctv.makassarkota.go.id" },
+      { area: "Kota Balikpapan", prov: "Kalimantan Timur", url: "https://cctv.balikpapan.go.id" },
+      { area: "Jalur Mudik & Tol Nasional (Bina Marga)", prov: "Nasional", url: "https://mudik.pu.go.id/cctv" }
     ];
+
     function filterCctvPortals() {
-      const q = (document.getElementById("cctvSearchInput")?.value || "").toLowerCase().trim();
+      const rawQ = (document.getElementById("cctvSearchInput")?.value || "").trim();
+      const q = rawQ.toLowerCase();
       const grid = document.getElementById("cctvGrid");
       if (!grid) return;
+
       const list = cctvPortals.filter((c) => c.area.toLowerCase().includes(q) || c.prov.toLowerCase().includes(q));
-      grid.innerHTML = list.map((c) => `
-        <div class="tool-card">
-          <div>
-            <div class="card-badge" style="display:inline-block; margin-bottom:6px;">${c.prov}</div>
-            <h3>${c.area}</h3>
-            <p style="margin-bottom:10px;">Portal resmi pantauan kamera lalu lintas jalan raya & persimpangan.</p>
+
+      if (list.length) {
+        grid.innerHTML = list.map((c) => `
+          <div class="tool-card">
+            <div>
+              <div class="card-badge" style="display:inline-block; margin-bottom:6px;">${c.prov}</div>
+              <h3>${c.area}</h3>
+              <p style="margin-bottom:10px;">Portal resmi pantauan kamera lalu lintas jalan raya & persimpangan.</p>
+            </div>
+            <a href="${c.url}" target="_blank" rel="noopener" class="btn btn-sm btn-green">📹 Buka Portal CCTV</a>
           </div>
-          <a href="${c.url}" target="_blank" rel="noopener" class="btn btn-sm btn-green">📹 Buka Portal CCTV</a>
-        </div>
-      `).join("") || `<div class="info-msg" style="grid-column:1/-1;">Kabupaten/kota tidak ditemukan di daftar cepat.</div>`;
+        `).join("");
+      } else {
+        const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent("CCTV lalu lintas " + rawQ + " go.id")}`;
+        grid.innerHTML = `
+          <div class="tool-card" style="grid-column: 1 / -1; text-align:center;">
+            <div style="margin-bottom:10px;">
+              <strong style="color:#fff;">"${rawQ}" belum ada di daftar cepat.</strong>
+              <p style="margin-top:4px;">Klik tombol di bawah untuk langsung mencari portal resmi Dishub/Diskominfo <code>.go.id</code> wilayah tersebut:</p>
+            </div>
+            <a href="${googleSearchUrl}" target="_blank" rel="noopener" class="btn btn-sm" style="max-width:340px; margin:0 auto;">🔍 Cari Portal Resmi CCTV ${rawQ}</a>
+          </div>
+        `;
+      }
     }
     filterCctvPortals();
 
