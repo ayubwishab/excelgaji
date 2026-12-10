@@ -1512,26 +1512,42 @@ Ongkos Kirim | 20000</textarea></div>
       </div>
     </section>
 
-    <!-- ==================== RADAR CUACA ==================== -->
+    <!-- ==================== INFO CUACA & PREDIKSI JAM HUJAN (KECAMATAN / KOTA) ==================== -->
     <section id="tab-cuaca" class="tab-pane">
       <div class="panel">
-        <h2>🌦️ Radar Hujan & Citra Awan Real-Time</h2>
-        <div class="loc-chips">
-          <button class="btn btn-sm" onclick="focusRadar(-6.2088, 106.8456, 'Jakarta')">📍 Jakarta</button>
-          <button class="btn btn-sm" onclick="focusRadar(-7.2575, 112.7521, 'Surabaya')">📍 Surabaya</button>
-          <button class="btn btn-sm" onclick="focusRadar(-6.9175, 107.6191, 'Bandung')">📍 Bandung</button>
-          <button class="btn btn-sm btn-green" onclick="useMyGPS()">🛰️ Lokasi GPS Saya</button>
+        <h2>🌦️ Cek Cuaca Saat Ini & Prediksi Jam Hujan (Kecamatan / Kabupaten)</h2>
+        <div class="search-row" style="margin-top:0;">
+          <input type="text" id="weatherSearchInput" class="form-control" placeholder="Ketik Kecamatan / Kabupaten / Kota (misal: Cibodas, Sragen, Bandung)..." onkeyup="if(event.key==='Enter') searchWeatherLocation()" />
+          <button type="button" class="btn" onclick="searchWeatherLocation()">🔍 Cek Cuaca</button>
+          <button type="button" class="btn btn-green" onclick="checkWeatherByGPS()">🛰️ GPS Saya</button>
         </div>
-        <div class="status-text" id="cuacaStatus" style="margin-top:0;">Menampilkan radar presipitasi langsung (RainViewer).</div>
-        <div id="radarMap"></div>
-        <div class="radar-legend">
-          <span><strong>Legenda Hujan:</strong></span>
-          <span><i class="legend-dot" style="background:#38bdf8;"></i>Gerimis</span>
-          <span><i class="legend-dot" style="background:#22c55e;"></i>Sedang</span>
-          <span><i class="legend-dot" style="background:#eab308;"></i>Lebat</span>
-          <span><i class="legend-dot" style="background:#ef4444;"></i>Badai</span>
-          <span>• Bening = Cerah / Berawan</span>
+
+        <div class="status-text" id="cuacaStatus">Menampilkan kondisi cuaca real-time & jam prediksi hujan hari ini.</div>
+
+        <!-- KARTU HASIL PENCARIAN KECAMATAN / KABUPATEN -->
+        <div id="weatherMainCard" style="background:var(--bg-input); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:0.76rem; color:var(--muted);" id="wLocRegion">Wilayah Terpilih</div>
+              <div style="font-size:1.35rem; font-weight:800; color:#fff;" id="wLocName">Jakarta Pusat</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.65rem; font-weight:800; color:var(--accent-gold-light);" id="wCurrentTemp">--°C</div>
+              <div style="font-size:0.85rem; font-weight:700; color:#38bdf8;" id="wCurrentStatus">Memuat data cuaca...</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28); font-size:0.9rem; font-weight:700; color:#bae6fd;" id="wRainForecastBanner">
+            ⏳ Mengecek jadwal hujan per jam hari ini...
+          </div>
+
+          <!-- TIMELINE PER JAM (8 JAM KE DEPAN) -->
+          <div id="wHourlyGrid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:14px;"></div>
         </div>
+
+        <!-- PANTAUAN KOTA-KOTA BESAR INDONESIA -->
+        <h3 style="margin:20px 0 10px; font-size:0.96rem; color:var(--accent-gold-light);">🏙️ Pantauan Cuaca & Jam Hujan Kota-Kota Besar Indonesia</h3>
+        <div id="majorCitiesGrid" class="tools-grid" style="margin-bottom:0;"></div>
       </div>
     </section>
 
@@ -1773,8 +1789,7 @@ Ongkos Kirim | 20000</textarea></div>
       }
 
       if (tabId === "cuaca") {
-        if (!mapInitialized) { initRadarMap(); mapInitialized = true; }
-        else if (radarMapObj) { setTimeout(() => radarMapObj.invalidateSize(), 180); }
+        initWeatherPortal();
       }
       if (tabId === "mhs-sitasi") generateCitation();
       if (tabId === "mhs-ipk") calcStudentGpa();
@@ -2707,14 +2722,168 @@ Ongkos Kirim | 20000</textarea></div>
     function downloadPasFoto() { const a = document.createElement("a"); a.download = `PasFoto_${document.getElementById("pasSizeSelect").value}.jpg`; a.href = document.getElementById("pasFotoCanvas").toDataURL("image/jpeg", 0.95); a.click(); }
     renderPasFoto();
 
-    let radarMapObj = null, radarTileLayer = null;
-    async function initRadarMap() {
-      radarMapObj = L.map("radarMap").setView([-6.2088, 106.8456], 9);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 18 }).addTo(radarMapObj);
-      try { const data = await (await fetch("https://api.rainviewer.com/public/weather-maps.json")).json(); const latest = data.radar.past[data.radar.past.length - 1]; radarTileLayer = L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, { opacity: 0.72, zIndex: 10 }).addTo(radarMapObj); } catch (e) {}
+    let weatherInitialized = false;
+    const majorCitiesList = [
+      { name: "DKI Jakarta", region: "Jakarta Pusat", lat: -6.2088, lon: 106.8456 },
+      { name: "Surabaya", region: "Jawa Timur", lat: -7.2575, lon: 112.7521 },
+      { name: "Bandung", region: "Jawa Barat", lat: -6.9175, lon: 107.6191 },
+      { name: "Semarang", region: "Jawa Tengah", lat: -6.9667, lon: 110.4167 },
+      { name: "Medan", region: "Sumatera Utara", lat: 3.5952, lon: 98.6722 },
+      { name: "Makassar", region: "Sulawesi Selatan", lat: -5.1477, lon: 119.4327 }
+    ];
+
+    function decodeWeatherCode(code) {
+      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", label: "Sedang Gerimis", isRain: true };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: "🌧️", label: "Sedang Hujan", isRain: true };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", label: "Hujan Petir / Badai", isRain: true };
+      if ([1, 2, 3, 45, 48].includes(code)) return { icon: "⛅", label: "Berawan", isRain: false };
+      return { icon: "☀️", label: "Cerah", isRain: false };
     }
-    function focusRadar(lat, lon, label) { if (radarMapObj) radarMapObj.setView([lat, lon], 10); document.getElementById("cuacaStatus").textContent = `📍 Radar aktif untuk wilayah ${label}.`; }
-    function useMyGPS() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition((pos) => focusRadar(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda")); }
+
+    async function fetchLocationWeather(lat, lon, title, regionText) {
+      const st = document.getElementById("cuacaStatus");
+      st.textContent = `⏳ Mengambil data cuaca terbaru untuk ${title}...`;
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=2`;
+        const data = await (await fetch(url)).json();
+
+        const cur = data.current;
+        const curInfo = decodeWeatherCode(cur.weather_code);
+        document.getElementById("wLocName").textContent = title;
+        document.getElementById("wLocRegion").textContent = `${regionText} • Kelembapan ${cur.relative_humidity_2m}%`;
+        document.getElementById("wCurrentTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("wCurrentStatus").textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
+
+        const nowIsoHour = cur.time.slice(0, 13);
+        let startIdx = data.hourly.time.findIndex((t) => t.startsWith(nowIsoHour));
+        if (startIdx < 0) startIdx = 0;
+
+        let nextRainMsg = "☀️ Tidak ada potensi hujan signifikan dalam 24 jam ke depan.";
+        if (curInfo.isRain) {
+          let stopTime = null;
+          for (let i = startIdx + 1; i < Math.min(startIdx + 24, data.hourly.time.length); i++) {
+            const hInfo = decodeWeatherCode(data.hourly.weather_code[i]);
+            if (!hInfo.isRain && data.hourly.precipitation_probability[i] < 40) {
+              stopTime = data.hourly.time[i].slice(11, 16);
+              break;
+            }
+          }
+          nextRainMsg = stopTime
+            ? `🌧️ Saat ini sedang turun hujan. Diprediksi reda sekitar pukul ${stopTime} WIB.`
+            : `🌧️ Saat ini sedang turun hujan dan masih berpotensi berlanjut.`;
+        } else {
+          for (let i = startIdx + 1; i < Math.min(startIdx + 24, data.hourly.time.length); i++) {
+            const hCode = data.hourly.weather_code[i];
+            const hProb = data.hourly.precipitation_probability[i];
+            const hInfo = decodeWeatherCode(hCode);
+            if (hInfo.isRain || hProb >= 55) {
+              const jamStr = data.hourly.time[i].slice(11, 16);
+              nextRainMsg = `☔ Wilayah ${title} diprediksi akan hujan mulai pukul ${jamStr} WIB (peluang hujan ${hProb}%).`;
+              break;
+            }
+          }
+        }
+        document.getElementById("wRainForecastBanner").textContent = nextRainMsg;
+
+        const hourlyCards = [];
+        for (let i = startIdx; i < Math.min(startIdx + 8, data.hourly.time.length); i++) {
+          const jam = data.hourly.time[i].slice(11, 16);
+          const temp = Math.round(data.hourly.temperature_2m[i]);
+          const prob = data.hourly.precipitation_probability[i];
+          const info = decodeWeatherCode(data.hourly.weather_code[i]);
+          hourlyCards.push(`
+            <div class="spec-box" style="text-align:center; padding:10px 8px;">
+              <div class="spec-label">${jam} WIB</div>
+              <div style="font-size:1.3rem; margin:4px 0;">${info.icon}</div>
+              <div class="spec-val" style="font-size:0.88rem;">${temp}°C</div>
+              <div style="font-size:0.7rem; color:${prob >= 50 ? "#38bdf8" : "var(--muted)"};">Hujan ${prob}%</div>
+            </div>
+          `);
+        }
+        document.getElementById("wHourlyGrid").innerHTML = hourlyCards.join("");
+        st.textContent = `✅ Data cuaca & prediksi jam hujan untuk ${title} berhasil diperbarui.`;
+      } catch (err) {
+        st.textContent = "❌ Gagal mengambil data cuaca. Periksa koneksi internet Anda.";
+      }
+    }
+
+    async function searchWeatherLocation() {
+      const q = document.getElementById("weatherSearchInput").value.trim();
+      if (q.length < 2) return;
+      const st = document.getElementById("cuacaStatus");
+      st.textContent = `🔍 Mencari koordinat kecamatan/kabupaten "${q}"...`;
+      try {
+        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=id&format=json`;
+        const geoData = await (await fetch(geoUrl)).json();
+        if (!geoData.results || !geoData.results.length) {
+          st.textContent = `❌ Wilayah "${q}" tidak ditemukan. Coba ketik nama kabupaten/kota terdekat.`;
+          return;
+        }
+        const loc = geoData.results.find((r) => r.country_code === "ID") || geoData.results[0];
+        const regionLabel = [loc.admin2, loc.admin1, loc.country].filter(Boolean).join(", ");
+        await fetchLocationWeather(loc.latitude, loc.longitude, loc.name, regionLabel);
+      } catch (e) {
+        st.textContent = "❌ Terjadi kesalahan saat mencari wilayah.";
+      }
+    }
+
+    function checkWeatherByGPS() {
+      if (!navigator.geolocation) return;
+      document.getElementById("cuacaStatus").textContent = "🛰️ Mendeteksi lokasi GPS perangkat Anda...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => fetchLocationWeather(pos.coords.latitude, pos.coords.longitude, "Lokasi GPS Anda", "Koordinat Perangkat Saat Ini"),
+        () => { document.getElementById("cuacaStatus").textContent = "⚠️ Izin lokasi GPS ditolak browser."; }
+      );
+    }
+
+    async function loadMajorCitiesWeather() {
+      const grid = document.getElementById("majorCitiesGrid");
+      grid.innerHTML = majorCitiesList.map((c, idx) => `
+        <div class="tool-card" style="cursor:pointer;" onclick="fetchLocationWeather(${c.lat}, ${c.lon}, '${c.name}', '${c.region}')">
+          <div class="card-top" style="margin-bottom:6px;">
+            <strong style="color:#fff; font-size:0.95rem;">🏙️ ${c.name}</strong>
+            <span class="card-badge" id="mcTemp_${idx}">--°C</span>
+          </div>
+          <div style="font-size:0.8rem; font-weight:700; color:#38bdf8; margin-bottom:4px;" id="mcNow_${idx}">Memuat...</div>
+          <p id="mcRain_${idx}">Mengecek jam hujan...</p>
+        </div>
+      `).join("");
+
+      majorCitiesList.forEach(async (c, idx) => {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&hourly=precipitation_probability,weather_code&timezone=Asia%2FJakarta&forecast_days=1`;
+          const d = await (await fetch(url)).json();
+          const curInfo = decodeWeatherCode(d.current.weather_code);
+          document.getElementById(`mcTemp_${idx}`).textContent = `${Math.round(d.current.temperature_2m)}°C`;
+          document.getElementById(`mcNow_${idx}`).textContent = `${curInfo.icon} Saat ini: ${curInfo.label}`;
+
+          const nowHour = d.current.time.slice(0, 13);
+          let sIdx = d.hourly.time.findIndex((t) => t.startsWith(nowHour));
+          if (sIdx < 0) sIdx = 0;
+
+          let rainTxt = "☀️ Cerah/Berawan hingga malam";
+          if (curInfo.isRain) {
+            rainTxt = "🌧️ Sedang turun hujan saat ini";
+          } else {
+            for (let i = sIdx + 1; i < d.hourly.time.length; i++) {
+              const info = decodeWeatherCode(d.hourly.weather_code[i]);
+              if (info.isRain || d.hourly.precipitation_probability[i] >= 55) {
+                rainTxt = `☔ Hujan diprediksi pukul ${d.hourly.time[i].slice(11, 16)} WIB`;
+                break;
+              }
+            }
+          }
+          document.getElementById(`mcRain_${idx}`).textContent = rainTxt;
+        } catch (e) {}
+      });
+    }
+
+    function initWeatherPortal() {
+      if (weatherInitialized) return;
+      weatherInitialized = true;
+      fetchLocationWeather(-6.2088, 106.8456, "DKI Jakarta", "Jakarta Pusat, Indonesia");
+      loadMajorCitiesWeather();
+    }
 
     let loadedVideoFile = null, loadedVideoBuffer = null;
     document.getElementById("videoInput").addEventListener("change", (e) => {
